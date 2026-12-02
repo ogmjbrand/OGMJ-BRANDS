@@ -170,7 +170,12 @@ function nodeInlineStyle(node: DocumentNode, ctx: RenderContext): CSSProperties 
   set('border-radius', style.borderRadius, isSafeCssLength);
 
   const effects = style.effects as
-    | { filters?: Record<string, number>; mask?: { type: string; value: unknown }; shaderRef?: { shaderId: unknown } }
+    | {
+        filters?: Record<string, number>;
+        mask?: { type: string; value: unknown };
+        shadows?: Array<{ offsetX: number; offsetY: number; blur: number; spread?: number; color: unknown; inset?: boolean }>;
+        shaderRef?: { shaderId: unknown };
+      }
     | undefined;
   const filterParts: string[] = [];
   if (effects?.filters) {
@@ -183,6 +188,28 @@ function nodeInlineStyle(node: DocumentNode, ctx: RenderContext): CSSProperties 
     if (f.hueRotateDeg !== undefined) filterParts.push(`hue-rotate(${f.hueRotateDeg}deg)`);
   }
   if (filterParts.length) out.filter = filterParts.join(' ');
+
+  // `shadows` is typed and validated by schema.ts but, until now, never
+  // consumed here -- exactly the same "schema exists, nothing renders it"
+  // gap this codebase has already closed for other fields. Each entry's
+  // numeric fields are re-validated as finite numbers and its color through
+  // `isSafeCssColor` (same defense-in-depth posture as every other style
+  // field above), so a malformed entry is dropped rather than producing a
+  // broken `box-shadow` value or, worse, letting an unvalidated color
+  // string reach raw CSS text.
+  const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
+  const shadowParts = (effects?.shadows ?? [])
+    .filter((s) => finite(s.offsetX) && finite(s.offsetY) && finite(s.blur) && (s.spread === undefined || finite(s.spread)))
+    .map((s) => {
+      const resolvedColor = resolveStyleValue(s.color as never, ctx.tokenSet) as unknown;
+      if (typeof resolvedColor !== 'string' || !isSafeCssColor(resolvedColor)) return null;
+      const parts = [`${s.offsetX}px`, `${s.offsetY}px`, `${s.blur}px`];
+      if (s.spread !== undefined) parts.push(`${s.spread}px`);
+      parts.push(resolvedColor);
+      return `${s.inset ? 'inset ' : ''}${parts.join(' ')}`;
+    })
+    .filter((rule): rule is string => rule !== null);
+  if (shadowParts.length) out.boxShadow = shadowParts.join(', ');
 
   // `mask` gets real (CSS-native) effect today, re-validated here even though
   // schema.ts already constrains it, because this fragment is the one place
