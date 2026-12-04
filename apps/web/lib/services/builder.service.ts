@@ -521,6 +521,42 @@ export async function deletePage(pageId: string): Promise<APIResponse<{ success:
   }
 }
 
+export async function duplicatePage(pageId: string): Promise<APIResponse<Page>> {
+  try {
+    const response = await fetch(`/api/builder/pages/${pageId}/duplicate`, {
+      method: 'POST',
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: {
+          message: result.error || 'Failed to duplicate page',
+          code: response.status.toString(),
+        },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return {
+      success: true,
+      data: result.data,
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: {
+        message: error instanceof Error ? error.message : 'An error occurred',
+        code: 'NETWORK_ERROR',
+      },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
 export async function publishPage(pageId: string): Promise<APIResponse<Page>> {
   try {
     const response = await fetch(`/api/builder/pages/${pageId}/publish`, {
