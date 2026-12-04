@@ -179,12 +179,59 @@ export function Inspector({ editor, businessId }: { editor: DocumentEditor; busi
         {plainStyleField('borderRadius', 'Corner radius')}
       </div>
 
+      <MotionFields node={node} setProp={setProp} />
+
       <div className="space-y-3 border-t border-white/5 pt-4">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-[#D4AF37]/80">Accessibility</h3>
         <Field label="A11y label">
           <TextField value={(node as { a11yLabel?: string }).a11yLabel ?? ''} onChange={(v) => setProp(['a11yLabel'], v || undefined)} />
         </Field>
       </div>
+    </div>
+  );
+}
+
+interface MotionTriggerDraft {
+  on: string;
+  animation: { keyframes: Array<{ at: number; opacity?: number }>; durationMs: number; easing?: string };
+}
+
+const LOAD_FADE_TRIGGER: MotionTriggerDraft = {
+  on: 'load',
+  animation: { keyframes: [{ at: 0, opacity: 0 }, { at: 1, opacity: 1 }], durationMs: 600, easing: 'ease-out' },
+};
+
+/**
+ * `motion.triggers` with `on: 'load'` is a REAL, already-rendered effect --
+ * `DocumentRenderer.tsx`'s `motionAttributes` stamps the `ogmj-fade-in`
+ * class, whose keyframes (and `prefers-reduced-motion` override) are
+ * already in the <style> block it emits -- but until now had no editor
+ * surface at all, same "schema and renderer support it, nothing lets a
+ * user set it" gap PR #92 already closed for filters/shadows. Only the
+ * `on: 'load'` trigger gets a toggle here: scroll/hover/click/inView
+ * triggers are typed and validated but have no visual runtime yet (see
+ * ARCHITECTURE.md's "Motion, effects, and 3D" section) -- a keyframe
+ * editor for those is a materially bigger authoring surface than this
+ * single, already-functional baseline, so it's left for a future pass
+ * rather than built speculatively here.
+ */
+function MotionFields({ node, setProp }: { node: DocumentNode; setProp: (path: string[], value: unknown) => void }) {
+  const motion = (node as { motion?: { triggers: MotionTriggerDraft[]; reducedMotionFallback?: string } }).motion;
+  const triggers = motion?.triggers ?? [];
+  const hasLoadFade = triggers.some((t) => t.on === 'load');
+
+  function toggleLoadFade(enabled: boolean) {
+    const next = enabled ? [...triggers.filter((t) => t.on !== 'load'), LOAD_FADE_TRIGGER] : triggers.filter((t) => t.on !== 'load');
+    setProp(['motion'], next.length > 0 ? { ...motion, triggers: next } : undefined);
+  }
+
+  return (
+    <div className="space-y-3 border-t border-white/5 pt-4">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#D4AF37]/80">Motion</h3>
+      <label className="flex items-center gap-2 text-xs text-[#9a9a9a]">
+        <input type="checkbox" checked={hasLoadFade} onChange={(e) => toggleLoadFade(e.target.checked)} />
+        Fade in on load
+      </label>
     </div>
   );
 }
