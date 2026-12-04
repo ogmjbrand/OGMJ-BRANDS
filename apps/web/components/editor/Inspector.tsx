@@ -314,9 +314,26 @@ function KindFields({
       return <ComponentInstanceFields node={node} editor={editor} />;
     case 'scene3d':
       return (
-        <p className="rounded-md border border-[#D4AF37]/15 bg-[#161616] p-2.5 text-xs text-[#9a9a9a]">
-          3D scenes render their poster image today (see ARCHITECTURE.md) -- there&apos;s no scene editor yet.
-        </p>
+        <div className="space-y-3">
+          <p className="rounded-md border border-[#D4AF37]/15 bg-[#161616] p-2.5 text-xs text-[#9a9a9a]">
+            3D scenes render their poster image today (see ARCHITECTURE.md) -- there&apos;s no camera/lighting/object scene
+            editor yet. Set the poster image shown in the meantime below.
+          </p>
+          <Field label="Poster image">
+            <AssetPicker
+              assets={editor.document.assets}
+              kindFilter="image"
+              businessId={businessId}
+              selectedAssetId={node.scene.posterAssetRef}
+              onSelect={(assetId) => setProp(['scene', 'posterAssetRef'], assetId)}
+              onAddByUrl={(url, altText) => {
+                const assetId = node.scene.posterAssetRef || freshNodeId('asset');
+                editor.apply({ op: 'upsertAsset', assetId, asset: { id: assetId, kind: 'image', url, altText: altText || undefined } });
+                if (assetId !== node.scene.posterAssetRef) setProp(['scene', 'posterAssetRef'], assetId);
+              }}
+            />
+          </Field>
+        </div>
       );
     default:
       return null;

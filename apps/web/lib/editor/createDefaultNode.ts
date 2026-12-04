@@ -5,13 +5,14 @@
  */
 import type { DocumentNode } from '@/lib/document-model';
 
-export type InsertableBlockKind = 'heading' | 'text' | 'button' | 'image' | 'container' | 'section';
+export type InsertableBlockKind = 'heading' | 'text' | 'button' | 'image' | 'scene3d' | 'container' | 'section';
 
 export const INSERTABLE_BLOCKS: Array<{ kind: InsertableBlockKind; label: string }> = [
   { kind: 'heading', label: 'Heading' },
   { kind: 'text', label: 'Text' },
   { kind: 'button', label: 'Button' },
   { kind: 'image', label: 'Image' },
+  { kind: 'scene3d', label: '3D scene' },
   { kind: 'container', label: 'Container' },
   { kind: 'section', label: 'Section' },
 ];
@@ -39,6 +40,13 @@ export function createDefaultNode(kind: InsertableBlockKind): DocumentNode {
       // renderer safely resolves it to nothing (see ImageBlock/resolveAsset),
       // same as any other missing-reference case in this document model.
       return { id, kind: 'image', assetRef: freshNodeId('asset') };
+    case 'scene3d':
+      // No 3D runtime exists yet (see DocumentRenderer's Scene3DBlock) -- a
+      // scene with no camera/lights/objects renders as a labeled empty
+      // placeholder, same honesty as the image block's not-yet-populated
+      // assetRef. A poster image (set via the Inspector's AssetPicker) is
+      // what actually shows until a real 3D runtime lands.
+      return { id, kind: 'scene3d', scene: { camera: { position: { x: 0, y: 0, z: 5 } }, lights: [], objects: [] } };
     case 'container':
       return { id, kind: 'container', children: [] };
     case 'section':
