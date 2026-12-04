@@ -5,11 +5,13 @@ import { useEmailSequences } from '@/lib/hooks'
 import { Plus, Play, Pause, Trash2, Mail, Users } from 'lucide-react'
 import { Portal } from '@/components/ui/portal'
 import { createClient } from '@/lib/supabase/client'
+import { SequenceStepsEditor } from '@/components/sequences/SequenceStepsEditor'
 
 export default function SequencesPage() {
   const [businessId, setBusinessId] = useState<string>('')
   const [newSequenceName, setNewSequenceName] = useState('')
   const [showCreateModal, setShowCreateModal] = useState(false)
+  const [editingSequence, setEditingSequence] = useState<{ id: string; name: string } | null>(null)
   const { sequences, loading, error, createSequence, updateStatus, deleteSequence } = useEmailSequences(businessId)
 
   React.useEffect(() => {
@@ -137,7 +139,10 @@ export default function SequencesPage() {
                 >
                   {sequence.status === 'active' ? 'Pause' : 'Launch'}
                 </button>
-                <button className="flex-1 px-3 py-2 bg-[#C8FF00] hover:bg-[#C8FF00]/90 text-black rounded-sm font-semibold text-sm transition">
+                <button
+                  onClick={() => setEditingSequence({ id: sequence.id, name: sequence.name })}
+                  className="flex-1 px-3 py-2 bg-[#C8FF00] hover:bg-[#C8FF00]/90 text-black rounded-sm font-semibold text-sm transition"
+                >
                   Edit
                 </button>
                 <button
@@ -164,6 +169,14 @@ export default function SequencesPage() {
           </div>
         )}
       </div>
+
+      {editingSequence && (
+        <SequenceStepsEditor
+          sequenceId={editingSequence.id}
+          sequenceName={editingSequence.name}
+          onClose={() => setEditingSequence(null)}
+        />
+      )}
     </div>
   )
 }
