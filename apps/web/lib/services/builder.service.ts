@@ -215,6 +215,42 @@ export async function deleteWebsite(
   }
 }
 
+export async function duplicateWebsite(websiteId: string): Promise<APIResponse<Website & { pagesCopied: number }>> {
+  try {
+    const response = await fetch(`/api/builder/sites/${websiteId}/duplicate`, {
+      method: 'POST',
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: {
+          message: result.error || 'Failed to duplicate website',
+          code: response.status.toString(),
+        },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return {
+      success: true,
+      data: result.data,
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    return {
+      success: false,
+      error: {
+        message: error instanceof Error ? error.message : 'An error occurred',
+        code: 'NETWORK_ERROR',
+      },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
 // ================================
 // TEMPLATE TYPES + FUNCTIONS
 // ================================

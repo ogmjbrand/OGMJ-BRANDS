@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate } from 'lucide-react';
+import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate, Copy } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { getWebsites, getPages, createWebsite, updateWebsite, deleteWebsite, createPage, updatePage, deletePage, publishPage, getTemplates, type Website, type Page, type Template } from '@/lib/services/builder.service';
+import { getWebsites, getPages, createWebsite, updateWebsite, deleteWebsite, duplicateWebsite, createPage, updatePage, deletePage, publishPage, getTemplates, type Website, type Page, type Template } from '@/lib/services/builder.service';
 import { stashGenerationRequest } from '@/lib/editor/websiteGeneration';
 
 export default function BuilderPage() {
@@ -291,6 +291,25 @@ export default function BuilderPage() {
       }
     } catch (err) {
       alert('Failed to delete website');
+      console.error(err);
+    }
+  }
+
+  async function handleDuplicateWebsite(websiteId: string) {
+    try {
+      const result = await duplicateWebsite(websiteId);
+      if (result.success && result.data) {
+        const { pagesCopied, ...website } = result.data;
+        setWebsites((prev) => [website as Website, ...prev]);
+        const pagesResult = await getPages(currentBusiness?.id || '', website.id);
+        if (pagesResult.success && pagesResult.data) {
+          setPages((prev) => ({ ...prev, [website.id]: pagesResult.data! }));
+        }
+      } else {
+        alert(result.error?.message || 'Failed to duplicate website');
+      }
+    } catch (err) {
+      alert('Failed to duplicate website');
       console.error(err);
     }
   }
@@ -602,6 +621,13 @@ export default function BuilderPage() {
                       className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
                     >
                       <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      title="Duplicate website"
+                      onClick={() => handleDuplicateWebsite(website.id)}
+                      className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                    >
+                      <Copy className="w-4 h-4" />
                     </button>
                     <button
                       title="Delete website"
