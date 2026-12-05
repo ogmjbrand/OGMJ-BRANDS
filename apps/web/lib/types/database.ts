@@ -101,6 +101,9 @@ export interface Product {
   status: ProductStatus
   price: number
   currency: string
+  stock_quantity?: number
+  track_stock?: boolean
+  is_unlimited?: boolean
   created_at: string
   updated_at: string
 }
