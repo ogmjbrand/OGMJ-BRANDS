@@ -73,6 +73,25 @@ export interface EmailSequence {
   updated_at: string
 }
 
+export interface EmailSequenceStep {
+  id: string
+  business_id: string
+  sequence_id: string
+  position: number
+  name?: string | null
+  subject: string
+  html_body: string
+  text_body?: string | null
+  preview_text?: string | null
+  delay_days?: number | null
+  delay_hours?: number | null
+  send_time?: string | null
+  stats?: Record<string, unknown> | null
+  variables?: Record<string, unknown> | null
+  created_at: string | null
+  updated_at: string | null
+}
+
 export interface Product {
   id: string
   business_id: string
