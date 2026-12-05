@@ -77,3 +77,42 @@ export async function updatePayoutRequestStatus(
     return { success: false, error: { code: "UPDATE_PAYOUT_ERROR", message }, timestamp: new Date().toISOString() };
   }
 }
+
+export interface AdminKnowledgeBaseArticle {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  is_published: boolean;
+  is_featured: boolean;
+  views: number;
+  published_at: string | null;
+  updated_at: string | null;
+}
+
+export async function listAllKnowledgeBaseArticles(): Promise<APIResponse<AdminKnowledgeBaseArticle[]>> {
+  try {
+    const response = await fetch("/api/admin/knowledge-base");
+    return parseResponse(response, "LIST_KB_ARTICLES_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load articles";
+    return { success: false, error: { code: "LIST_KB_ARTICLES_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function toggleKnowledgeBaseArticlePublished(
+  id: string,
+  isPublished: boolean
+): Promise<APIResponse<AdminKnowledgeBaseArticle>> {
+  try {
+    const response = await fetch(`/api/admin/knowledge-base/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ is_published: isPublished }),
+    });
+    return parseResponse(response, "UPDATE_KB_ARTICLE_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to update article";
+    return { success: false, error: { code: "UPDATE_KB_ARTICLE_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
