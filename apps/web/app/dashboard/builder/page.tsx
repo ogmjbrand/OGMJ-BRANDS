@@ -3,11 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate } from 'lucide-react';
+import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate, Copy } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { getWebsites, getPages, createWebsite, updateWebsite, deleteWebsite, createPage, updatePage, deletePage, publishPage, getTemplates, type Website, type Page, type Template } from '@/lib/services/builder.service';
+import { getWebsites, getPages, createWebsite, updateWebsite, deleteWebsite, createPage, updatePage, deletePage, duplicatePage, publishPage, getTemplates, type Website, type Page, type Template } from '@/lib/services/builder.service';
 import { stashGenerationRequest } from '@/lib/editor/websiteGeneration';
 
 export default function BuilderPage() {
@@ -316,6 +316,23 @@ export default function BuilderPage() {
       }
     } catch (err) {
       alert('Failed to delete page');
+      console.error(err);
+    }
+  }
+
+  async function handleDuplicatePage(pageId: string, websiteId: string) {
+    try {
+      const result = await duplicatePage(pageId);
+      if (result.success && result.data) {
+        setPages((prev) => ({
+          ...prev,
+          [websiteId]: [...(prev[websiteId] || []), result.data!],
+        }));
+      } else {
+        alert(result.error?.message || 'Failed to duplicate page');
+      }
+    } catch (err) {
+      alert('Failed to duplicate page');
       console.error(err);
     }
   }
@@ -726,6 +743,13 @@ export default function BuilderPage() {
                                 title="Edit Page"
                               >
                                 <Edit className="w-3 h-3" />
+                              </button>
+                              <button
+                                onClick={() => handleDuplicatePage(page.id, website.id)}
+                                className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                                title="Duplicate Page"
+                              >
+                                <Copy className="w-3 h-3" />
                               </button>
                               <button
                                 onClick={() => handleDeletePage(page.id, website.id)}
