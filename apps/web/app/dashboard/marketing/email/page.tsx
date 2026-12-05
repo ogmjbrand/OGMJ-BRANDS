@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Sparkles, Send, Trash2, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Send, Trash2, Mail, FileText, ArrowUpRight } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { SectionPanel } from '@/components/dashboard/EmpireCards';
 import {
@@ -12,10 +13,12 @@ import {
   generateEmailContent,
   type EmailCampaign,
 } from '@/lib/services/email-marketing.service';
+import { listEmailTemplates, type EmailTemplate } from '@/lib/services/email-templates.service';
 
 export default function EmailMarketingPage() {
   const { currentBusiness } = useBusinessContext();
   const [campaigns, setCampaigns] = useState<EmailCampaign[]>([]);
+  const [templates, setTemplates] = useState<EmailTemplate[]>([]);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [generatingAI, setGeneratingAI] = useState(false);
@@ -23,19 +26,32 @@ export default function EmailMarketingPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
-  const [form, setForm] = useState({ name: '', subject: '', body: '', topic: '', statusFilter: '' });
+  const [form, setForm] = useState({ name: '', subject: '', body: '', topic: '', statusFilter: '', templateId: '' });
 
   const load = useCallback(async () => {
     if (!currentBusiness) return;
     setLoading(true);
-    const result = await listEmailCampaigns(currentBusiness.id);
-    if (result.success && result.data) setCampaigns(result.data);
+    const [campaignsResult, templatesResult] = await Promise.all([
+      listEmailCampaigns(currentBusiness.id),
+      listEmailTemplates(currentBusiness.id),
+    ]);
+    if (campaignsResult.success && campaignsResult.data) setCampaigns(campaignsResult.data);
+    if (templatesResult.success && templatesResult.data) setTemplates(templatesResult.data);
     setLoading(false);
   }, [currentBusiness]);
 
   useEffect(() => {
     load();
   }, [load]);
+
+  function handleSelectTemplate(templateId: string) {
+    const template = templates.find((t) => t.id === templateId);
+    if (!template) {
+      setForm((f) => ({ ...f, templateId: '' }));
+      return;
+    }
+    setForm((f) => ({ ...f, templateId, subject: template.subject, body: template.html_body }));
+  }
 
   async function handleGenerateAI() {
     if (!currentBusiness || !form.topic.trim()) return;
@@ -63,7 +79,7 @@ export default function EmailMarketingPage() {
       recipientFilter: form.statusFilter ? { status: form.statusFilter } : {},
     });
     if (result.success) {
-      setForm({ name: '', subject: '', body: '', topic: '', statusFilter: '' });
+      setForm({ name: '', subject: '', body: '', topic: '', statusFilter: '', templateId: '' });
       setMessage('Campaign saved as draft.');
       load();
     } else {
@@ -94,9 +110,19 @@ export default function EmailMarketingPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-white">Email Marketing</h1>
-        <p className="mt-1 text-sm text-[#F8F9FA]/60">Create and send campaigns to your contacts, with AI-assisted copy.</p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-white">Email Marketing</h1>
+          <p className="mt-1 text-sm text-[#F8F9FA]/60">Create and send campaigns to your contacts, with AI-assisted copy.</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/dashboard/marketing/email/templates"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs font-medium text-[#F8F9FA]/70 transition hover:bg-white/10"
+          >
+            <FileText className="h-3.5 w-3.5" /> Templates <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       <SectionPanel title="New campaign">
@@ -118,6 +144,21 @@ export default function EmailMarketingPage() {
               className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
             />
           </div>
+
+          {templates.length > 0 ? (
+            <select
+              value={form.templateId}
+              onChange={(e) => handleSelectTemplate(e.target.value)}
+              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+            >
+              <option value="">Start from a template (optional)</option>
+              {templates.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          ) : null}
 
           <div className="flex gap-2">
             <input
