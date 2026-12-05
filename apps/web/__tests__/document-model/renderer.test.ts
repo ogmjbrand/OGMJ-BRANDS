@@ -452,6 +452,31 @@ describe('DocumentRenderer', () => {
     expect(html).toContain('mask-image:linear-gradient(black, transparent)');
   });
 
+  it('applies a drop shadow as a real box-shadow, rather than silently ignoring it', () => {
+    const document: DocumentRoot = {
+      root: {
+        id: 'root', kind: 'root',
+        children: [{ id: 'n1', kind: 'container', children: [], style: { effects: { shadows: [{ offsetX: 0, offsetY: 4, blur: 12, spread: 2, color: 'rgba(0,0,0,0.35)', inset: true }] } } }],
+      },
+      tokenSetId: DEFAULT_TOKEN_SET.id, breakpoints: DEFAULT_BREAKPOINTS, components: {}, assets: {},
+    };
+    const html = render(document);
+    expect(html).toContain('box-shadow:inset 0px 4px 12px 2px rgba(0,0,0,0.35)');
+  });
+
+  it('drops a shadow with an unsafe color rather than emitting unvalidated CSS', () => {
+    const document: DocumentRoot = {
+      root: {
+        id: 'root', kind: 'root',
+        children: [{ id: 'n1', kind: 'container', children: [], style: { effects: { shadows: [{ offsetX: 0, offsetY: 4, blur: 12, color: 'url(javascript:alert(1))' }] } } }],
+      },
+      tokenSetId: DEFAULT_TOKEN_SET.id, breakpoints: DEFAULT_BREAKPOINTS, components: {}, assets: {},
+    };
+    const html = render(document);
+    expect(html).not.toContain('box-shadow');
+    expect(html).not.toContain('javascript:');
+  });
+
   describe('componentInstance variant and per-instance propOverrides', () => {
     function docWithHero(options: { variantId?: string; instanceOverrides?: Record<string, unknown> }): DocumentRoot {
       return {

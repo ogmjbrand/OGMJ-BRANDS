@@ -191,12 +191,111 @@ export function Inspector({ editor, businessId }: { editor: DocumentEditor; busi
         {plainStyleField('borderRadius', 'Corner radius')}
       </div>
 
+      <EffectsFields style={style} setProp={setProp} />
+
       <div className="space-y-3 border-t border-white/5 pt-4">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-[#D4AF37]/80">Accessibility</h3>
         <Field label="A11y label">
           <TextField value={(node as { a11yLabel?: string }).a11yLabel ?? ''} onChange={(v) => setProp(['a11yLabel'], v || undefined)} />
         </Field>
       </div>
+    </div>
+  );
+}
+
+type FilterKey = 'blurPx' | 'brightness' | 'contrast' | 'saturate' | 'grayscale' | 'hueRotateDeg';
+interface ShadowDraft {
+  offsetX: number;
+  offsetY: number;
+  blur: number;
+  spread?: number;
+  color: unknown;
+  inset?: boolean;
+}
+
+const DEFAULT_SHADOW: ShadowDraft = { offsetX: 0, offsetY: 4, blur: 12, color: 'rgba(0,0,0,0.35)' };
+
+/**
+ * `style.effects` (filters + a drop shadow) is a REAL, already-rendered CSS
+ * effect -- `DocumentRenderer.tsx`'s `nodeInlineStyle` applies both -- but
+ * until now had no editor surface at all, the same "schema and renderer
+ * support it, nothing lets a user set it" gap this codebase has already
+ * closed for other fields (e.g. the video block). Deliberately a single
+ * shadow, not a list: one drop shadow covers the common case without
+ * building a list-management UI nothing has asked for yet.
+ */
+function EffectsFields({ style, setProp }: { style: Record<string, unknown>; setProp: (path: string[], value: unknown) => void }) {
+  const effects = (style.effects as { filters?: Partial<Record<FilterKey, number>>; shadows?: ShadowDraft[] } | undefined) ?? {};
+  const filters = effects.filters ?? {};
+  const shadow = effects.shadows?.[0];
+
+  function filterField(key: FilterKey, label: string) {
+    return (
+      <Field key={key} label={label}>
+        <TextField
+          value={filters[key] !== undefined ? String(filters[key]) : ''}
+          onChange={(v) => {
+            const trimmed = v.trim();
+            const parsed = trimmed === '' ? undefined : Number(trimmed);
+            setProp(['style', 'effects', 'filters', key], parsed === undefined || Number.isFinite(parsed) ? parsed : undefined);
+          }}
+        />
+      </Field>
+    );
+  }
+
+  function updateShadow(patch: Partial<ShadowDraft>) {
+    setProp(['style', 'effects', 'shadows'], [{ ...DEFAULT_SHADOW, ...shadow, ...patch }]);
+  }
+
+  function numberField(label: string, value: number, onChange: (n: number) => void) {
+    return (
+      <Field label={label}>
+        <TextField value={String(value)} onChange={(v) => onChange(Number(v) || 0)} />
+      </Field>
+    );
+  }
+
+  return (
+    <div className="space-y-3 border-t border-white/5 pt-4">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#D4AF37]/80">Effects</h3>
+      {filterField('blurPx', 'Blur (px)')}
+      {filterField('brightness', 'Brightness (1 = normal)')}
+      {filterField('contrast', 'Contrast (1 = normal)')}
+      {filterField('saturate', 'Saturate (1 = normal)')}
+      {filterField('grayscale', 'Grayscale (0-1)')}
+      {filterField('hueRotateDeg', 'Hue rotate (deg)')}
+
+      <label className="flex items-center gap-2 pt-1 text-xs text-[#9a9a9a]">
+        <input
+          type="checkbox"
+          checked={!!shadow}
+          onChange={(e) => setProp(['style', 'effects', 'shadows'], e.target.checked ? [DEFAULT_SHADOW] : undefined)}
+        />
+        Drop shadow
+      </label>
+      {shadow && (
+        <div className="grid grid-cols-2 gap-2 pl-1">
+          {numberField('Offset X', shadow.offsetX, (n) => updateShadow({ offsetX: n }))}
+          {numberField('Offset Y', shadow.offsetY, (n) => updateShadow({ offsetY: n }))}
+          {numberField('Blur', Math.max(0, shadow.blur), (n) => updateShadow({ blur: Math.max(0, n) }))}
+          <Field label="Spread">
+            <TextField
+              value={shadow.spread !== undefined ? String(shadow.spread) : ''}
+              onChange={(v) => updateShadow({ spread: v.trim() === '' ? undefined : Number(v) || 0 })}
+            />
+          </Field>
+          <div className="col-span-2">
+            <Field label="Color">
+              <TextField value={asPlainString(shadow.color)} onChange={(v) => updateShadow({ color: v })} />
+            </Field>
+          </div>
+          <label className="col-span-2 flex items-center gap-2 text-xs text-[#9a9a9a]">
+            <input type="checkbox" checked={!!shadow.inset} onChange={(e) => updateShadow({ inset: e.target.checked || undefined })} />
+            Inset
+          </label>
+        </div>
+      )}
     </div>
   );
 }
