@@ -35,6 +35,16 @@ export interface MarketplaceOrder {
   listing: { id: string; title: string; slug: string; thumbnail_url: string | null } | null;
 }
 
+export interface OrderMessage {
+  id: string;
+  order_id: string;
+  sender_id: string;
+  message: string;
+  attachments: unknown[];
+  is_system: boolean;
+  created_at: string;
+}
+
 async function parseResponse<T>(response: Response, fallbackCode: string): Promise<APIResponse<T>> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -65,6 +75,30 @@ export async function listMarketplaceOrders(businessId: string): Promise<APIResp
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to load orders";
     return { success: false, error: { code: "LIST_ORDERS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function listOrderMessages(orderId: string): Promise<APIResponse<OrderMessage[]>> {
+  try {
+    const response = await fetch(`/api/marketplace/orders/${encodeURIComponent(orderId)}/messages`);
+    return parseResponse(response, "LIST_ORDER_MESSAGES_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load order messages";
+    return { success: false, error: { code: "LIST_ORDER_MESSAGES_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function sendOrderMessage(orderId: string, message: string): Promise<APIResponse<OrderMessage>> {
+  try {
+    const response = await fetch(`/api/marketplace/orders/${encodeURIComponent(orderId)}/messages`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+    return parseResponse(response, "SEND_ORDER_MESSAGE_ERROR");
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : "Failed to send message";
+    return { success: false, error: { code: "SEND_ORDER_MESSAGE_ERROR", message: errorMessage }, timestamp: new Date().toISOString() };
   }
 }
 
