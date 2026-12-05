@@ -5,7 +5,7 @@
  */
 import type { DocumentNode } from '@/lib/document-model';
 
-export type InsertableBlockKind = 'heading' | 'text' | 'button' | 'image' | 'video' | 'container' | 'section';
+export type InsertableBlockKind = 'heading' | 'text' | 'button' | 'image' | 'video' | 'scene3d' | 'container' | 'section';
 
 export const INSERTABLE_BLOCKS: Array<{ kind: InsertableBlockKind; label: string }> = [
   { kind: 'heading', label: 'Heading' },
@@ -13,6 +13,7 @@ export const INSERTABLE_BLOCKS: Array<{ kind: InsertableBlockKind; label: string
   { kind: 'button', label: 'Button' },
   { kind: 'image', label: 'Image' },
   { kind: 'video', label: 'Video' },
+  { kind: 'scene3d', label: '3D scene' },
   { kind: 'container', label: 'Container' },
   { kind: 'section', label: 'Section' },
 ];
@@ -45,6 +46,13 @@ export function createDefaultNode(kind: InsertableBlockKind): DocumentNode {
       // resolves an empty assetRef to nothing until the inspector's video
       // picker writes a real asset in.
       return { id, kind: 'video', assetRef: freshNodeId('asset'), muted: true };
+    case 'scene3d':
+      // No 3D runtime exists yet (see DocumentRenderer's Scene3DBlock) -- a
+      // scene with no camera/lights/objects renders as a labeled empty
+      // placeholder, same honesty as the image block's not-yet-populated
+      // assetRef. A poster image (set via the Inspector's AssetPicker) is
+      // what actually shows until a real 3D runtime lands.
+      return { id, kind: 'scene3d', scene: { camera: { position: { x: 0, y: 0, z: 5 } }, lights: [], objects: [] } };
     case 'container':
       return { id, kind: 'container', children: [] };
     case 'section':
