@@ -6,6 +6,7 @@ import { Portal } from '@/components/ui/portal';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { listContacts, deleteContact } from '@/lib/services/crm';
 import { CreateContactModal } from '@/components/CreateContactModal';
+import { NotesPanel } from '@/components/crm/NotesPanel';
 import type { Contact } from '@/lib/types';
 
 export default function ContactsPage() {
@@ -17,6 +18,7 @@ export default function ContactsPage() {
   const [showModal, setShowModal] = useState(false);
   const [editingContact, setEditingContact] = useState<Contact | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [notesContact, setNotesContact] = useState<Contact | null>(null);
 
   async function loadContacts() {
     if (!currentBusiness) {
@@ -178,6 +180,15 @@ export default function ContactsPage() {
                               Edit
                             </button>
                             <button
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                setNotesContact(contact);
+                              }}
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                            >
+                              Notes
+                            </button>
+                            <button
                               onClick={() => handleDeleteContact(contact.id)}
                               className="w-full px-4 py-2 text-left text-sm text-red-400 hover:bg-red-500/10 transition"
                             >
@@ -209,6 +220,15 @@ export default function ContactsPage() {
         onClose={() => setEditingContact(null)}
         onSuccess={() => loadContacts()}
       />
+
+      {notesContact && currentBusiness ? (
+        <NotesPanel
+          businessId={currentBusiness.id}
+          title={`${notesContact.first_name} ${notesContact.last_name}`}
+          target={{ contactId: notesContact.id }}
+          onClose={() => setNotesContact(null)}
+        />
+      ) : null}
     </div>
   );
 }
