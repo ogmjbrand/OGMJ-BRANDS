@@ -13,7 +13,14 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { publishPage } from '@/lib/services/builder.service';
-import { loadEditablePage, loadWebsiteName, saveEditablePage, type EditablePage } from '@/lib/services/document-editor.service';
+import {
+  loadEditablePage,
+  loadWebsiteName,
+  loadWebsiteSettings,
+  saveEditablePage,
+  type EditablePage,
+  type EditableWebsiteSettings,
+} from '@/lib/services/document-editor.service';
 import { useDocumentEditor } from '@/lib/editor/useDocumentEditor';
 import { shouldAutoGenerate, type GenerationRequest } from '@/lib/editor/websiteGeneration';
 import { EditorToolbar } from '@/components/editor/EditorToolbar';
@@ -21,6 +28,7 @@ import { EditorCanvas } from '@/components/editor/EditorCanvas';
 import { EditorSidebar } from '@/components/editor/EditorSidebar';
 import { Inspector } from '@/components/editor/Inspector';
 import { SettingsDrawer } from '@/components/editor/SettingsDrawer';
+import { WebsiteSettingsDrawer } from '@/components/editor/WebsiteSettingsDrawer';
 import { AIAssistPanel } from '@/components/editor/AIAssistPanel';
 
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; page: EditablePage };
@@ -35,6 +43,8 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
   const [publishedStatus, setPublishedStatus] = useState<string | null>(null);
   const [websiteName, setWebsiteName] = useState(websiteId);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [websiteSettingsOpen, setWebsiteSettingsOpen] = useState(false);
+  const [websiteSettings, setWebsiteSettings] = useState<EditableWebsiteSettings | null>(null);
   const [aiAssistOpen, setAiAssistOpen] = useState(false);
   const [autoGenerate, setAutoGenerate] = useState<GenerationRequest | null>(null);
   const searchParams = useSearchParams();
@@ -43,6 +53,11 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
 
   useEffect(() => {
     loadWebsiteName(websiteId).then(setWebsiteName);
+    loadWebsiteSettings(websiteId)
+      .then(setWebsiteSettings)
+      .catch(() => {
+        // Non-fatal: the website-settings drawer just won't have anything to show until reopened/retried.
+      });
   }, [websiteId]);
 
   // Handoff from "New Website" -> AI creation mode (see the builder list
@@ -153,6 +168,7 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
         onSave={handleSave}
         onPublish={handlePublish}
         onOpenSettings={() => setSettingsOpen(true)}
+        onOpenWebsiteSettings={() => setWebsiteSettingsOpen(true)}
         onOpenAIAssist={() => setAiAssistOpen(true)}
       />
 
@@ -183,6 +199,18 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
           onSaved={({ version, ...next }) => {
             setPage((p) => ({ ...p, ...next }));
             setPageVersion(version); // keep in sync so the next content save's expectedVersion isn't stale (see handleSave)
+          }}
+        />
+      )}
+
+      {websiteSettingsOpen && websiteSettings && (
+        <WebsiteSettingsDrawer
+          websiteId={websiteId}
+          initial={websiteSettings}
+          onClose={() => setWebsiteSettingsOpen(false)}
+          onSaved={(next) => {
+            setWebsiteSettings(next);
+            setWebsiteName(next.name || websiteId);
           }}
         />
       )}

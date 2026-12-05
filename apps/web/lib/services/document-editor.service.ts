@@ -73,6 +73,55 @@ export async function loadWebsiteName(websiteId: string): Promise<string> {
   return result.data.name ?? websiteId;
 }
 
+export interface EditableWebsiteSettings {
+  name: string;
+  description: string;
+  faviconUrl: string;
+  seoTitle: string;
+  seoDescription: string;
+}
+
+/**
+ * Site-wide settings (name/description/favicon/SEO) -- distinct from
+ * `SettingsDrawer`'s per-PAGE title/slug/SEO. `GET /api/builder/sites/[id]`
+ * already selects every one of these columns and `PUT` already whitelists
+ * them (see that route), so this is purely wiring an existing API into the
+ * editor; no new route or schema change needed.
+ */
+export async function loadWebsiteSettings(websiteId: string): Promise<EditableWebsiteSettings> {
+  const res = await fetch(`/api/builder/sites/${websiteId}`, { method: 'GET' });
+  const result = await res.json();
+  if (!res.ok || !result.data) {
+    throw new Error(result.error || 'Failed to load website settings');
+  }
+  const site = result.data;
+  return {
+    name: site.name ?? '',
+    description: site.description ?? '',
+    faviconUrl: site.favicon_url ?? '',
+    seoTitle: site.seo_title ?? '',
+    seoDescription: site.seo_description ?? '',
+  };
+}
+
+export async function saveWebsiteSettings(websiteId: string, settings: EditableWebsiteSettings): Promise<void> {
+  const res = await fetch(`/api/builder/sites/${websiteId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: settings.name,
+      description: settings.description || null,
+      favicon_url: settings.faviconUrl || null,
+      seo_title: settings.seoTitle || null,
+      seo_description: settings.seoDescription || null,
+    }),
+  });
+  const result = await res.json();
+  if (!res.ok) {
+    throw new Error(result.error || 'Failed to save website settings');
+  }
+}
+
 /**
  * Validates before saving -- never writes a document that wouldn't pass the
  * same check the renderer/schema already enforce for AI- or user-authored

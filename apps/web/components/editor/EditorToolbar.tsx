@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Redo2, Undo2, Save, Monitor, Tablet, Smartphone, Sparkles, Eye, UploadCloud, Settings as SettingsIcon, Loader2 } from 'lucide-react';
+import { ArrowLeft, Redo2, Undo2, Save, Monitor, Tablet, Smartphone, Sparkles, Eye, UploadCloud, Settings as SettingsIcon, Globe, Loader2 } from 'lucide-react';
 import { VIEWPORTS, type DocumentEditor } from '@/lib/editor/useDocumentEditor';
 
 const VIEWPORT_ICONS = { base: Smartphone, md: Tablet, lg: Monitor } as const;
@@ -18,6 +18,7 @@ interface EditorToolbarProps {
   onSave: () => void;
   onPublish: () => void;
   onOpenSettings: () => void;
+  onOpenWebsiteSettings: () => void;
   onOpenAIAssist: () => void;
 }
 
@@ -33,6 +34,7 @@ export function EditorToolbar({
   onSave,
   onPublish,
   onOpenSettings,
+  onOpenWebsiteSettings,
   onOpenAIAssist,
 }: EditorToolbarProps) {
   return (
@@ -104,6 +106,10 @@ export function EditorToolbar({
         <Eye className="h-4 w-4" />
       </Link>
 
+      <button onClick={onOpenWebsiteSettings} title="Website settings" className="rounded-md p-2 text-[#9a9a9a] transition hover:bg-white/5 hover:text-[#E5E5E5]">
+        <Globe className="h-4 w-4" />
+      </button>
+
       <button onClick={onOpenSettings} title="Page settings" className="rounded-md p-2 text-[#9a9a9a] transition hover:bg-white/5 hover:text-[#E5E5E5]">
         <SettingsIcon className="h-4 w-4" />
       </button>
@@ -113,7 +119,7 @@ export function EditorToolbar({
         disabled={publishing}
         title={
           publishedStatus === 'published'
-            ? 'Published -- note: public anonymous visitors cannot view it yet, pending PR #72\'s still-unmerged public RLS policy'
+            ? 'Published -- note: public visitors can only view it once the public-site-rendering feature is merged and deployed'
             : 'Publish this page'
         }
         className="flex items-center gap-1.5 rounded-md border border-[#10B981]/30 px-3 py-1.5 text-xs font-medium text-[#10B981] transition hover:bg-[#10B981]/10 disabled:opacity-50"
