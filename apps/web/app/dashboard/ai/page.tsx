@@ -177,6 +177,12 @@ export default function AIPage() {
               with work you can ship — plans, campaigns, emails and sequences wired into
               the rest of your operating system.
             </p>
+            <Link
+              href="/dashboard/ai/memory"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm text-[#C8FF00] hover:underline"
+            >
+              Business memory →
+            </Link>
           </div>
           <div className="rounded-3xl border border-[#C8FF00]/10 bg-[#11151E]/90 p-4 text-sm text-[#F8F9FA]/70">
             <p className="font-semibold text-white">Speaking with: {activeAgent.label}</p>
