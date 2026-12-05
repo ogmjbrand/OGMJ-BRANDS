@@ -4,9 +4,18 @@ import React, { useEffect, useState } from 'react';
 import { Search, Plus, MoreHorizontal, AlertCircle } from 'lucide-react';
 import { Portal } from '@/components/ui/portal';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
-import { listContacts, deleteContact } from '@/lib/services/crm';
+import {
+  listContacts,
+  deleteContact,
+  listTags,
+  createTag,
+  deleteTag,
+  listContactTagsForContacts,
+  setContactTags,
+} from '@/lib/services/crm';
 import { CreateContactModal } from '@/components/CreateContactModal';
-import type { Contact } from '@/lib/types';
+import { TagPicker } from '@/components/crm/TagPicker';
+import type { Contact, CrmTag } from '@/lib/types';
 
 export default function ContactsPage() {
   const { currentBusiness } = useBusinessContext();
@@ -17,6 +26,8 @@ export default function ContactsPage() {
   const [showModal, setShowModal] = useState(false);
   const [editingContact, setEditingContact] = useState<Contact | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [tags, setTags] = useState<CrmTag[]>([]);
+  const [contactTags, setContactTagsMap] = useState<Record<string, CrmTag[]>>({});
 
   async function loadContacts() {
     if (!currentBusiness) {
@@ -27,17 +38,25 @@ export default function ContactsPage() {
     try {
       setLoading(true);
       setError(null);
-      const result = await listContacts(currentBusiness.id, {
-        page: 1,
-        pageSize: 20,
-        search: search || undefined,
-      });
+      const [result, tagsResult] = await Promise.all([
+        listContacts(currentBusiness.id, {
+          page: 1,
+          pageSize: 20,
+          search: search || undefined,
+        }),
+        listTags(currentBusiness.id),
+      ]);
 
       if (result.success && result.data) {
-        setContacts(result.data.items || []);
+        const items = result.data.items || [];
+        setContacts(items);
+        const tagMapResult = await listContactTagsForContacts(items.map((c) => c.id));
+        if (tagMapResult.success && tagMapResult.data) setContactTagsMap(tagMapResult.data);
       } else {
         setError(result.error?.message || 'Failed to load contacts');
       }
+
+      if (tagsResult.success && tagsResult.data) setTags(tagsResult.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       console.error('Failed to load contacts:', err);
@@ -53,6 +72,43 @@ export default function ContactsPage() {
 
     return () => clearTimeout(timer);
   }, [currentBusiness, search]);
+
+  async function handleCreateTag(input: { name: string; color: string }): Promise<CrmTag | null> {
+    if (!currentBusiness) return null;
+    const result = await createTag(currentBusiness.id, input);
+    if (result.success && result.data) {
+      setTags((prev) => [...prev, result.data!].sort((a, b) => a.name.localeCompare(b.name)));
+      return result.data;
+    }
+    alert(result.error?.message || 'Failed to create tag');
+    return null;
+  }
+
+  async function handleDeleteTag(tagId: string) {
+    if (!currentBusiness) return;
+    const result = await deleteTag(currentBusiness.id, tagId);
+    if (result.success) {
+      setTags((prev) => prev.filter((t) => t.id !== tagId));
+      setContactTagsMap((prev) => {
+        const next: Record<string, CrmTag[]> = {};
+        for (const [contactId, contactTagList] of Object.entries(prev)) {
+          next[contactId] = contactTagList.filter((t) => t.id !== tagId);
+        }
+        return next;
+      });
+    } else {
+      alert(result.error?.message || 'Failed to delete tag');
+    }
+  }
+
+  async function handleContactTagsChange(contactId: string, tagIds: string[]) {
+    setContactTagsMap((prev) => ({ ...prev, [contactId]: tags.filter((t) => tagIds.includes(t.id)) }));
+    const result = await setContactTags(contactId, tagIds);
+    if (!result.success) {
+      alert(result.error?.message || 'Failed to update tags');
+      loadContacts();
+    }
+  }
 
   async function handleDeleteContact(contactId: string) {
     if (!currentBusiness) return;
@@ -132,6 +188,7 @@ export default function ContactsPage() {
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Phone</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Status</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Lead Score</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold text-white">Tags</th>
                   <th className="px-6 py-4 text-right text-sm font-semibold text-white">Actions</th>
                 </tr>
               </thead>
@@ -154,6 +211,15 @@ export default function ContactsPage() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-sm text-[#C8FF00]/70">{contact.lead_score || 0}</td>
+                    <td className="px-6 py-4">
+                      <TagPicker
+                        availableTags={tags}
+                        selectedTagIds={(contactTags[contact.id] || []).map((t) => t.id)}
+                        onChange={(tagIds) => handleContactTagsChange(contact.id, tagIds)}
+                        onCreateTag={handleCreateTag}
+                        onDeleteTag={handleDeleteTag}
+                      />
+                    </td>
                     <td className="px-6 py-4 text-right relative">
                       <button
                         onClick={() => setOpenMenuId(openMenuId === contact.id ? null : contact.id)}
