@@ -40,7 +40,8 @@ describe('Email unsubscribe route', () => {
   });
 
   it('encodeUnsubscribeToken round-trips through a GET redirect without mutating data', async () => {
-    const { encodeUnsubscribeToken, GET } = await import('@/app/api/email/unsubscribe/route');
+    const { encodeUnsubscribeToken } = await import('@/lib/email/unsubscribe-token');
+    const { GET } = await import('@/app/api/email/unsubscribe/route');
     const token = encodeUnsubscribeToken('biz-1', 'buyer@example.com');
 
     const res = await GET(makeGetRequest(`http://localhost/api/email/unsubscribe?t=${token}`));
@@ -66,7 +67,8 @@ describe('Email unsubscribe route', () => {
   });
 
   it('records an unsubscribe from a valid token', async () => {
-    const { encodeUnsubscribeToken, POST } = await import('@/app/api/email/unsubscribe/route');
+    const { encodeUnsubscribeToken } = await import('@/lib/email/unsubscribe-token');
+    const { POST } = await import('@/app/api/email/unsubscribe/route');
     const token = encodeUnsubscribeToken('biz-1', 'Buyer@Example.com');
 
     const res = await POST(makePostRequest({ token, reason: 'too many emails' }));

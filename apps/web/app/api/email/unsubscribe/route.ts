@@ -1,23 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
-
-function decodeToken(token: string): { businessId: string; email: string } | null {
-  try {
-    const decoded = Buffer.from(token, 'base64url').toString('utf-8');
-    const sepIndex = decoded.indexOf(':');
-    if (sepIndex === -1) return null;
-    const businessId = decoded.slice(0, sepIndex);
-    const email = decoded.slice(sepIndex + 1);
-    if (!businessId || !email) return null;
-    return { businessId, email };
-  } catch {
-    return null;
-  }
-}
-
-export function encodeUnsubscribeToken(businessId: string, email: string): string {
-  return Buffer.from(`${businessId}:${email}`, 'utf-8').toString('base64url');
-}
+import { decodeUnsubscribeToken } from '@/lib/email/unsubscribe-token';
 
 async function recordUnsubscribe(businessId: string, email: string, reason?: string) {
   const supabase = await createServerClient();
@@ -38,7 +21,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Missing token' }, { status: 400 });
   }
 
-  const decoded = decodeToken(token);
+  const decoded = decodeUnsubscribeToken(token);
   if (!decoded) {
     return NextResponse.json({ error: 'Invalid unsubscribe link' }, { status: 400 });
   }
@@ -57,7 +40,7 @@ export async function POST(request: NextRequest) {
     let targetEmail = email;
 
     if (token) {
-      const decoded = decodeToken(token);
+      const decoded = decodeUnsubscribeToken(token);
       if (!decoded) {
         return NextResponse.json({ error: 'Invalid unsubscribe link' }, { status: 400 });
       }
