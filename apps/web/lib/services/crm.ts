@@ -15,6 +15,7 @@ import type {
   APIResponse,
   PaginatedResponse,
   PipelineStage,
+  CrmTag,
 } from "../types";
 
 // ================================
@@ -778,6 +779,168 @@ export async function listSupportTickets(
       error: { code: "LIST_TICKETS_ERROR", message },
       timestamp: new Date().toISOString(),
     };
+  }
+}
+
+// ================================
+// TAGS
+// ================================
+// A shared, business-level tag taxonomy, attachable to both contacts and
+// deals via the contact_tags/deal_tags join tables. Distinct from the
+// informal Contact.tags text[] column.
+
+export async function listTags(businessId: string): Promise<APIResponse<CrmTag[]>> {
+  try {
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("tags")
+      .select("*")
+      .eq("business_id", businessId)
+      .order("name", { ascending: true });
+
+    if (error) throw error;
+
+    return { success: true, data: data || [], timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load tags";
+    return { success: false, error: { code: "LIST_TAGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function createTag(
+  businessId: string,
+  input: { name: string; color?: string }
+): Promise<APIResponse<CrmTag>> {
+  try {
+    const supabase = createClient();
+    const { data, error } = await (supabase as any)
+      .from("tags")
+      .insert({
+        business_id: businessId,
+        name: input.name,
+        ...(input.color ? { color: input.color } : {}),
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    return { success: true, data, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to create tag";
+    return { success: false, error: { code: "CREATE_TAG_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function deleteTag(businessId: string, tagId: string): Promise<APIResponse<null>> {
+  try {
+    const supabase = createClient();
+    const { error } = await supabase.from("tags").delete().eq("id", tagId).eq("business_id", businessId);
+
+    if (error) throw error;
+
+    return { success: true, data: null, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to delete tag";
+    return { success: false, error: { code: "DELETE_TAG_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function listContactTagsForContacts(
+  contactIds: string[]
+): Promise<APIResponse<Record<string, CrmTag[]>>> {
+  try {
+    if (contactIds.length === 0) {
+      return { success: true, data: {}, timestamp: new Date().toISOString() };
+    }
+
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("contact_tags")
+      .select("contact_id, tags(*)")
+      .in("contact_id", contactIds);
+
+    if (error) throw error;
+
+    const map: Record<string, CrmTag[]> = {};
+    for (const row of (data as any[]) || []) {
+      if (!row.tags) continue;
+      (map[row.contact_id] ||= []).push(row.tags);
+    }
+
+    return { success: true, data: map, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load contact tags";
+    return { success: false, error: { code: "LIST_CONTACT_TAGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function setContactTags(contactId: string, tagIds: string[]): Promise<APIResponse<null>> {
+  try {
+    const supabase = createClient();
+
+    const { error: deleteError } = await supabase.from("contact_tags").delete().eq("contact_id", contactId);
+    if (deleteError) throw deleteError;
+
+    if (tagIds.length > 0) {
+      const { error: insertError } = await (supabase as any)
+        .from("contact_tags")
+        .insert(tagIds.map((tagId) => ({ contact_id: contactId, tag_id: tagId })));
+      if (insertError) throw insertError;
+    }
+
+    return { success: true, data: null, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to update contact tags";
+    return { success: false, error: { code: "SET_CONTACT_TAGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function listDealTagsForDeals(dealIds: string[]): Promise<APIResponse<Record<string, CrmTag[]>>> {
+  try {
+    if (dealIds.length === 0) {
+      return { success: true, data: {}, timestamp: new Date().toISOString() };
+    }
+
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("deal_tags")
+      .select("deal_id, tags(*)")
+      .in("deal_id", dealIds);
+
+    if (error) throw error;
+
+    const map: Record<string, CrmTag[]> = {};
+    for (const row of (data as any[]) || []) {
+      if (!row.tags) continue;
+      (map[row.deal_id] ||= []).push(row.tags);
+    }
+
+    return { success: true, data: map, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load deal tags";
+    return { success: false, error: { code: "LIST_DEAL_TAGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function setDealTags(dealId: string, tagIds: string[]): Promise<APIResponse<null>> {
+  try {
+    const supabase = createClient();
+
+    const { error: deleteError } = await supabase.from("deal_tags").delete().eq("deal_id", dealId);
+    if (deleteError) throw deleteError;
+
+    if (tagIds.length > 0) {
+      const { error: insertError } = await (supabase as any)
+        .from("deal_tags")
+        .insert(tagIds.map((tagId) => ({ deal_id: dealId, tag_id: tagId })));
+      if (insertError) throw insertError;
+    }
+
+    return { success: true, data: null, timestamp: new Date().toISOString() };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to update deal tags";
+    return { success: false, error: { code: "SET_DEAL_TAGS_ERROR", message }, timestamp: new Date().toISOString() };
   }
 }
 
