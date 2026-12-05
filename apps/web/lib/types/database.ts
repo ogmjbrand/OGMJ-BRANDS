@@ -7,6 +7,10 @@ export type LeadTemperature = 'hot' | 'warm' | 'cold'
 // Appointment Types
 export type AppointmentStatus = 'scheduled' | 'confirmed' | 'completed' | 'cancelled' | 'no_show' | 'rescheduled'
 
+// Task Types
+export type TaskStatus = 'todo' | 'in_progress' | 'completed' | 'cancelled'
+export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent'
+
 // Email Sequence Types
 export type SequenceStatus = 'draft' | 'active' | 'paused' | 'archived'
 
@@ -44,6 +48,26 @@ export interface Lead {
     phone?: string
     company_name?: string
   } | null
+}
+
+export interface Task {
+  id: string
+  business_id: string
+  title: string
+  description?: string | null
+  status: TaskStatus
+  priority: TaskPriority
+  assigned_to?: string | null
+  due_date?: string | null
+  completed_at?: string | null
+  tags?: string[] | null
+  metadata?: Record<string, unknown> | null
+  project_id?: string | null
+  client_id?: string | null
+  estimated_hours?: number | null
+  actual_hours?: number | null
+  created_at: string
+  updated_at: string
 }
 
 export interface Appointment {
