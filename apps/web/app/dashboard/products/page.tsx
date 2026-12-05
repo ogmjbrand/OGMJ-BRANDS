@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useProducts } from '@/lib/hooks'
-import { Plus, Trash2, Package, Sparkles, Tag, DollarSign } from 'lucide-react'
+import { Plus, Trash2, Package, Sparkles, Tag, DollarSign, Boxes } from 'lucide-react'
 import { Portal } from '@/components/ui/portal'
 import { createClient } from '@/lib/supabase/client'
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards'
@@ -13,6 +13,8 @@ const emptyProductForm = {
   type: 'physical' as const,
   status: 'draft' as const,
   price: 0,
+  trackStock: false,
+  stockQuantity: 0,
 }
 
 export default function ProductsPage() {
@@ -49,6 +51,9 @@ export default function ProductsPage() {
         type: newProduct.type,
         status: newProduct.status,
         price: newProduct.price,
+        track_stock: newProduct.trackStock,
+        is_unlimited: !newProduct.trackStock,
+        stock_quantity: newProduct.trackStock ? newProduct.stockQuantity : 0,
       })
     } else {
       await createProduct({
@@ -59,6 +64,9 @@ export default function ProductsPage() {
         status: newProduct.status,
         price: newProduct.price,
         currency: 'USD',
+        track_stock: newProduct.trackStock,
+        is_unlimited: !newProduct.trackStock,
+        stock_quantity: newProduct.trackStock ? newProduct.stockQuantity : 0,
       })
     }
     setNewProduct(emptyProductForm)
@@ -74,6 +82,8 @@ export default function ProductsPage() {
       type: (product.type as any) || 'physical',
       status: (product.status as any) || 'draft',
       price: product.price,
+      trackStock: !!product.track_stock,
+      stockQuantity: product.stock_quantity ?? 0,
     })
     setShowCreateModal(true)
   }
@@ -123,6 +133,31 @@ export default function ProductsPage() {
                 <option value="course">Course</option>
               </select>
               <input type="number" placeholder="Price" value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: parseFloat(e.target.value) })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
+              {newProduct.type === 'physical' ? (
+                <div className="space-y-3 rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] p-4">
+                  <label className="flex items-center gap-2 text-sm text-[#F8F9FA]/80">
+                    <input
+                      type="checkbox"
+                      checked={newProduct.trackStock}
+                      onChange={(e) => setNewProduct({ ...newProduct, trackStock: e.target.checked })}
+                      className="h-4 w-4 rounded border-[#C8FF00]/30 bg-[#0E1116] text-[#C8FF00] focus:ring-[#C8FF00]"
+                    />
+                    Track stock quantity
+                  </label>
+                  {newProduct.trackStock ? (
+                    <input
+                      type="number"
+                      min={0}
+                      placeholder="Quantity in stock"
+                      value={newProduct.stockQuantity}
+                      onChange={(e) => setNewProduct({ ...newProduct, stockQuantity: parseInt(e.target.value, 10) || 0 })}
+                      className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#0E1116] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]"
+                    />
+                  ) : (
+                    <p className="text-xs text-[#F8F9FA]/50">Unlimited stock — this product never runs out.</p>
+                  )}
+                </div>
+              ) : null}
             </div>
             <div className="mt-6 flex gap-4">
               <button
@@ -161,6 +196,16 @@ export default function ProductsPage() {
                 <p className="text-xs uppercase tracking-[0.24em] text-[#C8FF00]/60">Price</p>
                 <p className="mt-1 text-2xl font-semibold text-[#C8FF00]">${product.price.toFixed(2)}</p>
               </div>
+              {product.track_stock ? (
+                <div className="mt-3 flex items-center gap-2">
+                  <Boxes className="h-4 w-4 text-[#F8F9FA]/40" />
+                  {(product.stock_quantity ?? 0) > 0 ? (
+                    <span className="text-sm text-[#F8F9FA]/60">{product.stock_quantity} in stock</span>
+                  ) : (
+                    <span className="rounded-full bg-red-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-400">Out of stock</span>
+                  )}
+                </div>
+              ) : null}
               <div className="mt-5 flex gap-2">
                 <button
                   onClick={() => handleEditProduct(product)}
