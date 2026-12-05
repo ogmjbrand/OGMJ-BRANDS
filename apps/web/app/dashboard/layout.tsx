@@ -26,6 +26,7 @@ import {
   Store,
   Megaphone,
   Tag,
+  Webhook,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -44,6 +45,7 @@ const dashboardNav = [
   { href: '/dashboard/marketing', label: 'Marketing', icon: Megaphone },
   { href: '/dashboard/workflows', label: 'Workflows', icon: Sparkles },
   { href: '/dashboard/integrations', label: 'Integrations', icon: Plug },
+  { href: '/dashboard/webhooks', label: 'Webhooks', icon: Webhook },
   { href: '/dashboard/team', label: 'Team', icon: UsersRound },
   { href: '/dashboard/partner', label: 'Partner Hub', icon: Handshake },
   { href: '/dashboard/marketplace', label: 'Marketplace', icon: Store },
