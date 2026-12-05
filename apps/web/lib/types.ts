@@ -279,6 +279,26 @@ export interface Webhook {
   updated_at: string;
 }
 
+// Email audience segments. `type` beyond "manual" (dynamic/import/segment) is
+// stored but the UI here only builds/manages "manual" lists — dynamic
+// filter_rules evaluation isn't wired up anywhere yet.
+export type SubscriberListType = "manual" | "dynamic" | "import" | "segment";
+
+export interface SubscriberList {
+  id: string;
+  business_id: string;
+  owner_id?: string;
+  name: string;
+  description?: string;
+  type: SubscriberListType;
+  filter_rules: Record<string, any>;
+  count: number;
+  is_active: boolean;
+  double_optin: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export type WebhookLogStatus = 'pending' | 'success' | 'failed';
 
 export interface WebhookLog {
@@ -293,6 +313,18 @@ export interface WebhookLog {
   attempt: number;
   duration_ms?: number | null;
   fired_at: string;
+}
+
+export type ListContactStatus = "subscribed" | "unsubscribed" | "bounced" | "complained" | "pending";
+
+export interface ListContact {
+  list_id: string;
+  contact_id: string;
+  subscribed_at: string;
+  unsubscribed_at?: string;
+  status: ListContactStatus;
+  source?: string;
+  metadata: Record<string, any>;
 }
 
 // ================================
