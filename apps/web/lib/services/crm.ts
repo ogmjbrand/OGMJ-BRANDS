@@ -384,6 +384,90 @@ export async function createDeal(
   }
 }
 
+// Converts a lead into a CRM contact + deal: creates a contact from the
+// lead's own fields if it isn't linked to one yet, creates a deal against
+// that contact, then marks the lead converted and links it to the contact.
+// Leaves the lead's status untouched if the deal creation itself fails, so a
+// failed conversion can be retried rather than silently losing the lead.
+export async function convertLeadToDeal(
+  businessId: string,
+  lead: {
+    id: string;
+    contact_id?: string | null;
+    first_name?: string | null;
+    last_name?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    company?: string | null;
+  },
+  dealInput: { title: string; value: number; currency?: CreateDealInput["currency"] }
+): Promise<APIResponse<Deal>> {
+  try {
+    const supabase = createClient();
+
+    let contactId = lead.contact_id || null;
+
+    if (!contactId) {
+      const contactResult = await createContact(businessId, {
+        business_id: businessId,
+        first_name: lead.first_name || undefined,
+        last_name: lead.last_name || undefined,
+        email: lead.email || undefined,
+        phone: lead.phone || undefined,
+        company_name: lead.company || undefined,
+      });
+
+      if (!contactResult.success || !contactResult.data) {
+        return {
+          success: false,
+          error: contactResult.error || { code: "CREATE_CONTACT_ERROR", message: "Failed to create a contact for this lead" },
+          timestamp: new Date().toISOString(),
+        };
+      }
+
+      contactId = contactResult.data.id;
+    }
+
+    const dealResult = await createDeal(businessId, {
+      business_id: businessId,
+      contact_id: contactId,
+      title: dealInput.title,
+      value: dealInput.value,
+      currency: dealInput.currency,
+    });
+
+    if (!dealResult.success || !dealResult.data) {
+      return dealResult;
+    }
+
+    const { error: leadUpdateError } = await (supabase as any)
+      .from("leads")
+      .update({ status: "converted", contact_id: contactId, updated_at: new Date().toISOString() })
+      .eq("id", lead.id)
+      .eq("business_id", businessId);
+
+    if (leadUpdateError) {
+      return {
+        success: false,
+        error: {
+          code: "CONVERT_LEAD_PARTIAL",
+          message: `Deal created, but failed to mark the lead converted: ${leadUpdateError.message}`,
+        },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return dealResult;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to convert lead to deal";
+    return {
+      success: false,
+      error: { code: "CONVERT_LEAD_ERROR", message },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
 export async function getDeal(
   businessId: string,
   dealId: string
