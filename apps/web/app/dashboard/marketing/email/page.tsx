@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Sparkles, Send, Trash2, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Send, Trash2, Mail, Users, ArrowUpRight } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { SectionPanel } from '@/components/dashboard/EmpireCards';
 import {
@@ -94,9 +95,19 @@ export default function EmailMarketingPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-white">Email Marketing</h1>
-        <p className="mt-1 text-sm text-[#F8F9FA]/60">Create and send campaigns to your contacts, with AI-assisted copy.</p>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-white">Email Marketing</h1>
+          <p className="mt-1 text-sm text-[#F8F9FA]/60">Create and send campaigns to your contacts, with AI-assisted copy.</p>
+        </div>
+        <Link
+          href="/dashboard/marketing/email/lists"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-xs font-medium text-white transition hover:border-[#C8FF00]/30 hover:text-[#C8FF00]"
+        >
+          <Users className="h-3.5 w-3.5" />
+          Subscriber lists
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
       <SectionPanel title="New campaign">
