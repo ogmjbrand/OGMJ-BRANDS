@@ -28,6 +28,7 @@ import {
   Tag,
   Webhook,
   Images,
+  LayoutGrid,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -48,6 +49,7 @@ const dashboardNav = [
   { href: '/dashboard/integrations', label: 'Integrations', icon: Plug },
   { href: '/dashboard/webhooks', label: 'Webhooks', icon: Webhook },
   { href: '/dashboard/team', label: 'Team', icon: UsersRound },
+  { href: '/dashboard/workspaces', label: 'Workspaces', icon: LayoutGrid },
   { href: '/dashboard/partner', label: 'Partner Hub', icon: Handshake },
   { href: '/dashboard/marketplace', label: 'Marketplace', icon: Store },
   { href: '/dashboard/discounts', label: 'Discounts', icon: Tag },
