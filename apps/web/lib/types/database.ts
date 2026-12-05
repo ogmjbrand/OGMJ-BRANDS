@@ -18,6 +18,10 @@ export type SequenceStatus = 'draft' | 'active' | 'paused' | 'archived'
 export type ProductType = 'physical' | 'digital' | 'service' | 'subscription' | 'course'
 export type ProductStatus = 'draft' | 'active' | 'out_of_stock' | 'archived'
 
+// Discount Code Types
+export type DiscountType = 'percentage' | 'fixed' | 'free_shipping' | 'buy_x_get_y'
+export type DiscountAppliesTo = 'all' | 'specific_products' | 'specific_categories'
+
 // Messaging Types
 export type MessageType = 'text' | 'image' | 'file' | 'system' | 'mention'
 
@@ -128,6 +132,30 @@ export interface Product {
   stock_quantity?: number
   track_stock?: boolean
   is_unlimited?: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface DiscountCode {
+  id: string
+  business_id: string
+  code: string
+  name?: string | null
+  description?: string | null
+  type: DiscountType
+  value: number
+  minimum_order?: number | null
+  maximum_discount?: number | null
+  currency: string
+  applies_to: DiscountAppliesTo
+  applies_to_ids?: string[]
+  usage_limit?: number | null
+  usage_limit_per_customer?: number | null
+  times_used: number
+  is_active: boolean
+  starts_at: string
+  expires_at?: string | null
+  metadata?: Record<string, unknown> | null
   created_at: string
   updated_at: string
 }
