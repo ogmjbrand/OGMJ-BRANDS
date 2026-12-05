@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Sparkles, Send, Trash2, Mail } from 'lucide-react';
+import { Sparkles, Send, Trash2, Mail, MailX } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { SectionPanel } from '@/components/dashboard/EmpireCards';
 import {
@@ -12,6 +12,11 @@ import {
   generateEmailContent,
   type EmailCampaign,
 } from '@/lib/services/email-marketing.service';
+import {
+  listUnsubscribes,
+  removeUnsubscribe,
+  type EmailUnsubscribe,
+} from '@/lib/services/email-unsubscribe.service';
 
 export default function EmailMarketingPage() {
   const { currentBusiness } = useBusinessContext();
@@ -23,6 +28,9 @@ export default function EmailMarketingPage() {
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
+  const [unsubscribes, setUnsubscribes] = useState<EmailUnsubscribe[]>([]);
+  const [unsubscribesLoading, setUnsubscribesLoading] = useState(true);
+
   const [form, setForm] = useState({ name: '', subject: '', body: '', topic: '', statusFilter: '' });
 
   const load = useCallback(async () => {
@@ -33,9 +41,24 @@ export default function EmailMarketingPage() {
     setLoading(false);
   }, [currentBusiness]);
 
+  const loadUnsubscribes = useCallback(async () => {
+    if (!currentBusiness) return;
+    setUnsubscribesLoading(true);
+    const result = await listUnsubscribes(currentBusiness.id);
+    if (result.success && result.data) setUnsubscribes(result.data);
+    setUnsubscribesLoading(false);
+  }, [currentBusiness]);
+
   useEffect(() => {
     load();
-  }, [load]);
+    loadUnsubscribes();
+  }, [load, loadUnsubscribes]);
+
+  async function handleRemoveUnsubscribe(id: string) {
+    if (!confirm('Remove this address from the unsubscribe list? They will be able to receive campaigns again.')) return;
+    await removeUnsubscribe(id);
+    loadUnsubscribes();
+  }
 
   async function handleGenerateAI() {
     if (!currentBusiness || !form.topic.trim()) return;
@@ -215,6 +238,42 @@ export default function EmailMarketingPage() {
                     </button>
                   </div>
                 ) : null}
+              </div>
+            ))}
+          </div>
+        )}
+      </SectionPanel>
+
+      <SectionPanel
+        title="Unsubscribed"
+        subtitle={unsubscribesLoading ? undefined : `${unsubscribes.length} address${unsubscribes.length === 1 ? '' : 'es'}`}
+      >
+        {unsubscribesLoading ? (
+          <p className="text-sm text-[#F8F9FA]/50">Loading…</p>
+        ) : unsubscribes.length === 0 ? (
+          <p className="text-sm text-[#F8F9FA]/50">No one has unsubscribed yet.</p>
+        ) : (
+          <div className="space-y-2">
+            {unsubscribes.map((u) => (
+              <div key={u.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <MailX className="h-3.5 w-3.5 text-[#F8F9FA]/40" />
+                  <div>
+                    <p className="text-sm font-medium text-white">{u.email}</p>
+                    <p className="text-xs text-[#F8F9FA]/50">
+                      {new Date(u.unsubscribed_at).toLocaleDateString()}
+                      {u.reason ? ` · ${u.reason}` : ''}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveUnsubscribe(u.id)}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-red-500/20 text-red-400 transition hover:bg-red-500/10"
+                  title="Remove from unsubscribe list"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             ))}
           </div>
