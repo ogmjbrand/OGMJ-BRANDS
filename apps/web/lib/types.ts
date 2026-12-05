@@ -241,6 +241,39 @@ export interface Interaction {
   created_by?: string;
 }
 
+// Sub-groupings within a business (teams/departments/projects), distinct
+// from the flat business_members list. `created_by` is left unset on
+// insert -- the DB has a stray UNIQUE(created_by) constraint that would
+// otherwise let a user create at most one workspace across the whole
+// platform, not per business; that looks like a schema bug, not fixed here
+// since fixing it needs a migration.
+export interface Workspace {
+  id: string;
+  business_id: string;
+  name: string;
+  description?: string;
+  slug: string;
+  is_default: boolean;
+  color: string;
+  icon?: string;
+  settings: Record<string, any>;
+  created_by?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type WorkspaceMemberRole = "owner" | "admin" | "member" | "viewer";
+
+export interface WorkspaceMember {
+  id: string;
+  workspace_id: string;
+  business_id: string;
+  user_id: string;
+  role: WorkspaceMemberRole;
+  is_active: boolean;
+  created_at: string;
+}
+
 // ================================
 // BUILDER TYPES
 // ================================
