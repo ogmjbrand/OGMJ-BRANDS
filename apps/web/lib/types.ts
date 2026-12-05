@@ -241,6 +241,51 @@ export interface Interaction {
   created_by?: string;
 }
 
+export type FormFieldType = 'text' | 'email' | 'phone' | 'textarea' | 'select';
+
+export interface FormField {
+  id: string;
+  type: FormFieldType;
+  label: string;
+  required: boolean;
+  options?: string[];
+}
+
+export type FormStatus = 'active' | 'inactive' | 'archived';
+
+// A lead-capture form. Public submission is NOT wired up yet -- `forms`
+// has no public-read RLS policy (only business-member ALL), so rendering
+// it publicly or accepting anonymous submissions needs either a new RLS
+// policy or a reviewed service-role route. This covers the business-side
+// CRUD + responses only.
+export interface CrmForm {
+  id: string;
+  business_id: string;
+  name: string;
+  description?: string;
+  fields: FormField[];
+  settings: Record<string, any>;
+  style: Record<string, any>;
+  redirect_url?: string;
+  webhook_url?: string;
+  status: FormStatus;
+  submissions: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CrmFormResponse {
+  id: string;
+  form_id: string;
+  business_id: string;
+  contact_id?: string | null;
+  data: Record<string, any>;
+  ip_address?: string | null;
+  user_agent?: string | null;
+  referrer?: string | null;
+  created_at: string;
+}
+
 // ================================
 // BUILDER TYPES
 // ================================
