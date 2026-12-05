@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
 import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/email/resend';
+import { encodeUnsubscribeToken } from '@/app/api/email/unsubscribe/route';
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -61,7 +62,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ error: contactsError.message }, { status: 400 });
     }
 
-    const recipients = (contacts as any[]) ?? [];
+    const { data: unsubscribes } = await supabase
+      .from('email_unsubscribes')
+      .select('email')
+      .eq('business_id', (campaign as any).business_id);
+
+    const unsubscribedEmails = new Set(((unsubscribes as any[]) ?? []).map((u) => String(u.email).toLowerCase()));
+
+    const recipients = ((contacts as any[]) ?? []).filter(
+      (contact) => !unsubscribedEmails.has(String(contact.email).toLowerCase())
+    );
     if (recipients.length === 0) {
       return NextResponse.json({ error: 'No matching recipients with an email address' }, { status: 400 });
     }
@@ -72,13 +82,23 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     let sent = 0;
     let failed = 0;
 
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://ogmjbrands.com';
+
     for (const contact of recipients) {
       try {
+        const unsubscribeToken = encodeUnsubscribeToken((campaign as any).business_id, contact.email);
+        const unsubscribeUrl = `${appUrl}/api/email/unsubscribe?t=${unsubscribeToken}`;
+        const html =
+          `${(campaign as any).body.replace(/\n/g, '<br/>')}` +
+          `<p style="margin-top:32px;font-size:11px;color:#9ca3af;">` +
+          `<a href="${unsubscribeUrl}" style="color:#9ca3af;">Unsubscribe</a> from these emails.` +
+          `</p>`;
+
         const { data: sendResult, error: sendError } = await resend.emails.send({
           from: RESEND_FROM_EMAIL,
           to: contact.email,
           subject: (campaign as any).subject,
-          html: (campaign as any).body.replace(/\n/g, '<br/>'),
+          html,
         });
 
         await (supabase as any).from('email_sends').insert({
