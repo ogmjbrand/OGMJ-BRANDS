@@ -232,7 +232,10 @@ export async function deleteInvoice(invoiceId: string) {
 }
 
 /**
- * Mark invoice as sent
+ * Mark invoice as sent, without emailing the client. Prefer
+ * `sendInvoiceToClient` for the normal "Send" action -- this is kept for
+ * callers that only want the status flip (e.g. marking an invoice sent
+ * through some other channel).
  */
 export async function markInvoiceAsSent(invoiceId: string) {
   const supabase = createClient();
@@ -245,6 +248,23 @@ export async function markInvoiceAsSent(invoiceId: string) {
 
   if (error) throw error;
   return data as unknown as Invoice;
+}
+
+/**
+ * Emails the invoice to its client (via the server-side Resend route, same
+ * pattern already used for team invites) and marks it sent once delivery
+ * succeeds. Throws with the API's error message on failure -- e.g. when the
+ * client has no email on file, or email sending isn't configured.
+ */
+export async function sendInvoiceToClient(invoiceId: string): Promise<Invoice> {
+  const response = await fetch(`/api/invoices/${invoiceId}/send`, { method: 'POST' });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || 'Failed to send invoice');
+  }
+
+  return result.data as Invoice;
 }
 
 /**

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Download, Send, CheckCircle2, CircleDollarSign } from 'lucide-react';
 import {
   getInvoice,
-  markInvoiceAsSent,
+  sendInvoiceToClient,
   markInvoiceAsPaid,
 } from '@/lib/services/invoices.service';
 import jsPDF from 'jspdf';
@@ -38,10 +38,11 @@ export default function InvoiceDetailPage({ params }: { params: { id: string } }
 
     setActionLoading(true);
     try {
-      const updated = await markInvoiceAsSent(invoice.id);
+      const updated = await sendInvoiceToClient(invoice.id);
       setInvoice(updated as any);
     } catch (err) {
       console.error('Failed to send invoice:', err);
+      alert(err instanceof Error ? err.message : 'Failed to send invoice');
     } finally {
       setActionLoading(false);
     }
