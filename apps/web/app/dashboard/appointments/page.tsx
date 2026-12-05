@@ -1,10 +1,11 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { CalendarDays, Clock3, MapPin, Plus, Sparkles, Video } from 'lucide-react'
+import { CalendarDays, CheckCircle2, Clock3, MapPin, Plus, Sparkles, Trash2, Video, XCircle } from 'lucide-react'
 import { Portal } from '@/components/ui/portal'
 import { createClient } from '@/lib/supabase/client'
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards'
+import type { AppointmentStatus } from '@/lib/types/database'
 
 interface Appointment {
   id: string
@@ -36,6 +37,7 @@ export default function AppointmentsPage() {
   const [creating, setCreating] = useState(false)
   const [createError, setCreateError] = useState<string | null>(null)
   const [newAppt, setNewAppt] = useState({ title: '', startTime: '', endTime: '', location: '', meetingUrl: '', description: '' })
+  const [actioningId, setActioningId] = useState<string | null>(null)
 
   useEffect(() => {
     async function fetchBusinessId() {
@@ -140,6 +142,44 @@ export default function AppointmentsPage() {
     }
   }
 
+  async function handleUpdateStatus(appointmentId: string, status: AppointmentStatus) {
+    setActioningId(appointmentId)
+    try {
+      const { error: updateError } = await supabase
+        .from('appointments')
+        .update({ status, updated_at: new Date().toISOString() } as any)
+        .eq('id', appointmentId)
+
+      if (updateError) throw updateError
+      await fetchAppointments()
+    } catch (err) {
+      console.error('Failed to update appointment status:', err)
+      alert(err instanceof Error ? err.message : 'Failed to update appointment status')
+    } finally {
+      setActioningId(null)
+    }
+  }
+
+  async function handleDeleteAppointment(appointmentId: string, title: string) {
+    if (!window.confirm(`Delete appointment "${title}"? This cannot be undone.`)) return
+
+    setActioningId(appointmentId)
+    try {
+      const { error: deleteError } = await supabase
+        .from('appointments')
+        .delete()
+        .eq('id', appointmentId)
+
+      if (deleteError) throw deleteError
+      await fetchAppointments()
+    } catch (err) {
+      console.error('Failed to delete appointment:', err)
+      alert(err instanceof Error ? err.message : 'Failed to delete appointment')
+    } finally {
+      setActioningId(null)
+    }
+  }
+
   const upcomingCount = appointments.filter((appt) => new Date(appt.start_time) >= new Date()).length
   const scheduledCount = appointments.filter((appt) => (appt.status ?? 'scheduled') === 'scheduled').length
 
@@ -221,6 +261,36 @@ export default function AppointmentsPage() {
                       <Video className="h-4 w-4" /> Join meeting
                     </a>
                   ) : null}
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[#C8FF00]/10 pt-4">
+                    {statusLabel !== 'completed' && (
+                      <button
+                        type="button"
+                        disabled={actioningId === appt.id}
+                        onClick={() => handleUpdateStatus(appt.id, 'completed')}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/20 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10 disabled:opacity-50"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Mark completed
+                      </button>
+                    )}
+                    {statusLabel !== 'cancelled' && statusLabel !== 'completed' && (
+                      <button
+                        type="button"
+                        disabled={actioningId === appt.id}
+                        onClick={() => handleUpdateStatus(appt.id, 'cancelled')}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/20 px-3 py-1.5 text-xs font-medium text-[#F8F9FA]/70 transition hover:bg-[#C8FF00]/10 disabled:opacity-50"
+                      >
+                        <XCircle className="h-3.5 w-3.5" /> Cancel
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={actioningId === appt.id}
+                      onClick={() => handleDeleteAppointment(appt.id, appt.title)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-red-500/20 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Delete
+                    </button>
+                  </div>
                 </div>
               )
             })}
