@@ -28,6 +28,7 @@ import {
   Tag,
   Webhook,
   Images,
+  Wrench,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -35,6 +36,7 @@ import { Portal } from '@/components/ui/portal';
 const dashboardNav = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/dashboard/invoices', label: 'Invoices', icon: Receipt },
+  { href: '/dashboard/services', label: 'Services', icon: Wrench },
   { href: '/dashboard/crm/contacts', label: 'Contacts', icon: Users },
   { href: '/dashboard/crm/deals', label: 'Deals', icon: Briefcase },
   { href: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare },
