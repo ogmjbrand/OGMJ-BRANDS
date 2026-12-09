@@ -25,6 +25,7 @@ let updatedInvoiceResult: { data: unknown; error: unknown } = {
 let updateCalls: any[] = [];
 let resendConfigured = true;
 let sendMock = vi.fn().mockResolvedValue({ data: { id: 'email-1' }, error: null });
+let emailLogInserts: any[] = [];
 
 vi.mock('@/lib/auth.server', () => ({
   getCurrentUserServer: () => Promise.resolve(currentUser),
@@ -93,6 +94,14 @@ vi.mock('@/lib/supabase/server', () => ({
             },
           };
         }
+        if (table === 'email_logs') {
+          return {
+            insert(values: any) {
+              emailLogInserts.push(values);
+              return Promise.resolve({ data: null, error: null });
+            },
+          };
+        }
         throw new Error(`unexpected table ${table}`);
       },
     }),
@@ -128,6 +137,7 @@ describe('POST /api/invoices/[id]/send', () => {
     updateCalls = [];
     resendConfigured = true;
     sendMock = vi.fn().mockResolvedValue({ data: { id: 'email-1' }, error: null });
+    emailLogInserts = [];
   });
 
   it('emails the client and marks the invoice sent', async () => {
@@ -143,6 +153,14 @@ describe('POST /api/invoices/[id]/send', () => {
     });
     expect(updateCalls[0]).toMatchObject({ status: 'sent' });
     expect(body.data.status).toBe('sent');
+    expect(emailLogInserts).toHaveLength(1);
+    expect(emailLogInserts[0]).toMatchObject({
+      business_id: 'biz-1',
+      to_email: 'client@example.com',
+      template: 'invoice_send',
+      status: 'sent',
+      provider_id: 'email-1',
+    });
   });
 
   it('returns 401 when unauthenticated', async () => {
@@ -190,5 +208,6 @@ describe('POST /api/invoices/[id]/send', () => {
     const res = await POST(makeRequest(), { params: Promise.resolve({ id: 'inv-1' }) });
     expect(res.status).toBe(502);
     expect(updateCalls.length).toBe(0);
+    expect(emailLogInserts).toHaveLength(0);
   });
 });
