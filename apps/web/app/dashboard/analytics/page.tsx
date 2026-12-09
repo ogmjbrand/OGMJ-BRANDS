@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   TrendingUp,
   Users,
@@ -190,6 +191,9 @@ export default function AnalyticsPage() {
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Analytics that read like a boardroom briefing.</h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#F8F9FA]/70">Track performance, monitor momentum and translate data into your next growth move.</p>
+            <Link href="/dashboard/analytics/custom-events" className="mt-3 inline-flex items-center gap-1 text-sm text-[#C8FF00] hover:underline">
+              <Activity className="h-3.5 w-3.5" /> Custom events log
+            </Link>
           </div>
           <div className="flex flex-wrap gap-2">
             {timeframes.map((period) => (
