@@ -141,3 +141,47 @@ export async function deletePlatformSetting(key: string): Promise<APIResponse<nu
     return { success: false, error: { code: "DELETE_PLATFORM_SETTING_ERROR", message }, timestamp: new Date().toISOString() };
   }
 }
+
+export interface CronJobLog {
+  id: string;
+  job_name: string;
+  status: string;
+  started_at: string | null;
+  completed_at: string | null;
+  duration_ms: number | null;
+  records_processed: number | null;
+  error: string | null;
+  metadata: Record<string, unknown> | null;
+  created_at: string | null;
+}
+
+export interface ListCronJobLogsFilters {
+  jobName?: string;
+  status?: string;
+  limit?: number;
+}
+
+export async function listCronJobLogs(filters?: ListCronJobLogsFilters): Promise<APIResponse<CronJobLog[]>> {
+  try {
+    const params = new URLSearchParams();
+    if (filters?.jobName) params.set("jobName", filters.jobName);
+    if (filters?.status) params.set("status", filters.status);
+    if (filters?.limit) params.set("limit", String(filters.limit));
+    const query = params.toString();
+    const response = await fetch(`/api/admin/cron-logs${query ? `?${query}` : ""}`);
+    return parseResponse(response, "LIST_CRON_JOB_LOGS_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load cron job logs";
+    return { success: false, error: { code: "LIST_CRON_JOB_LOGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function deleteCronJobLog(id: string): Promise<APIResponse<null>> {
+  try {
+    const response = await fetch(`/api/admin/cron-logs/${id}`, { method: "DELETE" });
+    return parseResponse(response, "DELETE_CRON_JOB_LOG_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to delete cron job log";
+    return { success: false, error: { code: "DELETE_CRON_JOB_LOG_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
