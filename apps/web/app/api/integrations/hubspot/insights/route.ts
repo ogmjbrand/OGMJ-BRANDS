@@ -5,6 +5,7 @@ import { getCurrentUserServer as getCurrentUser } from "@/lib/auth.server";
 import { AI_MODEL, buildSystemPrompt, getAnthropicClient, isAIConfigured } from "@/lib/ai/anthropic";
 
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 const INSIGHTS_INSTRUCTIONS = `You're reviewing a business's HubSpot-synced CRM data (mirrored from HubSpot into OGMJ's own CRM). Produce:
 
 1. A 2-3 sentence executive summary of relationship health.
@@ -136,6 +137,15 @@ export async function POST(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === "text")
       .map((block) => block.text)
       .join("");
+
+    await logAIUsage({
+      businessId,
+      userId: user.id,
+      feature: 'ai:generate:hubspot-insights',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+    });
 
     return NextResponse.json({ success: true, data: { text, generatedAt: new Date().toISOString() } }, { status: 200 });
   } catch (error) {

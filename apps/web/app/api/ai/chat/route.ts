@@ -9,6 +9,7 @@ import {
   isAIConfigured,
 } from '@/lib/ai/anthropic';
 import { enforceAIUsageLimit, resolveUserBusinessId } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 import { WEBSITE_EDIT_TOOLS, executeWebsiteEditTool } from '@/lib/ai/tools/websiteEditTool';
 
 export const runtime = 'nodejs';
@@ -85,6 +86,9 @@ export async function POST(request: NextRequest) {
     const encoder = new TextEncoder();
     let activeStream: ReturnType<typeof client.messages.stream> | null = null;
 
+    let promptTokens = 0;
+    let responseTokens = 0;
+
     const readable = new ReadableStream<Uint8Array>({
       async start(controller) {
         try {
@@ -110,9 +114,19 @@ export async function POST(request: NextRequest) {
 
             const final = await stream.finalMessage();
             conversation.push({ role: 'assistant', content: final.content });
+            promptTokens += final.usage?.input_tokens ?? 0;
+            responseTokens += final.usage?.output_tokens ?? 0;
 
             if (final.stop_reason !== 'tool_use') {
               controller.close();
+              await logAIUsage({
+                businessId: usageBusinessId,
+                userId: user.id,
+                feature: 'ai:chat',
+                promptTokens,
+                responseTokens,
+                model: AI_MODEL,
+              });
               return;
             }
 
@@ -139,6 +153,14 @@ export async function POST(request: NextRequest) {
             encoder.encode('\n\n[Stopped after several tool calls without a final answer — try rephrasing your request.]')
           );
           controller.close();
+          await logAIUsage({
+            businessId: usageBusinessId,
+            userId: user.id,
+            feature: 'ai:chat',
+            promptTokens,
+            responseTokens,
+            model: AI_MODEL,
+          });
         } catch (error) {
           console.error('AI stream interrupted:', error);
           controller.enqueue(
