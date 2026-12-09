@@ -14,8 +14,13 @@ import {
   Trash2,
   KeyRound,
   User,
+  Bookmark,
+  Check,
 } from 'lucide-react';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
+import { useBusinessContext } from '@/lib/context/BusinessContext';
+import { getCurrentUser } from '@/lib/auth';
+import { saveAIContent } from '@/lib/services/ai-content.service';
 
 type ChatRole = 'user' | 'assistant';
 
@@ -72,11 +77,14 @@ function renderMessageContent(content: string): React.ReactNode {
 }
 
 export default function AIPage() {
+  const { currentBusiness } = useBusinessContext();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<{ message: string; hint?: string } | null>(null);
   const [selectedAgent, setSelectedAgent] = useState<string>('ceo');
+  const [savedIndexes, setSavedIndexes] = useState<Set<number>>(new Set());
+  const [savingIndex, setSavingIndex] = useState<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -154,6 +162,26 @@ export default function AIPage() {
     }
   }
 
+  async function handleSave(index: number, prompt: string, output: string) {
+    if (!currentBusiness || savedIndexes.has(index) || savingIndex !== null) return;
+    setSavingIndex(index);
+    try {
+      const user = await getCurrentUser();
+      if (!user) return;
+      const res = await saveAIContent(currentBusiness.id, user.id, {
+        tool: selectedAgent,
+        prompt,
+        output,
+        title: output.slice(0, 80),
+      });
+      if (res.success) {
+        setSavedIndexes((prev) => new Set(prev).add(index));
+      }
+    } finally {
+      setSavingIndex(null);
+    }
+  }
+
   function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
@@ -195,6 +223,8 @@ export default function AIPage() {
         <SectionPanel
           title="AI command room"
           subtitle={`Direct ${activeAgent.label.toLowerCase()} with one focused request`}
+          actionLabel="Content library"
+          actionHref="/dashboard/ai/library"
         >
           <div
             ref={scrollRef}
@@ -245,6 +275,25 @@ export default function AIPage() {
                       Thinking…
                     </span>
                   )}
+                  {message.role === 'assistant' && message.content && !streaming && (
+                    <button
+                      onClick={() =>
+                        handleSave(index, messages[index - 1]?.content ?? '', message.content)
+                      }
+                      disabled={savedIndexes.has(index) || savingIndex === index}
+                      className="mt-2 flex items-center gap-1.5 text-xs text-[#F8F9FA]/40 transition hover:text-[#C8FF00] disabled:cursor-default disabled:text-[#C8FF00]"
+                    >
+                      {savedIndexes.has(index) ? (
+                        <>
+                          <Check className="h-3 w-3" /> Saved to library
+                        </>
+                      ) : (
+                        <>
+                          <Bookmark className="h-3 w-3" /> {savingIndex === index ? 'Saving...' : 'Save to library'}
+                        </>
+                      )}
+                    </button>
+                  )}
                 </div>
                 {message.role === 'user' && (
                   <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-white">
@@ -280,6 +329,7 @@ export default function AIPage() {
                     stopStreaming();
                     setMessages([]);
                     setError(null);
+                    setSavedIndexes(new Set());
                   }}
                   className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-4 py-2 text-xs text-[#F8F9FA]/60 transition hover:border-[#C8FF00]/40 hover:text-white"
                 >
