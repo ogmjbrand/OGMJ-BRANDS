@@ -5,6 +5,7 @@ import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 const GAP_SYSTEM = `You are an SEO/content strategist reviewing what a business has already published against its stated content pillars. Return ONLY valid JSON (no markdown fences): {"summary": "string (2-3 sentences)", "wellCovered": ["string", ...], "gaps": [{"pillar": "string", "suggestion": "string"}, ...] (3-6 items), "quickWins": ["string", ...] (2-4 specific, immediately actionable content ideas)}.`;
 
 export async function POST(request: NextRequest) {
@@ -76,6 +77,15 @@ export async function POST(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === 'text')
       .map((block) => block.text)
       .join('');
+
+    await logAIUsage({
+      businessId,
+      userId: user.id,
+      feature: 'ai:generate:seo-gaps',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+    });
 
     let parsed: Record<string, unknown> = {};
     try {

@@ -12,6 +12,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/email/resend';
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 
 type SupabaseClient = Awaited<ReturnType<typeof createServerClient>>;
 
@@ -36,13 +37,26 @@ export interface RunWorkflowFailure {
 
 export type RunWorkflowResult = RunWorkflowSuccess | RunWorkflowFailure;
 
-async function generateText(system: string, prompt: string, maxTokens: number): Promise<string> {
+async function generateText(
+  system: string,
+  prompt: string,
+  maxTokens: number,
+  usage: { businessId: string; userId: string; feature: string },
+): Promise<string> {
   const client = getAnthropicClient();
   const response = await client.messages.create({
     model: AI_MODEL,
     max_tokens: maxTokens,
     system,
     messages: [{ role: 'user', content: prompt }],
+  });
+  await logAIUsage({
+    businessId: usage.businessId,
+    userId: usage.userId,
+    feature: usage.feature,
+    promptTokens: response.usage.input_tokens,
+    responseTokens: response.usage.output_tokens,
+    model: AI_MODEL,
   });
   return response.content
     .filter((block): block is Anthropic.TextBlock => block.type === 'text')
@@ -109,7 +123,8 @@ async function executeAction(
         const text = await generateText(
           'You write a single Instagram caption for OGMJ BRANDS businesses. Return only the caption text, no commentary, no quotes.',
           `Write a caption for a post inspired by this automation: "${workflowName}"${workflowDescription ? ` — ${workflowDescription}` : ''}`,
-          300
+          300,
+          { businessId, userId, feature: 'ai:workflow:social-post' }
         );
         caption = text.trim();
       } catch (err) {
@@ -140,7 +155,8 @@ async function executeAction(
         report = await generateText(
           'You write a short 3-bullet business snapshot for a founder. Plain text, no markdown headers.',
           `Contacts: ${contacts.count ?? 0}. Open deal value: ${openValue}. Workflow context: "${workflowName}"${workflowDescription ? ` — ${workflowDescription}` : ''}.`,
-          400
+          400,
+          { businessId, userId, feature: 'ai:workflow:generate-report' }
         );
       } catch (err) {
         return { status: 'failed', error: err instanceof Error ? err.message : 'AI generation failed' };
