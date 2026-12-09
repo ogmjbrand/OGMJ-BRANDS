@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { AlertCircle, CreditCard, Users, Shield, Bell, Check, Sparkles, Settings2, Building2 } from 'lucide-react';
+import { AlertCircle, CreditCard, Users, Shield, Bell, Check, Sparkles, Settings2, Building2, Key, Copy, Trash2 } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
 import { listUserBusinesses } from '@/lib/services/business';
 import { getBusinessSettings, updateBusinessSettings } from '@/lib/services/settings.service';
+import { listApiKeys, createApiKey, revokeApiKey, API_KEY_SCOPES, type ApiKey, type ApiKeyScope } from '@/lib/services/api-keys.service';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
 import type { Business } from '@/lib/types';
@@ -102,6 +103,68 @@ export default function SettingsPage() {
       setBusinessError(result.error?.message || 'Failed to update business settings');
     }
     setSaving(false);
+  }
+
+  const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
+  const [apiKeysLoading, setApiKeysLoading] = useState(false);
+  const [apiKeysError, setApiKeysError] = useState<string | null>(null);
+  const [showCreateKeyForm, setShowCreateKeyForm] = useState(false);
+  const [newKeyName, setNewKeyName] = useState('');
+  const [newKeyScopes, setNewKeyScopes] = useState<ApiKeyScope[]>(['read']);
+  const [creatingKey, setCreatingKey] = useState(false);
+  const [revealedKey, setRevealedKey] = useState<string | null>(null);
+
+  async function loadApiKeys() {
+    if (!currentBusiness) return;
+    setApiKeysLoading(true);
+    setApiKeysError(null);
+    const result = await listApiKeys(currentBusiness.id);
+    if (result.success && result.data) {
+      setApiKeys(result.data);
+    } else {
+      setApiKeysError(result.error?.message || 'Failed to load API keys');
+    }
+    setApiKeysLoading(false);
+  }
+
+  useEffect(() => {
+    loadApiKeys();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentBusiness]);
+
+  async function handleCreateApiKey() {
+    if (!currentBusiness || !newKeyName.trim()) return;
+    setCreatingKey(true);
+    setApiKeysError(null);
+    const result = await createApiKey(currentBusiness.id, {
+      name: newKeyName.trim(),
+      scopes: newKeyScopes,
+    });
+    if (result.success && result.data) {
+      setRevealedKey(result.data.plaintextKey);
+      setNewKeyName('');
+      setNewKeyScopes(['read']);
+      setShowCreateKeyForm(false);
+      await loadApiKeys();
+    } else {
+      setApiKeysError(result.error?.message || 'Failed to create API key');
+    }
+    setCreatingKey(false);
+  }
+
+  async function handleRevokeApiKey(keyId: string) {
+    if (!currentBusiness) return;
+    if (!window.confirm('Revoke this API key? Any integration using it will stop working immediately.')) return;
+    const result = await revokeApiKey(currentBusiness.id, keyId);
+    if (result.success) {
+      await loadApiKeys();
+    } else {
+      setApiKeysError(result.error?.message || 'Failed to revoke API key');
+    }
+  }
+
+  function toggleNewKeyScope(scope: ApiKeyScope) {
+    setNewKeyScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
   }
 
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
@@ -530,6 +593,95 @@ export default function SettingsPage() {
                   className="rounded-full bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
                 >
                   {mfaLoading ? 'Starting...' : 'Enable 2FA'}
+                </button>
+              )}
+            </SectionPanel>
+
+            <SectionPanel title="API keys" subtitle="Generate keys for integrations and scripts to authenticate with your workspace">
+              {apiKeysError && <div className="mb-4 rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{apiKeysError}</div>}
+
+              {revealedKey && (
+                <div className="mb-4 rounded-[1.1rem] border border-[#C8FF00]/30 bg-[#C8FF00]/5 p-4">
+                  <p className="text-sm font-medium text-[#C8FF00]">Copy this key now — you won&apos;t be able to see it again.</p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <code className="flex-1 overflow-x-auto rounded-lg bg-[#07070A] px-3 py-2 text-xs text-white">{revealedKey}</code>
+                    <button
+                      onClick={() => navigator.clipboard?.writeText(revealedKey)}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8FF00]/20 text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+                      title="Copy key"
+                    >
+                      <Copy className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <button onClick={() => setRevealedKey(null)} className="mt-3 text-xs text-[#F8F9FA]/60 hover:text-white">Done, I&apos;ve saved it</button>
+                </div>
+              )}
+
+              <div className="space-y-3">
+                {apiKeysLoading ? (
+                  <p className="text-sm text-[#F8F9FA]/60">Loading...</p>
+                ) : apiKeys.length === 0 ? (
+                  <p className="text-sm text-[#F8F9FA]/60">No API keys yet.</p>
+                ) : (
+                  apiKeys.map((key) => (
+                    <div key={key.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                      <div>
+                        <p className="font-semibold text-white">{key.name}</p>
+                        <p className="mt-1 text-xs text-[#F8F9FA]/60">
+                          <span className="font-mono">{key.keyPrefix}...</span> · {key.scopes.join(', ') || 'no scopes'} · {key.isActive ? 'Active' : 'Revoked'}
+                          {key.lastUsedAt ? ` · Last used ${new Date(key.lastUsedAt).toLocaleDateString()}` : ' · Never used'}
+                        </p>
+                      </div>
+                      {key.isActive && (
+                        <button
+                          onClick={() => handleRevokeApiKey(key.id)}
+                          className="rounded-full border border-red-500/30 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20"
+                          title="Revoke key"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {showCreateKeyForm ? (
+                <div className="mt-4 space-y-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                  <input
+                    type="text"
+                    placeholder="Key name (e.g. Zapier integration)"
+                    value={newKeyName}
+                    onChange={(e) => setNewKeyName(e.target.value)}
+                    className="w-full rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-4 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                  />
+                  <div className="flex gap-3">
+                    {API_KEY_SCOPES.map((scope) => (
+                      <label key={scope} className="flex items-center gap-2 text-sm text-[#F8F9FA]/70">
+                        <input type="checkbox" checked={newKeyScopes.includes(scope)} onChange={() => toggleNewKeyScope(scope)} className="h-4 w-4" />
+                        {scope}
+                      </label>
+                    ))}
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={handleCreateApiKey}
+                      disabled={creatingKey || !newKeyName.trim()}
+                      className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+                    >
+                      {creatingKey ? 'Creating...' : 'Create key'}
+                    </button>
+                    <button onClick={() => setShowCreateKeyForm(false)} className="rounded-full border border-[#C8FF00]/10 px-4 py-2 text-sm text-[#F8F9FA]/60 transition hover:text-white">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={() => setShowCreateKeyForm(true)}
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                >
+                  <Key className="h-4 w-4" /> New API key
                 </button>
               )}
             </SectionPanel>
