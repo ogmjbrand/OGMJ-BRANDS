@@ -7,6 +7,13 @@ import { getCurrentUser } from '@/lib/auth';
 import { listUserBusinesses } from '@/lib/services/business';
 import { getBusinessSettings, updateBusinessSettings } from '@/lib/services/settings.service';
 import { listApiKeys, createApiKey, revokeApiKey, API_KEY_SCOPES, type ApiKey, type ApiKeyScope } from '@/lib/services/api-keys.service';
+import {
+  listBusinessPreferences,
+  setBusinessPreference,
+  resetBusinessPreference,
+  BUSINESS_PREFERENCE_DEFS,
+  type BusinessPreferenceRow,
+} from '@/lib/services/business-preferences.service';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
 import type { Business } from '@/lib/types';
@@ -431,6 +438,8 @@ export default function SettingsPage() {
           </SectionPanel>
         )}
 
+        {activeTab === 'general' && <BusinessPreferencesPanel businessId={currentBusiness?.id} />}
+
         {activeTab === 'business' && (
           <SectionPanel title="Business profile" subtitle="Details used across invoices, documents and your workspace">
             {businessLoading ? (
@@ -726,6 +735,117 @@ export default function SettingsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function BusinessPreferencesPanel({ businessId }: { businessId: string | undefined }) {
+  const [rows, setRows] = useState<Record<string, unknown>>({});
+  const [loading, setLoading] = useState(true);
+  const [savingKey, setSavingKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!businessId) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    listBusinessPreferences(businessId).then((res) => {
+      if (res.success && res.data) {
+        const byKey: Record<string, unknown> = {};
+        for (const row of res.data as BusinessPreferenceRow[]) byKey[row.key] = row.value;
+        setRows(byKey);
+      }
+      setLoading(false);
+    });
+  }, [businessId]);
+
+  async function handleChange(key: string, value: boolean | number | string) {
+    if (!businessId) return;
+    setSavingKey(key);
+    const res = await setBusinessPreference(businessId, key, value);
+    if (res.success) setRows((prev) => ({ ...prev, [key]: value }));
+    setSavingKey(null);
+  }
+
+  async function handleReset(key: string) {
+    if (!businessId) return;
+    setSavingKey(key);
+    const res = await resetBusinessPreference(businessId, key);
+    if (res.success) {
+      setRows((prev) => {
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    }
+    setSavingKey(null);
+  }
+
+  return (
+    <SectionPanel title="Preferences" subtitle="Business-wide defaults used across the dashboard">
+      {!businessId ? (
+        <p className="text-sm text-[#C8FF00]/60">Select a business to manage its preferences.</p>
+      ) : loading ? (
+        <p className="text-sm text-[#C8FF00]/60">Loading preferences...</p>
+      ) : (
+        <div className="space-y-5">
+          {BUSINESS_PREFERENCE_DEFS.map((def) => {
+            const current = rows[def.key] ?? def.default;
+            const isDefault = rows[def.key] === undefined;
+            return (
+              <div key={def.key} className="flex items-start justify-between gap-4 border-b border-[#C8FF00]/10 pb-4 last:border-0 last:pb-0">
+                <div>
+                  <p className="text-sm font-medium text-white">{def.label}</p>
+                  <p className="mt-0.5 text-xs text-[#C8FF00]/50">{def.description}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  {def.type === 'boolean' && (
+                    <input
+                      type="checkbox"
+                      checked={Boolean(current)}
+                      disabled={savingKey === def.key}
+                      onChange={(e) => handleChange(def.key, e.target.checked)}
+                      className="h-5 w-5"
+                      aria-label={def.label}
+                    />
+                  )}
+                  {def.type === 'select' && (
+                    <select
+                      value={String(current)}
+                      disabled={savingKey === def.key}
+                      onChange={(e) => handleChange(def.key, e.target.value)}
+                      className="rounded-[0.9rem] border border-[#C8FF00]/10 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                    >
+                      {def.options!.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                  )}
+                  {def.type === 'number' && (
+                    <input
+                      type="number"
+                      value={Number(current)}
+                      disabled={savingKey === def.key}
+                      onChange={(e) => handleChange(def.key, Number(e.target.value))}
+                      className="w-24 rounded-[0.9rem] border border-[#C8FF00]/10 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                    />
+                  )}
+                  {!isDefault && (
+                    <button
+                      onClick={() => handleReset(def.key)}
+                      disabled={savingKey === def.key}
+                      className="text-xs text-[#C8FF00]/40 hover:text-[#C8FF00]"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </SectionPanel>
   );
 }
 
