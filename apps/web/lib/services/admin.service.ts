@@ -141,3 +141,36 @@ export async function deletePlatformSetting(key: string): Promise<APIResponse<nu
     return { success: false, error: { code: "DELETE_PLATFORM_SETTING_ERROR", message }, timestamp: new Date().toISOString() };
   }
 }
+
+export interface PlatformAuditLogEntry {
+  id: string;
+  admin_id: string | null;
+  action: string;
+  target_type: string;
+  target_id: string | null;
+  target_email: string | null;
+  details: Record<string, unknown>;
+  ip_address: string | null;
+  created_at: string;
+}
+
+export async function listPlatformAuditLog(filters?: {
+  action?: string;
+  targetType?: string;
+  limit?: number;
+  before?: string;
+}): Promise<APIResponse<PlatformAuditLogEntry[]>> {
+  try {
+    const params = new URLSearchParams();
+    if (filters?.action) params.set("action", filters.action);
+    if (filters?.targetType) params.set("target_type", filters.targetType);
+    if (filters?.limit) params.set("limit", String(filters.limit));
+    if (filters?.before) params.set("before", filters.before);
+    const qs = params.toString();
+    const response = await fetch(`/api/admin/audit-log${qs ? `?${qs}` : ""}`);
+    return parseResponse(response, "LIST_PLATFORM_AUDIT_LOG_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load platform audit log";
+    return { success: false, error: { code: "LIST_PLATFORM_AUDIT_LOG_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}

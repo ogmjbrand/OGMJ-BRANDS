@@ -9,6 +9,7 @@ let settingsRows: any[] = [
 let insertedValues: any = null;
 let updatedValues: { key: string; values: any } | null = null;
 let deletedKey: string | null = null;
+let auditLogInserts: any[] = [];
 
 vi.mock('@/lib/auth.server', () => ({
   getCurrentUserServer: () => Promise.resolve(currentUser),
@@ -24,6 +25,14 @@ vi.mock('@/lib/supabase/server', () => ({
         throw new Error(`unexpected rpc ${fn}`);
       },
       from(table: string) {
+        if (table === 'platform_audit_log') {
+          return {
+            insert(values: any) {
+              auditLogInserts.push(values);
+              return Promise.resolve({ data: null, error: null });
+            },
+          };
+        }
         if (table !== 'platform_settings') throw new Error(`unexpected table ${table}`);
         return {
           select() {
@@ -106,6 +115,7 @@ describe('Platform settings admin routes', () => {
     insertedValues = null;
     updatedValues = null;
     deletedKey = null;
+    auditLogInserts = [];
   });
 
   it('rejects an unauthenticated list request', async () => {
@@ -129,6 +139,7 @@ describe('Platform settings admin routes', () => {
     const res = await POST(makePostRequest({ key: 'new_flag', value: true }));
     expect(res.status).toBe(403);
     expect(insertedValues).toBeNull();
+    expect(auditLogInserts).toHaveLength(0);
   });
 
   it('creates a setting as an admin', async () => {
@@ -139,6 +150,8 @@ describe('Platform settings admin routes', () => {
     expect(body.success).toBe(true);
     expect(insertedValues.key).toBe('signup_enabled');
     expect(insertedValues.value).toBe(true);
+    expect(auditLogInserts).toHaveLength(1);
+    expect(auditLogInserts[0].action).toBe('platform_setting.create');
   });
 
   it("REGRESSION: a non-admin user can't update a setting", async () => {
@@ -157,6 +170,8 @@ describe('Platform settings admin routes', () => {
     expect(body.success).toBe(true);
     expect(updatedValues?.key).toBe('maintenance_mode');
     expect(updatedValues?.values.value).toBe(true);
+    expect(auditLogInserts).toHaveLength(1);
+    expect(auditLogInserts[0].action).toBe('platform_setting.update');
   });
 
   it("REGRESSION: a non-admin user can't delete a setting", async () => {
@@ -172,5 +187,7 @@ describe('Platform settings admin routes', () => {
     const res = await DELETE(makePatchRequest({}), keyParams);
     expect(res.status).toBe(200);
     expect(deletedKey).toBe('maintenance_mode');
+    expect(auditLogInserts).toHaveLength(1);
+    expect(auditLogInserts[0].action).toBe('platform_setting.delete');
   });
 });
