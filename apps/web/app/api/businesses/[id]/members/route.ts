@@ -2,6 +2,7 @@ import { createServerClient } from '@/lib/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/email/resend';
+import { logEmailSend } from '@/lib/email/log-email';
 
 export async function GET(
   request: NextRequest,
@@ -185,12 +186,23 @@ export async function POST(
         const appUrl = (process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin).replace(/\/$/, '');
         const inviteUrl = `${appUrl}/invite/${token}`;
         const businessName = (business as any)?.name || 'a business on OGMJ BRANDS';
+        const subject = `You've been invited to join ${businessName} on OGMJ BRANDS`;
 
-        await getResendClient().emails.send({
+        const { data: sendResult, error: sendError } = await getResendClient().emails.send({
           from: RESEND_FROM_EMAIL,
           to: email,
-          subject: `You've been invited to join ${businessName} on OGMJ BRANDS`,
+          subject,
           html: `<p>You've been invited to join <strong>${businessName}</strong> as a ${role} on OGMJ BRANDS.</p><p><a href="${inviteUrl}">Accept invitation</a></p><p>This link expires in 7 days.</p>`,
+        });
+
+        await logEmailSend(supabase, {
+          businessId,
+          toEmail: email,
+          subject,
+          template: 'team_invite',
+          status: sendError ? 'failed' : 'sent',
+          providerId: sendResult?.id ?? null,
+          metadata: { role },
         });
       } catch (emailError) {
         console.error('Error sending invitation email:', emailError);
