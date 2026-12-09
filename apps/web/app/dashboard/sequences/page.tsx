@@ -6,13 +6,15 @@ import { Plus, Play, Pause, Trash2, Mail, Users } from 'lucide-react'
 import { Portal } from '@/components/ui/portal'
 import { createClient } from '@/lib/supabase/client'
 import { SequenceStepsEditor } from '@/components/sequences/SequenceStepsEditor'
+import { EnrollmentsManager } from '@/components/sequences/EnrollmentsManager'
 
 export default function SequencesPage() {
   const [businessId, setBusinessId] = useState<string>('')
   const [newSequenceName, setNewSequenceName] = useState('')
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [editingSequence, setEditingSequence] = useState<{ id: string; name: string } | null>(null)
-  const { sequences, loading, error, createSequence, updateStatus, deleteSequence } = useEmailSequences(businessId)
+  const [enrollingSequence, setEnrollingSequence] = useState<{ id: string; name: string } | null>(null)
+  const { sequences, loading, error, createSequence, updateStatus, deleteSequence, refetch } = useEmailSequences(businessId)
 
   React.useEffect(() => {
     const fetchBusinessId = async () => {
@@ -152,6 +154,13 @@ export default function SequencesPage() {
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
+              <button
+                onClick={() => setEnrollingSequence({ id: sequence.id, name: sequence.name })}
+                className="mt-2 w-full flex items-center justify-center gap-1.5 px-3 py-2 border border-[#C8FF00]/15 rounded-sm text-[#C8FF00]/80 hover:text-[#C8FF00] hover:bg-[#C8FF00]/5 font-medium text-xs transition"
+              >
+                <Users className="w-3.5 h-3.5" />
+                Manage enrollments
+              </button>
             </div>
           ))}
         </div>
@@ -175,6 +184,18 @@ export default function SequencesPage() {
           sequenceId={editingSequence.id}
           sequenceName={editingSequence.name}
           onClose={() => setEditingSequence(null)}
+        />
+      )}
+
+      {enrollingSequence && (
+        <EnrollmentsManager
+          businessId={businessId}
+          sequenceId={enrollingSequence.id}
+          sequenceName={enrollingSequence.name}
+          onClose={() => {
+            setEnrollingSequence(null)
+            refetch()
+          }}
         />
       )}
     </div>
