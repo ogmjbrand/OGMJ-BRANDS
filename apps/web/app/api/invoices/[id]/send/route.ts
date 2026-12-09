@@ -3,6 +3,7 @@ import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { NextRequest } from 'next/server';
 import { createErrorResponse, createSuccessResponse, handleApiError } from '@/lib/utils/api';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/email/resend';
+import { logEmailSend } from '@/lib/email/log-email';
 
 function formatCurrency(amount: number, currency: string) {
   try {
@@ -104,12 +105,23 @@ export async function POST(
       .single();
     const businessName = (business as any)?.name || 'your service provider';
 
+    const subject = `Invoice ${(invoice as any).invoice_number} from ${businessName}`;
     try {
-      await getResendClient().emails.send({
+      const { data: sendResult, error: sendError } = await getResendClient().emails.send({
         from: RESEND_FROM_EMAIL,
         to: clientEmail,
-        subject: `Invoice ${(invoice as any).invoice_number} from ${businessName}`,
+        subject,
         html: buildInvoiceEmailHtml(invoice, businessName),
+      });
+      await logEmailSend(supabase, {
+        businessId: (invoice as any).business_id,
+        toEmail: clientEmail,
+        toName: (invoice as any).clients?.name ?? null,
+        subject,
+        template: 'invoice_send',
+        status: sendError ? 'failed' : 'sent',
+        providerId: sendResult?.id ?? null,
+        metadata: { invoice_id: invoiceId, invoice_number: (invoice as any).invoice_number },
       });
     } catch (emailError) {
       console.error('Error sending invoice email:', emailError);

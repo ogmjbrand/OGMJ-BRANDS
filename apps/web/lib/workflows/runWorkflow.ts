@@ -11,6 +11,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { createServerClient } from '@/lib/supabase/server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 import { getResendClient, isResendConfigured, RESEND_FROM_EMAIL } from '@/lib/email/resend';
+import { logEmailSend } from '@/lib/email/log-email';
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
 
 type SupabaseClient = Awaited<ReturnType<typeof createServerClient>>;
@@ -77,6 +78,15 @@ async function executeAction(
         to: contact.email,
         subject: workflowName,
         html: `<p>Hi ${name},</p><p>${workflowDescription || 'This is an automated update from ' + workflowName + '.'}</p>`,
+      });
+      await logEmailSend(supabase, {
+        businessId,
+        toEmail: contact.email,
+        toName: name !== 'there' ? name : null,
+        subject: workflowName,
+        template: 'workflow_send_email',
+        status: sendError ? 'failed' : 'sent',
+        providerId: sendResult?.id ?? null,
       });
       if (sendError) {
         return { status: 'failed', error: sendError.message };
