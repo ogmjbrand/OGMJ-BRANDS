@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   UserPlus,
   Clock,
@@ -8,6 +9,7 @@ import {
   Shield,
   Activity,
   Mail,
+  ShieldPlus,
 } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { SectionPanel } from '@/components/dashboard/EmpireCards';
@@ -152,11 +154,20 @@ export default function TeamPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-white">Team</h1>
-        <p className="mt-1 text-sm text-[#F8F9FA]/60">
-          Invite teammates, manage roles, and see who did what across your business.
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-white">Team</h1>
+          <p className="mt-1 text-sm text-[#F8F9FA]/60">
+            Invite teammates, manage roles, and see who did what across your business.
+          </p>
+        </div>
+        <Link
+          href="/dashboard/team/roles"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C8FF00]/20 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+        >
+          <ShieldPlus className="h-3.5 w-3.5" />
+          Manage custom roles
+        </Link>
       </div>
 
       <SectionPanel title="Invite a teammate" subtitle="They'll get access once they accept the invite.">
