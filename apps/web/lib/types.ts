@@ -228,17 +228,24 @@ export interface PipelineStage {
   color: string;
 }
 
+export type InteractionDirection = "inbound" | "outbound";
+
 export interface Interaction {
   id: string;
   business_id: string;
   contact_id: string;
-  deal_id?: string;
+  deal_id?: string | null;
   type: InteractionType;
-  subject?: string;
-  body?: string;
+  subject?: string | null;
+  body?: string | null;
+  direction?: InteractionDirection | null;
+  duration_secs?: number | null;
+  outcome?: string | null;
+  scheduled_at?: string | null;
+  completed_at?: string | null;
   metadata: Record<string, any>;
   created_at: string;
-  created_by?: string;
+  created_by?: string | null;
 }
 
 // ================================
