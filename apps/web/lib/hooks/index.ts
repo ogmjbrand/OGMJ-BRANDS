@@ -10,5 +10,6 @@ export { useFeatureFlags } from './useFeatureFlags'
 export { useWorkflows } from './useWorkflows'
 export { useSocialPosts } from './useSocialPosts'
 export { useSocialAccounts } from './useSocialAccounts'
+export { useNotifications } from './useNotifications'
 
 
