@@ -640,6 +640,44 @@ export async function deleteDeal(
 // INTERACTIONS
 // ================================
 
+export async function listInteractions(
+  businessId: string,
+  target: { contactId?: string; dealId?: string }
+): Promise<APIResponse<Interaction[]>> {
+  try {
+    const supabase = createClient();
+
+    let query = (supabase as any)
+      .from("interactions")
+      .select("*")
+      .eq("business_id", businessId);
+
+    if (target.contactId) {
+      query = query.eq("contact_id", target.contactId);
+    }
+    if (target.dealId) {
+      query = query.eq("deal_id", target.dealId);
+    }
+
+    const { data, error } = await query.order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      data: (data as Interaction[]) || [],
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to list interactions";
+    return {
+      success: false,
+      error: { code: "LIST_INTERACTIONS_ERROR", message },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
 export async function createInteraction(
   businessId: string,
   contactId: string,
@@ -672,6 +710,66 @@ export async function createInteraction(
     return {
       success: false,
       error: { code: "CREATE_INTERACTION_ERROR", message },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
+export async function updateInteraction(
+  businessId: string,
+  interactionId: string,
+  updates: Partial<Interaction>
+): Promise<APIResponse<Interaction>> {
+  try {
+    const supabase = createClient();
+
+    const { data, error } = await (supabase as any)
+      .from("interactions")
+      .update(updates)
+      .eq("id", interactionId)
+      .eq("business_id", businessId)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      data,
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Interaction update failed";
+    return {
+      success: false,
+      error: { code: "UPDATE_INTERACTION_ERROR", message },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
+export async function deleteInteraction(businessId: string, interactionId: string): Promise<APIResponse<null>> {
+  try {
+    const supabase = createClient();
+
+    const { error } = await supabase
+      .from("interactions")
+      .delete()
+      .eq("id", interactionId)
+      .eq("business_id", businessId);
+
+    if (error) throw error;
+
+    return {
+      success: true,
+      data: null,
+      timestamp: new Date().toISOString(),
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to delete interaction";
+    return {
+      success: false,
+      error: { code: "DELETE_INTERACTION_ERROR", message },
       timestamp: new Date().toISOString(),
     };
   }
