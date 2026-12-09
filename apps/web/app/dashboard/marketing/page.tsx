@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Compass, PenSquare, Mail, Search, Share2, MessageCircle, Megaphone, Star, Clapperboard, Users, Handshake, Brain, Workflow } from 'lucide-react';
+import { Compass, PenSquare, Mail, Search, Share2, MessageCircle, Megaphone, Star, Clapperboard, Users, Handshake, Brain, Workflow, FlaskConical } from 'lucide-react';
 import { ModuleCard } from '@/components/dashboard/EmpireCards';
 
 export default function MarketingHubPage() {
@@ -86,6 +86,12 @@ export default function MarketingHubPage() {
           description="Build automated marketing workflows — triggers, actions, and sequences — in Workflows."
           icon={Workflow}
           href="/dashboard/workflows"
+        />
+        <ModuleCard
+          title="A/B Testing"
+          description="Test variants of email subject lines, campaigns, and content, then declare a winner."
+          icon={FlaskConical}
+          href="/dashboard/marketing/ab-tests"
         />
         <ModuleCard
           title="AI CMO Briefing"
