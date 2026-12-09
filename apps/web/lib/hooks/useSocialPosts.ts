@@ -64,7 +64,7 @@ export function useSocialPosts(businessId: string) {
   // connection to Instagram/LinkedIn/etc. wired up, so nothing is actually
   // published to those platforms yet.
   const createPost = useCallback(
-    async (input: { content: string; platforms: string[]; scheduledAt?: string }) => {
+    async (input: { content: string; platforms: string[]; scheduledAt?: string; accountId?: string }) => {
       try {
         const supabase = createClient()
         const {
@@ -80,6 +80,7 @@ export function useSocialPosts(businessId: string) {
             platforms: input.platforms,
             scheduled_at: input.scheduledAt || null,
             status: input.scheduledAt ? 'scheduled' : 'draft',
+            account_id: input.accountId || null,
           },
         ])
 
