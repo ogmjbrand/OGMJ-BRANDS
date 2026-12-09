@@ -77,3 +77,67 @@ export async function updatePayoutRequestStatus(
     return { success: false, error: { code: "UPDATE_PAYOUT_ERROR", message }, timestamp: new Date().toISOString() };
   }
 }
+
+export interface PlatformSetting {
+  id: string;
+  key: string;
+  value: unknown;
+  description: string | null;
+  updated_at: string | null;
+}
+
+export async function listPlatformSettings(): Promise<APIResponse<PlatformSetting[]>> {
+  try {
+    const response = await fetch("/api/admin/settings");
+    return parseResponse(response, "LIST_PLATFORM_SETTINGS_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to load platform settings";
+    return { success: false, error: { code: "LIST_PLATFORM_SETTINGS_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function createPlatformSetting(input: {
+  key: string;
+  value: unknown;
+  description?: string;
+}): Promise<APIResponse<PlatformSetting>> {
+  try {
+    const response = await fetch("/api/admin/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    return parseResponse(response, "CREATE_PLATFORM_SETTING_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to create platform setting";
+    return { success: false, error: { code: "CREATE_PLATFORM_SETTING_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function updatePlatformSettingValue(
+  key: string,
+  value: unknown,
+  description?: string
+): Promise<APIResponse<PlatformSetting>> {
+  try {
+    const response = await fetch(`/api/admin/settings/${encodeURIComponent(key)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ value, description }),
+    });
+    return parseResponse(response, "UPDATE_PLATFORM_SETTING_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to update platform setting";
+    return { success: false, error: { code: "UPDATE_PLATFORM_SETTING_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
+
+export async function deletePlatformSetting(key: string): Promise<APIResponse<null>> {
+  try {
+    const response = await fetch(`/api/admin/settings/${encodeURIComponent(key)}`, { method: "DELETE" });
+    return parseResponse(response, "DELETE_PLATFORM_SETTING_ERROR");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Failed to delete platform setting";
+    return { success: false, error: { code: "DELETE_PLATFORM_SETTING_ERROR", message }, timestamp: new Date().toISOString() };
+  }
+}
