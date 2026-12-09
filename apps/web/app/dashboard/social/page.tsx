@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CalendarDays, Plus, Sparkles, Clock3, Trash2 } from 'lucide-react';
+import { CalendarDays, Plus, Sparkles, Clock3, Trash2, Link2, Power } from 'lucide-react';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
 import { AIAssistButton } from '@/components/ai/AIAssistButton';
-import { useSocialPosts } from '@/lib/hooks';
+import { useSocialPosts, useSocialAccounts } from '@/lib/hooks';
 import { createClient } from '@/lib/supabase/client';
 
 const CHANNELS = ['Instagram', 'LinkedIn', 'Facebook', 'Twitter'];
@@ -18,10 +18,22 @@ function todayPlusDays(days: number) {
 export default function SocialPage() {
   const [businessId, setBusinessId] = useState<string>('');
   const { posts, loading, error, createPost, deletePost } = useSocialPosts(businessId);
+  const {
+    accounts,
+    loading: accountsLoading,
+    error: accountsError,
+    createAccount,
+    setAccountActive,
+    deleteAccount,
+  } = useSocialAccounts(businessId);
   const [newMessage, setNewMessage] = useState('');
   const [newChannel, setNewChannel] = useState(CHANNELS[0]);
   const [newDate, setNewDate] = useState(todayPlusDays(7));
+  const [newAccountId, setNewAccountId] = useState('');
   const [scheduling, setScheduling] = useState(false);
+  const [accountPlatform, setAccountPlatform] = useState(CHANNELS[0]);
+  const [accountName, setAccountName] = useState('');
+  const [connecting, setConnecting] = useState(false);
 
   React.useEffect(() => {
     const fetchBusinessId = async () => {
@@ -46,11 +58,28 @@ export default function SocialPage() {
       content: newMessage.trim(),
       platforms: [newChannel],
       scheduledAt: newDate ? new Date(newDate).toISOString() : undefined,
+      accountId: newAccountId || undefined,
     });
     if (!err) {
       setNewMessage('');
     }
     setScheduling(false);
+  }
+
+  async function handleConnectAccount() {
+    if (!accountName.trim()) return;
+    setConnecting(true);
+    const err = await createAccount({ platform: accountPlatform, accountName: accountName.trim() });
+    if (!err) {
+      setAccountName('');
+    }
+    setConnecting(false);
+  }
+
+  function accountLabel(accountId: string | null) {
+    if (!accountId) return null;
+    const account = accounts.find((a) => a.id === accountId);
+    return account ? account.account_name : null;
   }
 
   const nextPost = posts.find((p) => p.status === 'scheduled') || posts[0];
@@ -102,7 +131,7 @@ export default function SocialPage() {
               className="w-full rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#07070A] p-4 text-sm text-white outline-hidden transition focus:border-[#C8FF00]"
               placeholder="Write the message for your next social post..."
             />
-            <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
+            <div className="grid gap-4 md:grid-cols-2">
               <label className="space-y-2 text-sm text-[#C8FF00]/70">
                 Channel
                 <select
@@ -116,6 +145,23 @@ export default function SocialPage() {
                 </select>
               </label>
               <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                Connected account
+                <select
+                  value={newAccountId}
+                  onChange={(event) => setNewAccountId(event.target.value)}
+                  className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                >
+                  <option value="">Unassigned</option>
+                  {accounts.map((account) => (
+                    <option key={account.id} value={account.id}>
+                      {account.account_name} ({account.platform})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="grid gap-4 md:grid-cols-[1fr_auto]">
+              <label className="space-y-2 text-sm text-[#C8FF00]/70">
                 Publish date
                 <input
                   type="date"
@@ -127,7 +173,7 @@ export default function SocialPage() {
               <button
                 onClick={handleSchedulePost}
                 disabled={scheduling || !newMessage.trim()}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8FF00] px-6 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8FF00] px-6 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60 self-end"
               >
                 <Plus className="h-4 w-4" /> {scheduling ? 'Scheduling...' : 'Schedule'}
               </button>
@@ -188,7 +234,12 @@ export default function SocialPage() {
             posts.map((post) => (
               <div key={post.id} className="flex flex-col gap-2 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <p className="text-sm font-semibold text-white">{post.platforms.join(', ') || 'Unassigned'}</p>
+                  <p className="text-sm font-semibold text-white">
+                    {post.platforms.join(', ') || 'Unassigned'}
+                    {accountLabel(post.account_id) && (
+                      <span className="ml-2 text-xs font-normal text-[#C8FF00]/70">via {accountLabel(post.account_id)}</span>
+                    )}
+                  </p>
                   <p className="mt-1 text-sm text-[#F8F9FA]/60">{post.content}</p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -205,6 +256,95 @@ export default function SocialPage() {
                 </div>
               </div>
             ))
+          )}
+        </div>
+      </SectionPanel>
+
+      <SectionPanel title="Connected accounts" subtitle="Register the social accounts your posts publish to">
+        <div className="space-y-4">
+          {accountsError && (
+            <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-200">{accountsError}</div>
+          )}
+          <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
+            <label className="space-y-2 text-sm text-[#C8FF00]/70">
+              Platform
+              <select
+                value={accountPlatform}
+                onChange={(event) => setAccountPlatform(event.target.value)}
+                className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+              >
+                {CHANNELS.map((channel) => (
+                  <option key={channel}>{channel}</option>
+                ))}
+              </select>
+            </label>
+            <label className="space-y-2 text-sm text-[#C8FF00]/70">
+              Account name
+              <input
+                type="text"
+                value={accountName}
+                onChange={(event) => setAccountName(event.target.value)}
+                placeholder="@yourbrand"
+                className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+              />
+            </label>
+            <button
+              onClick={handleConnectAccount}
+              disabled={connecting || !accountName.trim()}
+              className="inline-flex items-center justify-center gap-2 self-end rounded-full bg-[#C8FF00] px-6 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+            >
+              <Link2 className="h-4 w-4" /> {connecting ? 'Adding...' : 'Add account'}
+            </button>
+          </div>
+
+          {accountsLoading ? (
+            <div className="flex items-center justify-center py-8">
+              <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+            </div>
+          ) : accounts.length === 0 ? (
+            <p className="py-8 text-center text-sm text-[#F8F9FA]/60">No accounts connected yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {accounts.map((account) => (
+                <div
+                  key={account.id}
+                  className="flex flex-col gap-2 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4 md:flex-row md:items-center md:justify-between"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      {account.account_name}
+                      <span className="ml-2 text-xs font-normal text-[#C8FF00]/70">{account.platform}</span>
+                    </p>
+                    <p className="mt-1 text-sm text-[#F8F9FA]/60">{account.followers.toLocaleString()} followers</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                        account.is_active
+                          ? 'border-[#C8FF00]/20 bg-[#C8FF00]/10 text-[#C8FF00]'
+                          : 'border-[#F8F9FA]/20 bg-[#F8F9FA]/10 text-[#F8F9FA]/60'
+                      }`}
+                    >
+                      {account.is_active ? 'Active' : 'Inactive'}
+                    </span>
+                    <button
+                      onClick={() => setAccountActive(account.id, !account.is_active)}
+                      className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                      title={account.is_active ? 'Deactivate' : 'Activate'}
+                    >
+                      <Power className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => deleteAccount(account.id)}
+                      className="rounded-full border border-red-500/30 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20"
+                      title="Remove"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
         </div>
       </SectionPanel>
