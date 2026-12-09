@@ -241,6 +241,18 @@ export interface Interaction {
   created_by?: string;
 }
 
+// A business-level tag that can be attached to contacts and deals via the
+// contact_tags/deal_tags join tables. Distinct from Contact.tags (a bare
+// text[] column) — this is the shared, normalized taxonomy usable across
+// both contacts and deals.
+export interface CrmTag {
+  id: string;
+  business_id: string;
+  name: string;
+  color: string;
+  created_at: string;
+}
+
 // ================================
 // BUILDER TYPES
 // ================================

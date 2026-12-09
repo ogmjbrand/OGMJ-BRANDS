@@ -4,9 +4,19 @@ import React, { useEffect, useState } from 'react';
 import { Plus, MoreHorizontal, AlertCircle } from 'lucide-react';
 import { Portal } from '@/components/ui/portal';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
-import { listDeals, deleteDeal, listPipelineStages } from '@/lib/services/crm';
+import {
+  listDeals,
+  deleteDeal,
+  listPipelineStages,
+  listTags,
+  createTag,
+  deleteTag,
+  listDealTagsForDeals,
+  setDealTags,
+} from '@/lib/services/crm';
 import { CreateDealModal } from '@/components/CreateDealModal';
-import type { Deal, PipelineStage } from '@/lib/types';
+import { TagPicker } from '@/components/crm/TagPicker';
+import type { Deal, PipelineStage, CrmTag } from '@/lib/types';
 
 export default function DealsPage() {
   const { currentBusiness } = useBusinessContext();
@@ -18,6 +28,8 @@ export default function DealsPage() {
   const [editingDeal, setEditingDeal] = useState<Deal | null>(null);
   const [createStageId, setCreateStageId] = useState<string | undefined>(undefined);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [tags, setTags] = useState<CrmTag[]>([]);
+  const [dealTags, setDealTagsMap] = useState<Record<string, CrmTag[]>>({});
 
   async function loadDeals() {
     if (!currentBusiness) {
@@ -28,16 +40,20 @@ export default function DealsPage() {
     try {
       setLoading(true);
       setError(null);
-      const [dealsResult, stagesResult] = await Promise.all([
+      const [dealsResult, stagesResult, tagsResult] = await Promise.all([
         listDeals(currentBusiness.id, {
           page: 1,
           pageSize: 50, // More deals for pipeline view
         }),
         listPipelineStages(currentBusiness.id),
+        listTags(currentBusiness.id),
       ]);
 
       if (dealsResult.success && dealsResult.data) {
-        setDeals(dealsResult.data.items || []);
+        const items = dealsResult.data.items || [];
+        setDeals(items);
+        const tagMapResult = await listDealTagsForDeals(items.map((d) => d.id));
+        if (tagMapResult.success && tagMapResult.data) setDealTagsMap(tagMapResult.data);
       } else {
         setError(dealsResult.error?.message || 'Failed to load deals');
       }
@@ -45,6 +61,8 @@ export default function DealsPage() {
       if (stagesResult.success && stagesResult.data) {
         setStages(stagesResult.data.stages);
       }
+
+      if (tagsResult.success && tagsResult.data) setTags(tagsResult.data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
       console.error('Failed to load deals:', err);
@@ -56,6 +74,43 @@ export default function DealsPage() {
   useEffect(() => {
     loadDeals();
   }, [currentBusiness]);
+
+  async function handleCreateTag(input: { name: string; color: string }): Promise<CrmTag | null> {
+    if (!currentBusiness) return null;
+    const result = await createTag(currentBusiness.id, input);
+    if (result.success && result.data) {
+      setTags((prev) => [...prev, result.data!].sort((a, b) => a.name.localeCompare(b.name)));
+      return result.data;
+    }
+    alert(result.error?.message || 'Failed to create tag');
+    return null;
+  }
+
+  async function handleDeleteTag(tagId: string) {
+    if (!currentBusiness) return;
+    const result = await deleteTag(currentBusiness.id, tagId);
+    if (result.success) {
+      setTags((prev) => prev.filter((t) => t.id !== tagId));
+      setDealTagsMap((prev) => {
+        const next: Record<string, CrmTag[]> = {};
+        for (const [dealId, dealTagList] of Object.entries(prev)) {
+          next[dealId] = dealTagList.filter((t) => t.id !== tagId);
+        }
+        return next;
+      });
+    } else {
+      alert(result.error?.message || 'Failed to delete tag');
+    }
+  }
+
+  async function handleDealTagsChange(dealId: string, tagIds: string[]) {
+    setDealTagsMap((prev) => ({ ...prev, [dealId]: tags.filter((t) => tagIds.includes(t.id)) }));
+    const result = await setDealTags(dealId, tagIds);
+    if (!result.success) {
+      alert(result.error?.message || 'Failed to update tags');
+      loadDeals();
+    }
+  }
 
   const handleCreateSuccess = () => {
     loadDeals(); // Reload deals after creating a new one
@@ -191,6 +246,15 @@ export default function DealsPage() {
                       <p className="text-sm text-[#C8FF00] font-semibold">
                         {deal.value} {deal.currency}
                       </p>
+                      <div className="mt-2">
+                        <TagPicker
+                          availableTags={tags}
+                          selectedTagIds={(dealTags[deal.id] || []).map((t) => t.id)}
+                          onChange={(tagIds) => handleDealTagsChange(deal.id, tagIds)}
+                          onCreateTag={handleCreateTag}
+                          onDeleteTag={handleDeleteTag}
+                        />
+                      </div>
                       <div className="flex items-center justify-between mt-2">
                         <span className="text-xs text-[#C8FF00]/50">
                           {deal.probability}% prob
