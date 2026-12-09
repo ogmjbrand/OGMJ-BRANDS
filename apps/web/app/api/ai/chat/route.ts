@@ -72,6 +72,24 @@ export async function POST(request: NextRequest) {
     const usageLimited = await enforceAIUsageLimit(usageBusinessId, 'ai:chat');
     if (usageLimited) return usageLimited;
 
+    const toolKey = agent || 'ceo';
+    const { data: toolConfig } = await supabase
+      .from('ai_tool_configs')
+      .select('is_enabled, config')
+      .eq('business_id', usageBusinessId)
+      .eq('tool_key', toolKey)
+      .maybeSingle();
+    if (toolConfig?.is_enabled === false) {
+      return NextResponse.json(
+        { error: 'This AI agent has been disabled for your business. Ask an admin to re-enable it in AI settings.' },
+        { status: 403 }
+      );
+    }
+    const customInstructions =
+      typeof toolConfig?.config === 'object' && toolConfig?.config
+        ? (toolConfig.config as { custom_instructions?: string }).custom_instructions
+        : undefined;
+
     const client = getAnthropicClient();
     // Mutable turn-by-turn conversation: grows with the model's own
     // assistant turns (which may be tool_use blocks, not just text) and
@@ -93,7 +111,7 @@ export async function POST(request: NextRequest) {
               model: AI_MODEL,
               max_tokens: 16_000,
               thinking: { type: 'adaptive' },
-              system: buildSystemPrompt(agent),
+              system: buildSystemPrompt(agent, customInstructions),
               messages: conversation,
               tools: WEBSITE_EDIT_TOOLS,
             });

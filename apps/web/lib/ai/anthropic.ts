@@ -85,8 +85,12 @@ export const AGENT_PERSONAS: Record<string, AgentPersona> = {
   },
 };
 
-export function buildSystemPrompt(agentId?: string | null): string {
+export function buildSystemPrompt(agentId?: string | null, customInstructions?: string | null): string {
   const persona = agentId ? AGENT_PERSONAS[agentId] : undefined;
-  return persona ? `${BASE_SYSTEM}\n\n${persona.system}` : BASE_SYSTEM;
+  let prompt = persona ? `${BASE_SYSTEM}\n\n${persona.system}` : BASE_SYSTEM;
+  if (customInstructions?.trim()) {
+    prompt += `\n\nThis business has added the following custom instructions for this agent:\n${customInstructions.trim()}`;
+  }
+  return prompt;
 }
 

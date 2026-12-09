@@ -14,8 +14,16 @@ import {
   Trash2,
   KeyRound,
   User,
+  Settings,
+  Power,
 } from 'lucide-react';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
+import { useBusinessContext } from '@/lib/context/BusinessContext';
+import {
+  listAIToolConfigs,
+  upsertAIToolConfig,
+  type AIToolConfig,
+} from '@/lib/services/ai-tool-configs.service';
 
 type ChatRole = 'user' | 'assistant';
 
@@ -72,15 +80,29 @@ function renderMessageContent(content: string): React.ReactNode {
 }
 
 export default function AIPage() {
+  const { currentBusiness } = useBusinessContext();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<{ message: string; hint?: string } | null>(null);
   const [selectedAgent, setSelectedAgent] = useState<string>('ceo');
+  const [toolConfigs, setToolConfigs] = useState<Record<string, AIToolConfig>>({});
+  const [settingsFor, setSettingsFor] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const activeAgent = agents.find((a) => a.id === selectedAgent) ?? agents[0];
+
+  useEffect(() => {
+    if (!currentBusiness) return;
+    listAIToolConfigs(currentBusiness.id).then((res) => {
+      if (res.success && res.data) {
+        const byKey: Record<string, AIToolConfig> = {};
+        for (const row of res.data) byKey[row.tool_key] = row;
+        setToolConfigs(byKey);
+      }
+    });
+  }, [currentBusiness]);
 
   const quickStats = useMemo(() => [
     { title: 'Empire agents', value: String(agents.length), description: 'Specialist perspectives on one shared context', icon: Cpu, accent: 'gold' as const },
@@ -312,40 +334,152 @@ export default function AIPage() {
             {agents.map((agent) => {
               const Icon = agent.icon;
               const selected = agent.id === selectedAgent;
+              const disabled = toolConfigs[agent.id]?.is_enabled === false;
               return (
-                <button
+                <div
                   key={agent.id}
-                  onClick={() => setSelectedAgent(agent.id)}
                   className={`w-full rounded-[1.4rem] border p-4 text-left transition ${
                     selected
                       ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10'
                       : 'border-[#C8FF00]/10 bg-[#11151E] hover:border-[#C8FF00]/30'
-                  }`}
+                  } ${disabled ? 'opacity-50' : ''}`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
-                        selected ? 'bg-[#C8FF00]/20 text-[#C8FF00]' : 'bg-white/5 text-[#F8F9FA]/60'
-                      }`}
+                  <button onClick={() => setSelectedAgent(agent.id)} className="w-full text-left">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                          selected ? 'bg-[#C8FF00]/20 text-[#C8FF00]' : 'bg-white/5 text-[#F8F9FA]/60'
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">{agent.label}</p>
+                        <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">{agent.role}</p>
+                      </div>
+                      {selected && (
+                        <span className="ml-auto rounded-full bg-[#C8FF00]/20 px-3 py-1 text-xs font-semibold text-[#C8FF00]">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-[#F8F9FA]/60">{agent.focus}</p>
+                  </button>
+                  <div className="mt-3 flex items-center justify-between">
+                    {disabled && <span className="text-xs font-medium text-amber-400">Disabled for this business</span>}
+                    <button
+                      onClick={() => setSettingsFor(agent.id)}
+                      className="ml-auto inline-flex items-center gap-1 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-3 py-1 text-xs text-[#F8F9FA]/50 transition hover:border-[#C8FF00]/40 hover:text-white"
                     >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white">{agent.label}</p>
-                      <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">{agent.role}</p>
-                    </div>
-                    {selected && (
-                      <span className="ml-auto rounded-full bg-[#C8FF00]/20 px-3 py-1 text-xs font-semibold text-[#C8FF00]">
-                        Active
-                      </span>
-                    )}
+                      <Settings className="h-3 w-3" /> Configure
+                    </button>
                   </div>
-                  <p className="mt-3 text-xs leading-5 text-[#F8F9FA]/60">{agent.focus}</p>
-                </button>
+                </div>
               );
             })}
           </div>
         </SectionPanel>
+      </div>
+
+      {settingsFor && currentBusiness && (
+        <AgentSettingsModal
+          agent={agents.find((a) => a.id === settingsFor)!}
+          businessId={currentBusiness.id}
+          config={toolConfigs[settingsFor]}
+          onClose={() => setSettingsFor(null)}
+          onSaved={(updated) => {
+            setToolConfigs((prev) => ({ ...prev, [updated.tool_key]: updated }));
+            setSettingsFor(null);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function AgentSettingsModal({
+  agent,
+  businessId,
+  config,
+  onClose,
+  onSaved,
+}: {
+  agent: { id: string; label: string };
+  businessId: string;
+  config: AIToolConfig | undefined;
+  onClose: () => void;
+  onSaved: (config: AIToolConfig) => void;
+}) {
+  const [isEnabled, setIsEnabled] = useState(config?.is_enabled ?? true);
+  const [customInstructions, setCustomInstructions] = useState(config?.config?.custom_instructions ?? '');
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  async function handleSave() {
+    setSaving(true);
+    setSaveError(null);
+    const res = await upsertAIToolConfig(businessId, agent.id, {
+      isEnabled,
+      config: { custom_instructions: customInstructions.trim() },
+    });
+    setSaving(false);
+    if (res.success && res.data) {
+      onSaved(res.data);
+    } else {
+      setSaveError(res.error?.message ?? 'Failed to save');
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
+      <div
+        className="w-full max-w-lg rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <h2 className="text-lg font-semibold text-white">{agent.label} settings</h2>
+        <p className="mt-1 text-sm text-[#F8F9FA]/60">
+          Enable or disable this agent for your team, and add custom instructions it should always follow.
+        </p>
+
+        <button
+          onClick={() => setIsEnabled((v) => !v)}
+          className={`mt-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+            isEnabled
+              ? 'border-[#C8FF00]/40 bg-[#C8FF00]/10 text-[#C8FF00]'
+              : 'border-white/10 bg-white/5 text-[#F8F9FA]/60'
+          }`}
+        >
+          <Power className="h-4 w-4" /> {isEnabled ? 'Enabled' : 'Disabled'}
+        </button>
+
+        <label className="mt-5 block text-sm font-medium text-[#F8F9FA]/80">
+          Custom instructions
+          <textarea
+            value={customInstructions}
+            onChange={(event) => setCustomInstructions(event.target.value)}
+            rows={4}
+            placeholder="e.g. Always mention our 30-day return policy."
+            className="mt-2 w-full rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#07070A] p-3 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+          />
+        </label>
+
+        {saveError && <p className="mt-3 text-sm text-amber-400">{saveError}</p>}
+
+        <div className="mt-6 flex justify-end gap-3">
+          <button
+            onClick={onClose}
+            className="rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-4 py-2 text-sm text-[#F8F9FA]/70 hover:text-white"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            className="rounded-full bg-[#C8FF00] px-5 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+          >
+            {saving ? 'Saving…' : 'Save'}
+          </button>
+        </div>
       </div>
     </div>
   );
