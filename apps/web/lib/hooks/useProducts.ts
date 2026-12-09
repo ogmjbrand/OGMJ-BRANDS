@@ -31,7 +31,12 @@ export function useProducts(businessId: string) {
 
       if (fetchError) throw fetchError
 
-      setProducts(data || [])
+      const withVariants = (data || []).map((product: any) => ({
+        ...product,
+        variants: product.product_variants ?? [],
+      }))
+
+      setProducts(withVariants)
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to fetch products'
       setError(message)
