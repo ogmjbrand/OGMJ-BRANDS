@@ -5,6 +5,7 @@ import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 const META_SYSTEM = `You are an SEO specialist. Return ONLY valid JSON (no markdown fences): {"metaTitle": "string (under 60 chars)", "metaDescription": "string (under 160 chars)", "keywords": ["string", ...] (8-12 keywords/phrases, primary keyword first), "headingSuggestions": ["string", ...] (3-5 H2 suggestions)}.`;
 
 export async function POST(request: NextRequest) {
@@ -61,6 +62,15 @@ export async function POST(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === 'text')
       .map((block) => block.text)
       .join('');
+
+    await logAIUsage({
+      businessId,
+      userId: user.id,
+      feature: 'ai:generate:seo',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+    });
 
     let parsed: Record<string, unknown> = {};
     try {

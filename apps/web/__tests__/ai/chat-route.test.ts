@@ -18,6 +18,11 @@ vi.mock('@/lib/ai/usage-limits', () => ({
   enforceAIUsageLimit: () => Promise.resolve(usageLimitResponse),
 }));
 
+const logAIUsageMock = vi.fn(() => Promise.resolve());
+vi.mock('@/lib/ai/log-usage', () => ({
+  logAIUsage: (...args: unknown[]) => logAIUsageMock(...args),
+}));
+
 const executeWebsiteEditToolMock = vi.fn(async () => JSON.stringify({ ok: true }));
 vi.mock('@/lib/ai/tools/websiteEditTool', () => ({
   WEBSITE_EDIT_TOOLS: [],
@@ -25,7 +30,10 @@ vi.mock('@/lib/ai/tools/websiteEditTool', () => ({
 }));
 
 /** A fake Anthropic MessageStream: async-iterates `events`, then resolves `finalMessage()` to `final`. */
-function fakeStream(events: Array<{ type: string; delta?: { type: string; text: string } }>, final: { stop_reason: string; content: unknown[] }) {
+function fakeStream(
+  events: Array<{ type: string; delta?: { type: string; text: string } }>,
+  final: { stop_reason: string; content: unknown[]; usage?: { input_tokens: number; output_tokens: number } }
+) {
   return {
     [Symbol.asyncIterator]: async function* () {
       for (const event of events) yield event;
@@ -75,13 +83,18 @@ describe('POST /api/ai/chat', () => {
     streamQueue.length = 0;
     streamCalls.length = 0;
     executeWebsiteEditToolMock.mockClear();
+    logAIUsageMock.mockClear();
   });
 
   it('streams a plain text-only answer with a single model turn', async () => {
     streamQueue.push(
       fakeStream(
         [textDelta('Hello'), textDelta(' world')],
-        { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Hello world' }] }
+        {
+          stop_reason: 'end_turn',
+          content: [{ type: 'text', text: 'Hello world' }],
+          usage: { input_tokens: 10, output_tokens: 5 },
+        }
       )
     );
 
@@ -92,15 +105,29 @@ describe('POST /api/ai/chat', () => {
     expect(text).toBe('Hello world');
     expect(streamCalls).toHaveLength(1);
     expect(executeWebsiteEditToolMock).not.toHaveBeenCalled();
+    expect(logAIUsageMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        businessId: 'biz-1',
+        userId: 'user-1',
+        feature: 'ai:chat',
+        promptTokens: 10,
+        responseTokens: 5,
+      })
+    );
   });
 
-  it('executes a tool call and continues the conversation to a final answer', async () => {
+  it('executes a tool call and continues the conversation to a final answer, logging cumulative usage across both turns', async () => {
     streamQueue.push(
       fakeStream([], {
         stop_reason: 'tool_use',
         content: [{ type: 'tool_use', id: 'tool-1', name: 'list_websites', input: {} }],
+        usage: { input_tokens: 20, output_tokens: 8 },
       }),
-      fakeStream([textDelta('Done.')], { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Done.' }] })
+      fakeStream([textDelta('Done.')], {
+        stop_reason: 'end_turn',
+        content: [{ type: 'text', text: 'Done.' }],
+        usage: { input_tokens: 30, output_tokens: 4 },
+      })
     );
 
     const { POST } = await import('@/app/api/ai/chat/route');
@@ -118,14 +145,21 @@ describe('POST /api/ai/chat', () => {
     expect(toolResultMessage.content).toEqual([
       { type: 'tool_result', tool_use_id: 'tool-1', content: JSON.stringify({ ok: true }) },
     ]);
+
+    // Usage from both model turns is summed into a single log entry, not logged per-turn.
+    expect(logAIUsageMock).toHaveBeenCalledTimes(1);
+    expect(logAIUsageMock).toHaveBeenCalledWith(
+      expect.objectContaining({ feature: 'ai:chat', promptTokens: 50, responseTokens: 12 })
+    );
   });
 
-  it('gives up after MAX_TOOL_TURNS rather than looping forever', async () => {
+  it('gives up after MAX_TOOL_TURNS rather than looping forever, still logging the usage spent', async () => {
     for (let i = 0; i < 10; i++) {
       streamQueue.push(
         fakeStream([], {
           stop_reason: 'tool_use',
           content: [{ type: 'tool_use', id: `tool-${i}`, name: 'list_websites', input: {} }],
+          usage: { input_tokens: 5, output_tokens: 1 },
         })
       );
     }
@@ -136,6 +170,9 @@ describe('POST /api/ai/chat', () => {
 
     expect(text).toContain('Stopped after several tool calls');
     expect(streamCalls).toHaveLength(4); // MAX_TOOL_TURNS
+    expect(logAIUsageMock).toHaveBeenCalledWith(
+      expect.objectContaining({ feature: 'ai:chat', promptTokens: 20, responseTokens: 4 })
+    );
   });
 
   it('requires authentication', async () => {

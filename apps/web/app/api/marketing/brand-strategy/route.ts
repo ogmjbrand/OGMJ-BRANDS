@@ -5,6 +5,7 @@ import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 const STRATEGY_SYSTEM = `You are the AI Brand Strategist inside OGMJ BRANDS. You turn a founder's raw business inputs into a complete, usable brand + marketing strategy.
 
 Return ONLY valid JSON (no markdown fences, no commentary) matching this exact shape:
@@ -147,6 +148,15 @@ export async function PUT(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === 'text')
       .map((block) => block.text)
       .join('');
+
+    await logAIUsage({
+      businessId,
+      userId: user.id,
+      feature: 'ai:generate:brand-strategy',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+    });
 
     let generated: Record<string, unknown> = {};
     try {
