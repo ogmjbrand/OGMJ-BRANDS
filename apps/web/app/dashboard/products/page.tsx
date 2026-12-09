@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react'
 import { useProducts } from '@/lib/hooks'
-import { Plus, Trash2, Package, Sparkles, Tag, DollarSign, Boxes } from 'lucide-react'
+import { Plus, Trash2, Package, Sparkles, Tag, DollarSign, Boxes, Layers } from 'lucide-react'
 import { Portal } from '@/components/ui/portal'
 import { createClient } from '@/lib/supabase/client'
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards'
+import { VariantsPanel } from '@/components/products/VariantsPanel'
 
 const emptyProductForm = {
   name: '',
@@ -22,6 +23,7 @@ export default function ProductsPage() {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [editingProductId, setEditingProductId] = useState<string | null>(null)
   const [newProduct, setNewProduct] = useState(emptyProductForm)
+  const [variantsFor, setVariantsFor] = useState<{ id: string; name: string } | null>(null)
   const { products, createProduct, updateProduct, deleteProduct } = useProducts(businessId)
 
   React.useEffect(() => {
@@ -206,12 +208,22 @@ export default function ProductsPage() {
                   )}
                 </div>
               ) : null}
+              {Array.isArray((product as any).variants) && (product as any).variants.length > 0 ? (
+                <p className="mt-3 text-xs text-[#F8F9FA]/40">{(product as any).variants.length} variant{(product as any).variants.length === 1 ? '' : 's'}</p>
+              ) : null}
               <div className="mt-5 flex gap-2">
                 <button
                   onClick={() => handleEditProduct(product)}
                   className="flex-1 rounded-full bg-[#C8FF00] px-3 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
                 >
                   Edit
+                </button>
+                <button
+                  onClick={() => setVariantsFor({ id: product.id, name: product.name })}
+                  className="rounded-full border border-[#C8FF00]/20 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+                  title="Manage variants"
+                >
+                  <Layers className="h-4 w-4" />
                 </button>
                 <button onClick={() => deleteProduct(product.id)} className="rounded-full border border-red-500/30 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20"><Trash2 className="h-4 w-4" /></button>
               </div>
@@ -227,6 +239,15 @@ export default function ProductsPage() {
           </div>
         ) : null}
       </SectionPanel>
+
+      {variantsFor && (
+        <VariantsPanel
+          businessId={businessId}
+          productId={variantsFor.id}
+          productName={variantsFor.name}
+          onClose={() => setVariantsFor(null)}
+        />
+      )}
     </div>
   )
 }
