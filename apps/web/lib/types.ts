@@ -254,6 +254,48 @@ export interface CrmTag {
 }
 
 // ================================
+// OUTBOUND WEBHOOKS
+// ================================
+// Config-and-log only in this version: nothing dispatches a webhook yet
+// (no event producer calls into this), so `webhook_logs` stays empty
+// until a delivery mechanism is built. See lib/services/webhooks.service.ts
+// for why actually sending the HTTP request is deliberately out of scope.
+
+export interface Webhook {
+  id: string;
+  business_id: string;
+  name: string;
+  url: string;
+  secret?: string | null;
+  events: string[];
+  is_active: boolean;
+  retry_count: number;
+  timeout_sec: number;
+  headers: Record<string, string>;
+  last_fired_at?: string | null;
+  failure_count: number;
+  metadata: Record<string, any>;
+  created_at: string;
+  updated_at: string;
+}
+
+export type WebhookLogStatus = 'pending' | 'success' | 'failed';
+
+export interface WebhookLog {
+  id: string;
+  webhook_id: string;
+  business_id: string;
+  event: string;
+  payload: Record<string, any>;
+  status: WebhookLogStatus;
+  http_status?: number | null;
+  response?: string | null;
+  attempt: number;
+  duration_ms?: number | null;
+  fired_at: string;
+}
+
+// ================================
 // BUILDER TYPES
 // ================================
 
