@@ -19,7 +19,7 @@ export default function DealsPage() {
   const [editingDeal, setEditingDeal] = useState<Deal | null>(null);
   const [createStageId, setCreateStageId] = useState<string | undefined>(undefined);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const [activityFor, setActivityFor] = useState<Deal | null>(null);
+  const [timelineFor, setTimelineFor] = useState<Deal | null>(null);
 
   async function loadDeals() {
     if (!currentBusiness) {
@@ -181,19 +181,19 @@ export default function DealsPage() {
                                 Edit
                               </button>
                               <button
-                                onClick={() => {
-                                  setOpenMenuId(null);
-                                  setActivityFor(deal);
-                                }}
-                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
-                              >
-                                Activity
-                              </button>
-                              <button
                                 onClick={() => handleDeleteDeal(deal.id)}
                                 className="w-full px-3 py-2 text-left text-xs text-red-400 hover:bg-red-500/10 transition"
                               >
                                 Delete
+                              </button>
+                              <button
+                                onClick={() => {
+                                  setOpenMenuId(null);
+                                  setTimelineFor(deal);
+                                }}
+                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
+                              >
+                                Timeline
                               </button>
                             </div>
                           </>
@@ -255,13 +255,13 @@ export default function DealsPage() {
       />
 
       {/* Activity Timeline */}
-      {activityFor && currentBusiness && (
+      {timelineFor && currentBusiness && (
         <ActivityTimeline
           businessId={currentBusiness.id}
-          dealId={activityFor.id}
-          contactId={activityFor.contact_id}
-          title={`Activity — ${activityFor.title}`}
-          onClose={() => setActivityFor(null)}
+          dealId={timelineFor.id}
+          contactId={timelineFor.contact_id}
+          title={`Timeline — ${timelineFor.title}`}
+          onClose={() => setTimelineFor(null)}
         />
       )}
     </div>

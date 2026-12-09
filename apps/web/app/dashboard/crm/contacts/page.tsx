@@ -18,7 +18,7 @@ export default function ContactsPage() {
   const [showModal, setShowModal] = useState(false);
   const [editingContact, setEditingContact] = useState<Contact | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
-  const [activityFor, setActivityFor] = useState<Contact | null>(null);
+  const [timelineFor, setTimelineFor] = useState<Contact | null>(null);
 
   async function loadContacts() {
     if (!currentBusiness) {
@@ -180,19 +180,19 @@ export default function ContactsPage() {
                               Edit
                             </button>
                             <button
-                              onClick={() => {
-                                setOpenMenuId(null);
-                                setActivityFor(contact);
-                              }}
-                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
-                            >
-                              Activity
-                            </button>
-                            <button
                               onClick={() => handleDeleteContact(contact.id)}
                               className="w-full px-4 py-2 text-left text-sm text-red-400 hover:bg-red-500/10 transition"
                             >
                               Delete
+                            </button>
+                            <button
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                setTimelineFor(contact);
+                              }}
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                            >
+                              Timeline
                             </button>
                           </div>
                         </>
@@ -222,12 +222,12 @@ export default function ContactsPage() {
       />
 
       {/* Activity Timeline */}
-      {activityFor && currentBusiness && (
+      {timelineFor && currentBusiness && (
         <ActivityTimeline
           businessId={currentBusiness.id}
-          contactId={activityFor.id}
-          title={`Activity — ${activityFor.first_name} ${activityFor.last_name}`}
-          onClose={() => setActivityFor(null)}
+          contactId={timelineFor.id}
+          title={`Timeline — ${timelineFor.first_name} ${timelineFor.last_name}`}
+          onClose={() => setTimelineFor(null)}
         />
       )}
     </div>
