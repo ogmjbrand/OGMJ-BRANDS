@@ -10,6 +10,7 @@ import { listContacts, listDeals, listPipelineStages } from '@/lib/services/crm'
 import { getRevenueData } from '@/lib/services/analytics.service';
 import { listActivity, type ActivityEntry } from '@/lib/services/team.service';
 import { MetricCard, ModuleCard, SectionPanel } from '@/components/dashboard/EmpireCards';
+import { OnboardingChecklist } from '@/components/dashboard/OnboardingChecklist';
 
 interface DashboardMetrics {
   totalContacts: number;
@@ -174,6 +175,8 @@ export default function DashboardPage() {
       </div>
 
       <FeatureGatingSection businessId={currentBusiness?.id || ''} />
+
+      {currentBusiness && <OnboardingChecklist businessId={currentBusiness.id} />}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard title="Total revenue" value={`₦${(metrics.totalRevenue / 1000000).toFixed(1)}M`} description={`From ${metrics.activeDeals} active deals`} icon={DollarSign} accent="gold" />
