@@ -1,16 +1,20 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Store, Clock, RotateCcw, ShoppingBag, X } from 'lucide-react';
+import { Store, Clock, RotateCcw, ShoppingBag, X, MessageSquare, Send } from 'lucide-react';
 import { Portal } from '@/components/ui/portal';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
+import { createClient } from '@/lib/supabase/client';
 import { SectionPanel } from '@/components/dashboard/EmpireCards';
 import {
   listMarketplaceListings,
   listMarketplaceOrders,
   placeMarketplaceOrder,
+  listOrderMessages,
+  sendOrderMessage,
   type MarketplaceListing,
   type MarketplaceOrder,
+  type OrderMessage,
 } from '@/lib/services/marketplace.service';
 
 function formatMoney(amount: number, currency: string) {
@@ -131,12 +135,128 @@ function OrderModal({
   );
 }
 
+function OrderMessagesModal({ order, onClose }: { order: MarketplaceOrder; onClose: () => void }) {
+  const [messages, setMessages] = useState<OrderMessage[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [sending, setSending] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => setCurrentUserId(data.user?.id ?? null));
+  }, []);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    const result = await listOrderMessages(order.id);
+    if (result.success && result.data) {
+      setMessages(result.data);
+    } else {
+      setError(result.error?.message || 'Failed to load messages');
+    }
+    setLoading(false);
+  }, [order.id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  async function handleSend(e: React.FormEvent) {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    setSending(true);
+    setError(null);
+    const result = await sendOrderMessage(order.id, draft.trim());
+    if (result.success) {
+      setDraft('');
+      await load();
+    } else {
+      setError(result.error?.message || 'Failed to send message');
+    }
+    setSending(false);
+  }
+
+  return (
+    // Portaled: see components/ui/portal.tsx's doc comment.
+    <Portal>
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4" onClick={onClose}>
+        <div
+          className="flex h-[32rem] w-full max-w-lg flex-col rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-white">{order.listing?.title || 'Order'}</h3>
+              <p className="mt-1 text-xs text-[#F8F9FA]/40">{order.order_number}</p>
+            </div>
+            <button type="button" onClick={onClose} className="text-[#F8F9FA]/50 hover:text-white">
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-[#07070A] p-3">
+            {loading ? (
+              <p className="text-sm text-[#F8F9FA]/50">Loading...</p>
+            ) : messages.length === 0 ? (
+              <p className="text-sm text-[#F8F9FA]/50">No messages yet. Say hello about this order.</p>
+            ) : (
+              messages.map((m) => {
+                const isMine = m.sender_id === currentUserId;
+                return (
+                  <div key={m.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${
+                        m.is_system
+                          ? 'bg-white/5 text-[#F8F9FA]/50 italic'
+                          : isMine
+                          ? 'bg-[#C8FF00] text-black'
+                          : 'bg-[#11151E] text-white'
+                      }`}
+                    >
+                      <p>{m.message}</p>
+                      <p className={`mt-1 text-[10px] ${isMine ? 'text-black/50' : 'text-[#F8F9FA]/40'}`}>
+                        {new Date(m.created_at).toLocaleString()}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {error ? <p className="mt-2 text-xs text-red-400">{error}</p> : null}
+
+          <form onSubmit={handleSend} className="mt-3 flex gap-2">
+            <input
+              type="text"
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="Message about this order..."
+              className="flex-1 rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            />
+            <button
+              type="submit"
+              disabled={sending || !draft.trim()}
+              className="flex items-center justify-center rounded-xl bg-[#C8FF00] px-3 py-2 text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            >
+              <Send className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      </div>
+    </Portal>
+  );
+}
+
 export default function MarketplacePage() {
   const { currentBusiness } = useBusinessContext();
   const [listings, setListings] = useState<MarketplaceListing[]>([]);
   const [orders, setOrders] = useState<MarketplaceOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedListing, setSelectedListing] = useState<MarketplaceListing | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState<MarketplaceOrder | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -191,16 +311,24 @@ export default function MarketplacePage() {
             ) : (
               <div className="space-y-2">
                 {orders.map((order) => (
-                  <div key={order.id} className="flex items-center justify-between rounded-xl bg-[#11151E] px-4 py-3 text-sm">
-                    <div>
-                      <p className="font-medium text-white">{order.listing?.title || 'Service'}</p>
-                      <p className="text-xs text-[#F8F9FA]/40">{order.order_number}</p>
+                  <button
+                    type="button"
+                    key={order.id}
+                    onClick={() => setSelectedOrder(order)}
+                    className="flex w-full items-center justify-between rounded-xl bg-[#11151E] px-4 py-3 text-left text-sm transition hover:bg-[#161B26]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <MessageSquare className="h-4 w-4 text-[#F8F9FA]/30" />
+                      <div>
+                        <p className="font-medium text-white">{order.listing?.title || 'Service'}</p>
+                        <p className="text-xs text-[#F8F9FA]/40">{order.order_number}</p>
+                      </div>
                     </div>
                     <div className="text-right">
                       <p className="text-white">{formatMoney(order.total_price, order.currency)}</p>
                       <p className="text-xs capitalize text-[#F8F9FA]/50">{order.status.replace(/_/g, ' ')}</p>
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -219,6 +347,8 @@ export default function MarketplacePage() {
           }}
         />
       ) : null}
+
+      {selectedOrder ? <OrderMessagesModal order={selectedOrder} onClose={() => setSelectedOrder(null)} /> : null}
     </div>
   );
 }
