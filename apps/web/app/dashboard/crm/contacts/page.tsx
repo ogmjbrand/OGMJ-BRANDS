@@ -15,6 +15,7 @@ import {
 } from '@/lib/services/crm';
 import { CreateContactModal } from '@/components/CreateContactModal';
 import { TagPicker } from '@/components/crm/TagPicker';
+import { InteractionsPanel } from '@/components/crm/InteractionsPanel';
 import type { Contact, CrmTag } from '@/lib/types';
 
 export default function ContactsPage() {
@@ -28,6 +29,7 @@ export default function ContactsPage() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [tags, setTags] = useState<CrmTag[]>([]);
   const [contactTags, setContactTagsMap] = useState<Record<string, CrmTag[]>>({});
+  const [activityFor, setActivityFor] = useState<Contact | null>(null);
 
   async function loadContacts() {
     if (!currentBusiness) {
@@ -244,6 +246,15 @@ export default function ContactsPage() {
                               Edit
                             </button>
                             <button
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                setActivityFor(contact);
+                              }}
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                            >
+                              Activity
+                            </button>
+                            <button
                               onClick={() => handleDeleteContact(contact.id)}
                               className="w-full px-4 py-2 text-left text-sm text-red-400 hover:bg-red-500/10 transition"
                             >
@@ -275,6 +286,15 @@ export default function ContactsPage() {
         onClose={() => setEditingContact(null)}
         onSuccess={() => loadContacts()}
       />
+
+      {activityFor && currentBusiness && (
+        <InteractionsPanel
+          businessId={currentBusiness.id}
+          contactId={activityFor.id}
+          title={`${activityFor.first_name} ${activityFor.last_name || ''}`.trim()}
+          onClose={() => setActivityFor(null)}
+        />
+      )}
     </div>
   );
 }
