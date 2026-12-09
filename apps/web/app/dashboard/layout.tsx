@@ -26,6 +26,7 @@ import {
   Store,
   Megaphone,
   Tag,
+  CalendarDays,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -42,6 +43,7 @@ const dashboardNav = [
   { href: '/dashboard/ai', label: 'AI', icon: Cpu },
   { href: '/dashboard/social', label: 'Social', icon: MessageSquare },
   { href: '/dashboard/marketing', label: 'Marketing', icon: Megaphone },
+  { href: '/dashboard/marketing/calendar', label: 'Content Calendar', icon: CalendarDays },
   { href: '/dashboard/workflows', label: 'Workflows', icon: Sparkles },
   { href: '/dashboard/integrations', label: 'Integrations', icon: Plug },
   { href: '/dashboard/team', label: 'Team', icon: UsersRound },
