@@ -2,11 +2,26 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
 
 let currentUser: { id: string; email: string } | null = { id: 'user-1', email: 'user@example.com' };
+let toolConfigRow: { is_enabled: boolean; config: Record<string, unknown> } | null = null;
+const toolConfigEqCalls: Array<[string, unknown]> = [];
 
 vi.mock('@/lib/supabase/server', () => ({
   createServerClient: () =>
     Promise.resolve({
       auth: { getUser: () => Promise.resolve({ data: { user: currentUser } }) },
+      from(table: string) {
+        if (table !== 'ai_tool_configs') throw new Error(`unexpected table ${table}`);
+        return {
+          select() {
+            return this;
+          },
+          eq(key: string, value: unknown) {
+            toolConfigEqCalls.push([key, value]);
+            return this;
+          },
+          maybeSingle: () => Promise.resolve({ data: toolConfigRow }),
+        };
+      },
     }),
 }));
 
@@ -61,7 +76,8 @@ const streamCalls: unknown[] = [];
 vi.mock('@/lib/ai/anthropic', () => ({
   AI_MODEL: 'claude-test',
   isAIConfigured: () => true,
-  buildSystemPrompt: (agent?: string | null) => `system:${agent ?? 'default'}`,
+  buildSystemPrompt: (agent?: string | null, customInstructions?: string | null) =>
+    customInstructions ? `system:${agent ?? 'default'}:${customInstructions}` : `system:${agent ?? 'default'}`,
   getAnthropicClient: () => ({
     messages: {
       stream: (opts: unknown) => {
@@ -92,11 +108,39 @@ describe('POST /api/ai/chat', () => {
     currentUser = { id: 'user-1', email: 'user@example.com' };
     resolvedBusinessId = 'biz-1';
     usageLimitResponse = null;
+    toolConfigRow = null;
+    toolConfigEqCalls.length = 0;
     streamQueue.length = 0;
     streamCalls.length = 0;
     executeWebsiteEditToolMock.mockClear();
     executeCrmToolMock.mockClear();
     executeWorkflowToolMock.mockClear();
+  });
+
+  it('rejects a chat request for an agent disabled via ai_tool_configs', async () => {
+    toolConfigRow = { is_enabled: false, config: {} };
+
+    const { POST } = await import('@/app/api/ai/chat/route');
+    const res = await POST(makeRequest({ messages: [{ role: 'user', content: 'hi' }], agent: 'compliance' }));
+
+    expect(res.status).toBe(403);
+    expect(streamCalls).toHaveLength(0);
+    expect(toolConfigEqCalls).toEqual([
+      ['business_id', 'biz-1'],
+      ['tool_key', 'compliance'],
+    ]);
+  });
+
+  it('appends custom instructions from ai_tool_configs to the system prompt', async () => {
+    toolConfigRow = { is_enabled: true, config: { custom_instructions: 'Always mention our returns policy.' } };
+    streamQueue.push(
+      fakeStream([textDelta('Hi')], { stop_reason: 'end_turn', content: [{ type: 'text', text: 'Hi' }] })
+    );
+
+    const { POST } = await import('@/app/api/ai/chat/route');
+    await POST(makeRequest({ messages: [{ role: 'user', content: 'hi' }], agent: 'ceo' }));
+
+    expect((streamCalls[0] as { system: string }).system).toBe('system:ceo:Always mention our returns policy.');
   });
 
   it('streams a plain text-only answer with a single model turn', async () => {
