@@ -9,5 +9,6 @@ export { useDiscountCodes } from './useDiscountCodes'
 export { useFeatureFlags } from './useFeatureFlags'
 export { useWorkflows } from './useWorkflows'
 export { useSocialPosts } from './useSocialPosts'
+export { useNotifications } from './useNotifications'
 
 
