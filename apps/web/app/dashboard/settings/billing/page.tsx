@@ -1,9 +1,17 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Check, AlertCircle } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Check, AlertCircle, Puzzle } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { getCurrentUser } from '@/lib/auth';
+import {
+  listAddons,
+  listBusinessAddons,
+  activateAddon,
+  cancelAddon,
+  type PlanAddon,
+  type BusinessAddon,
+} from '@/lib/services/addons.service';
 
 // Paystack is the primary provider (listed first, styled as the default
 // action); Flutterwave remains available as a secondary option — kept
@@ -31,6 +39,54 @@ export default function BillingPage() {
   const [currentPlanId, setCurrentPlanId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const [addons, setAddons] = useState<PlanAddon[]>([]);
+  const [businessAddons, setBusinessAddons] = useState<BusinessAddon[]>([]);
+  const [addonsLoading, setAddonsLoading] = useState(true);
+  const [addonActionId, setAddonActionId] = useState<string | null>(null);
+  const [addonError, setAddonError] = useState<string | null>(null);
+
+  const loadAddons = useCallback(async () => {
+    setAddonsLoading(true);
+    const catalogResult = await listAddons();
+    if (catalogResult.success && catalogResult.data) setAddons(catalogResult.data);
+
+    if (currentBusiness) {
+      const businessResult = await listBusinessAddons(currentBusiness.id);
+      if (businessResult.success && businessResult.data) setBusinessAddons(businessResult.data);
+    }
+    setAddonsLoading(false);
+  }, [currentBusiness]);
+
+  useEffect(() => {
+    loadAddons();
+  }, [loadAddons]);
+
+  async function handleActivateAddon(addonId: string) {
+    if (!currentBusiness) return;
+    setAddonActionId(addonId);
+    setAddonError(null);
+    const result = await activateAddon(currentBusiness.id, addonId);
+    if (result.success) {
+      await loadAddons();
+    } else {
+      setAddonError(result.error?.message || 'Failed to activate add-on');
+    }
+    setAddonActionId(null);
+  }
+
+  async function handleCancelAddon(addonId: string) {
+    if (!currentBusiness) return;
+    setAddonActionId(addonId);
+    setAddonError(null);
+    const result = await cancelAddon(currentBusiness.id, addonId);
+    if (result.success) {
+      await loadAddons();
+    } else {
+      setAddonError(result.error?.message || 'Failed to cancel add-on');
+    }
+    setAddonActionId(null);
+  }
 
   function loadFlutterwaveScript(): Promise<void> {
     return new Promise((resolve, reject) => {
@@ -361,6 +417,74 @@ export default function BillingPage() {
           })}
         </div>
       )}
+
+      {/* Add-ons */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Puzzle className="w-5 h-5 text-[#C8FF00]" />
+          <h2 className="text-2xl font-bold text-white">Add-ons</h2>
+        </div>
+        <p className="text-sm text-[#C8FF00]/70">Extend your plan with optional add-ons.</p>
+
+        {addonError && (
+          <div className="p-4 bg-[#FF6B6B]/10 border border-[#FF6B6B]/20 rounded-lg flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-[#FF6B6B] shrink-0 mt-0.5" />
+            <p className="text-[#FF6B6B]">{addonError}</p>
+          </div>
+        )}
+
+        {addonsLoading ? (
+          <p className="text-[#C8FF00]/70">Loading add-ons...</p>
+        ) : addons.length === 0 ? (
+          <p className="text-[#C8FF00]/50 text-sm">No add-ons are available yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {addons.map((addon) => {
+              const active = businessAddons.find((ba) => ba.addonId === addon.id && ba.status === 'active');
+              const isFree = addon.price <= 0;
+              return (
+                <div key={addon.id} className="rounded-xl border border-[#C8FF00]/10 bg-[#0E1116] p-5 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-semibold text-white">{addon.name}</h3>
+                      {addon.description && (
+                        <p className="text-sm text-[#C8FF00]/60 mt-1">{addon.description}</p>
+                      )}
+                    </div>
+                    <span className="text-sm font-semibold text-[#C8FF00] whitespace-nowrap">
+                      {isFree ? 'Included' : `$${addon.price}/${addon.interval}`}
+                    </span>
+                  </div>
+                  {active ? (
+                    <button
+                      onClick={() => handleCancelAddon(addon.id)}
+                      disabled={addonActionId === addon.id}
+                      className="w-full py-2 rounded-lg text-sm font-semibold border border-[#C8FF00]/30 text-[#C8FF00] hover:bg-[#C8FF00]/10 disabled:opacity-50 transition"
+                    >
+                      {addonActionId === addon.id ? 'Canceling...' : 'Cancel add-on'}
+                    </button>
+                  ) : isFree ? (
+                    <button
+                      onClick={() => handleActivateAddon(addon.id)}
+                      disabled={addonActionId === addon.id}
+                      className="w-full py-2 rounded-lg text-sm font-semibold bg-[#C8FF00] text-[#07070A] hover:bg-[#C8FF00]/90 disabled:opacity-50 transition"
+                    >
+                      {addonActionId === addon.id ? 'Activating...' : 'Activate'}
+                    </button>
+                  ) : (
+                    <button
+                      disabled
+                      className="w-full py-2 rounded-lg text-sm font-semibold border border-[#C8FF00]/10 text-[#C8FF00]/40 cursor-not-allowed"
+                    >
+                      Checkout coming soon
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {/* FAQ Section */}
       <div className="mt-12 space-y-6">
