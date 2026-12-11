@@ -67,10 +67,12 @@ export interface TwilioSendResult {
  * Submits a WhatsApp message via Twilio. A successful result means
  * Twilio accepted the request for delivery — it does NOT mean the
  * message was delivered or even sent yet. Twilio's own `status` field
- * reflects this (e.g. "queued"/"accepted"), and real delivery status
- * only arrives later via Twilio's status callback webhook, which this
- * integration does not yet implement. Never represent this result to a
- * user as "delivered".
+ * reflects this (e.g. "queued"/"accepted"). Real delivery status
+ * arrives later via Twilio's status callback webhook
+ * (app/api/webhooks/twilio/whatsapp-status/route.ts), which this call
+ * registers via `statusCallback` whenever NEXT_PUBLIC_APP_URL is set --
+ * never represent this function's own return value to a user as
+ * "delivered".
  */
 export async function sendWhatsAppMessage(input: SendWhatsAppInput): Promise<TwilioSendResult> {
   if (!isTwilioConfigured()) {
@@ -87,6 +89,8 @@ export async function sendWhatsAppMessage(input: SendWhatsAppInput): Promise<Twi
     return { sid: null, status: null, error: 'Either a message body or a contentSid is required' };
   }
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '');
+
   try {
     const message = await getClient().messages.create({
       to: toWhatsAppAddress(input.to),
@@ -94,6 +98,7 @@ export async function sendWhatsAppMessage(input: SendWhatsAppInput): Promise<Twi
       ...(input.body ? { body: input.body } : {}),
       ...(input.contentSid ? { contentSid: input.contentSid } : {}),
       ...(input.contentVariables ? { contentVariables: JSON.stringify(input.contentVariables) } : {}),
+      ...(appUrl ? { statusCallback: `${appUrl}/api/webhooks/twilio/whatsapp-status` } : {}),
     });
 
     return { sid: message.sid, status: message.status, error: null };

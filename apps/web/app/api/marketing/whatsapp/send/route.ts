@@ -163,8 +163,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Twilio accepted the request for delivery — this is NOT delivery
-    // confirmation. Real delivery status requires a status callback
-    // webhook, which this integration does not implement yet.
+    // confirmation. Real delivery status arrives later via the status
+    // callback webhook (app/api/webhooks/twilio/whatsapp-status), which
+    // updates this row's `status` in whatsapp_sends asynchronously.
     return NextResponse.json(
       {
         success: true,
