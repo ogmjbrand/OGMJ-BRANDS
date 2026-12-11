@@ -178,6 +178,19 @@ export interface Conversation {
   updated_at: string
 }
 
+export type ConversationParticipantRole = 'member' | 'admin'
+
+export interface ConversationParticipant {
+  conversation_id: string
+  user_id: string
+  business_id: string
+  role: ConversationParticipantRole
+  last_read_at: string | null
+  unread_count: number
+  is_muted: boolean
+  joined_at: string
+}
+
 // Feature Flag Type
 export interface FeatureFlag {
   id: string
