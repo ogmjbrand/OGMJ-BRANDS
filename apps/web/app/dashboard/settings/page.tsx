@@ -7,6 +7,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { listUserBusinesses } from '@/lib/services/business';
 import { getBusinessSettings, updateBusinessSettings } from '@/lib/services/settings.service';
 import { listApiKeys, createApiKey, revokeApiKey, API_KEY_SCOPES, type ApiKey, type ApiKeyScope } from '@/lib/services/api-keys.service';
+import { listMySessions, revokeSession, type UserSession } from '@/lib/services/user-sessions.service';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { MetricCard, SectionPanel } from '@/components/dashboard/EmpireCards';
 import type { Business } from '@/lib/types';
@@ -165,6 +166,36 @@ export default function SettingsPage() {
 
   function toggleNewKeyScope(scope: ApiKeyScope) {
     setNewKeyScopes((prev) => (prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]));
+  }
+
+  const [sessions, setSessions] = useState<UserSession[]>([]);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [sessionsError, setSessionsError] = useState<string | null>(null);
+
+  async function loadSessions() {
+    setSessionsLoading(true);
+    setSessionsError(null);
+    const result = await listMySessions();
+    if (result.success && result.data) {
+      setSessions(result.data);
+    } else {
+      setSessionsError(result.error?.message || 'Failed to load active sessions');
+    }
+    setSessionsLoading(false);
+  }
+
+  useEffect(() => {
+    loadSessions();
+  }, []);
+
+  async function handleRevokeSession(sessionId: string) {
+    if (!window.confirm('Sign out this session?')) return;
+    const result = await revokeSession(sessionId);
+    if (result.success) {
+      await loadSessions();
+    } else {
+      setSessionsError(result.error?.message || 'Failed to revoke session');
+    }
   }
 
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
@@ -684,6 +715,44 @@ export default function SettingsPage() {
                   <Key className="h-4 w-4" /> New API key
                 </button>
               )}
+            </SectionPanel>
+
+            <SectionPanel title="Active sessions" subtitle="Devices and browsers currently signed in to your account">
+              {sessionsError && <div className="mb-4 rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{sessionsError}</div>}
+              <div className="space-y-3">
+                {sessionsLoading ? (
+                  <p className="text-sm text-[#F8F9FA]/60">Loading...</p>
+                ) : sessions.length === 0 ? (
+                  <p className="text-sm text-[#F8F9FA]/60">No tracked sessions yet.</p>
+                ) : (
+                  sessions.map((session) => (
+                    <div key={session.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                      <div>
+                        <p className="font-semibold text-white">
+                          {session.browser || 'Unknown browser'} on {session.os || 'Unknown OS'}
+                          {session.device_type ? ` (${session.device_type})` : ''}
+                        </p>
+                        <p className="mt-1 text-xs text-[#F8F9FA]/60">
+                          {[session.city, session.country].filter(Boolean).join(', ') || 'Unknown location'}
+                          {session.ip_address ? ` · ${session.ip_address}` : ''}
+                          {' · '}
+                          {session.is_active ? 'Active' : 'Signed out'}
+                          {session.last_seen_at ? ` · Last seen ${new Date(session.last_seen_at).toLocaleString()}` : ''}
+                        </p>
+                      </div>
+                      {session.is_active && (
+                        <button
+                          onClick={() => handleRevokeSession(session.id)}
+                          className="rounded-full border border-red-500/30 bg-red-500/10 p-2 text-red-400 transition hover:bg-red-500/20"
+                          title="Sign out this session"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
             </SectionPanel>
           </div>
         )}
