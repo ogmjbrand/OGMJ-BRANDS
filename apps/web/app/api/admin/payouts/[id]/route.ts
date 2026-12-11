@@ -1,6 +1,7 @@
 import { createServerClient } from '@/lib/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
+import { logPlatformAdminAction } from '@/lib/audit-log';
 
 const ALLOWED_STATUSES = ['processing', 'paid', 'rejected'];
 
@@ -41,6 +42,15 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
+
+    await logPlatformAdminAction(supabase, {
+      adminId: user.id,
+      action: 'payout.update_status',
+      targetType: 'payout_request',
+      targetId: id,
+      details: { status, notes: notes || null },
+      request,
+    });
 
     return NextResponse.json({ success: true, data, message: 'Payout updated' }, { status: 200 });
   } catch (error) {

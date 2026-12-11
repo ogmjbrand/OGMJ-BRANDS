@@ -1,6 +1,7 @@
 import { createServerClient } from '@/lib/supabase/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
+import { logPlatformAdminAction } from '@/lib/audit-log';
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ key: string }> }) {
   try {
@@ -38,6 +39,14 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       return NextResponse.json({ error: 'Setting not found' }, { status: 404 });
     }
 
+    await logPlatformAdminAction(supabase, {
+      adminId: user.id,
+      action: 'platform_setting.update',
+      targetType: 'platform_setting',
+      details: { key },
+      request,
+    });
+
     return NextResponse.json({ success: true, data }, { status: 200 });
   } catch (error) {
     console.error('Error updating platform setting:', error);
@@ -64,6 +73,14 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
+
+    await logPlatformAdminAction(supabase, {
+      adminId: user.id,
+      action: 'platform_setting.delete',
+      targetType: 'platform_setting',
+      details: { key },
+      request,
+    });
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
