@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Redo2, Undo2, Save, Monitor, Tablet, Smartphone, Sparkles, Eye, UploadCloud, Settings as SettingsIcon, Globe, Loader2 } from 'lucide-react';
+import { ArrowLeft, Redo2, Undo2, Save, Monitor, Tablet, Smartphone, Sparkles, Eye, UploadCloud, Settings as SettingsIcon, Globe, Loader2, History } from 'lucide-react';
 import { VIEWPORTS, type DocumentEditor } from '@/lib/editor/useDocumentEditor';
 
 const VIEWPORT_ICONS = { base: Smartphone, md: Tablet, lg: Monitor } as const;
@@ -20,6 +20,7 @@ interface EditorToolbarProps {
   onOpenSettings: () => void;
   onOpenWebsiteSettings: () => void;
   onOpenAIAssist: () => void;
+  onOpenVersionHistory: () => void;
 }
 
 export function EditorToolbar({
@@ -36,6 +37,7 @@ export function EditorToolbar({
   onOpenSettings,
   onOpenWebsiteSettings,
   onOpenAIAssist,
+  onOpenVersionHistory,
 }: EditorToolbarProps) {
   return (
     <div className="flex h-14 shrink-0 items-center gap-3 border-b border-[#D4AF37]/15 bg-[#121212] px-4">
@@ -112,6 +114,10 @@ export function EditorToolbar({
 
       <button onClick={onOpenSettings} title="Page settings" className="rounded-md p-2 text-[#9a9a9a] transition hover:bg-white/5 hover:text-[#E5E5E5]">
         <SettingsIcon className="h-4 w-4" />
+      </button>
+
+      <button onClick={onOpenVersionHistory} title="Version history" className="rounded-md p-2 text-[#9a9a9a] transition hover:bg-white/5 hover:text-[#E5E5E5]">
+        <History className="h-4 w-4" />
       </button>
 
       <button

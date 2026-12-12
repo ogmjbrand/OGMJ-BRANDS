@@ -19,7 +19,7 @@ export async function POST(
     // Get current page to verify access
     const { data: currentPage } = await supabase
       .from('web_pages')
-      .select('business_id, status')
+      .select('business_id, website_id, status, title, slug, content, seo, settings, version')
       .eq('id', pageId)
       .single();
 
@@ -40,13 +40,17 @@ export async function POST(
       return createErrorResponse('Access denied', 403);
     }
 
-    // Update page status to published and set published_at
+    const current = currentPage as any;
+    const nextVersion = (current.version ?? 0) + 1;
+
+    // Update page status to published, set published_at, and bump the version
     const { data: page, error } = await (supabase as any)
       .from('web_pages')
       .update({
         status: 'published',
         published_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
+        version: nextVersion,
       })
       .eq('id', pageId)
       .select()
@@ -54,6 +58,24 @@ export async function POST(
 
     if (error) {
       return createErrorResponse('Failed to publish page', 500);
+    }
+
+    // Snapshot the published state into web_page_versions for history/rollback.
+    // Best-effort: a snapshot failure should never block the publish itself.
+    const { error: versionError } = await supabase.from('web_page_versions').insert({
+      page_id: pageId,
+      website_id: current.website_id,
+      business_id: current.business_id,
+      version: nextVersion,
+      title: current.title,
+      slug: current.slug,
+      content: current.content ?? {},
+      seo: current.seo ?? {},
+      settings: current.settings ?? {},
+      published_by: user.id,
+    } as any);
+    if (versionError) {
+      console.error('Failed to snapshot page version:', versionError);
     }
 
     return createSuccessResponse(page);
