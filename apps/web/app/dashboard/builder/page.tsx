@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate, Copy } from 'lucide-react';
+import { Plus, Globe, Eye, Code, Share2, MoreHorizontal, AlertCircle, FileText, Edit, Trash2, ExternalLink, Wand2, Sparkles, LayoutTemplate, Copy, BarChart3 } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -461,6 +461,14 @@ export default function BuilderPage() {
           <h1 className="text-4xl font-bold text-white">Website Builder</h1>
           <p className="text-[#C8FF00]/70 mt-2">Create and manage your websites</p>
         </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard/builder/analytics"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#C8FF00]/20 px-4 py-2 text-sm font-semibold text-[#C8FF00] hover:bg-[#C8FF00]/10 transition"
+          >
+            <BarChart3 className="w-4 h-4" />
+            Analytics
+          </Link>
         <Dialog open={isCreateWebsiteOpen} onOpenChange={(open: boolean) => {
           setIsCreateWebsiteOpen(open);
           if (!open) {
@@ -582,6 +590,7 @@ export default function BuilderPage() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {/* Info Banner */}
