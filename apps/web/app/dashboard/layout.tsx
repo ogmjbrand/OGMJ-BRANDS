@@ -28,6 +28,7 @@ import {
   Tag,
   Webhook,
   Images,
+  Mail,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -53,6 +54,7 @@ const dashboardNav = [
   { href: '/dashboard/discounts', label: 'Discounts', icon: Tag },
   { href: '/dashboard/support', label: 'Support', icon: LifeBuoy },
   { href: '/dashboard/media', label: 'Media Library', icon: Images },
+  { href: '/dashboard/email-logs', label: 'Email Logs', icon: Mail },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings2 },
 ];
 
