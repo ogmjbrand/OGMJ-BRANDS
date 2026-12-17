@@ -15,6 +15,7 @@ import {
 } from '@/lib/services/crm';
 import { CreateContactModal } from '@/components/CreateContactModal';
 import { TagPicker } from '@/components/crm/TagPicker';
+import { ActivityTimeline } from '@/components/crm/ActivityTimeline';
 import type { Contact, CrmTag } from '@/lib/types';
 
 export default function ContactsPage() {
@@ -28,6 +29,7 @@ export default function ContactsPage() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [tags, setTags] = useState<CrmTag[]>([]);
   const [contactTags, setContactTagsMap] = useState<Record<string, CrmTag[]>>({});
+  const [timelineFor, setTimelineFor] = useState<Contact | null>(null);
 
   async function loadContacts() {
     if (!currentBusiness) {
@@ -249,6 +251,15 @@ export default function ContactsPage() {
                             >
                               Delete
                             </button>
+                            <button
+                              onClick={() => {
+                                setOpenMenuId(null);
+                                setTimelineFor(contact);
+                              }}
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                            >
+                              Timeline
+                            </button>
                           </div>
                         </>
                       )}
@@ -275,6 +286,16 @@ export default function ContactsPage() {
         onClose={() => setEditingContact(null)}
         onSuccess={() => loadContacts()}
       />
+
+      {/* Activity Timeline */}
+      {timelineFor && currentBusiness && (
+        <ActivityTimeline
+          businessId={currentBusiness.id}
+          contactId={timelineFor.id}
+          title={`Timeline — ${timelineFor.first_name} ${timelineFor.last_name}`}
+          onClose={() => setTimelineFor(null)}
+        />
+      )}
     </div>
   );
 }
