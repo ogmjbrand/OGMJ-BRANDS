@@ -16,6 +16,7 @@ import {
 } from '@/lib/services/crm';
 import { CreateDealModal } from '@/components/CreateDealModal';
 import { TagPicker } from '@/components/crm/TagPicker';
+import { InteractionsPanel } from '@/components/crm/InteractionsPanel';
 import type { Deal, PipelineStage, CrmTag } from '@/lib/types';
 
 export default function DealsPage() {
@@ -30,6 +31,7 @@ export default function DealsPage() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [tags, setTags] = useState<CrmTag[]>([]);
   const [dealTags, setDealTagsMap] = useState<Record<string, CrmTag[]>>({});
+  const [activityFor, setActivityFor] = useState<Deal | null>(null);
 
   async function loadDeals() {
     if (!currentBusiness) {
@@ -234,6 +236,15 @@ export default function DealsPage() {
                                 Edit
                               </button>
                               <button
+                                onClick={() => {
+                                  setOpenMenuId(null);
+                                  setActivityFor(deal);
+                                }}
+                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
+                              >
+                                Activity
+                              </button>
+                              <button
                                 onClick={() => handleDeleteDeal(deal.id)}
                                 className="w-full px-3 py-2 text-left text-xs text-red-400 hover:bg-red-500/10 transition"
                               >
@@ -306,6 +317,16 @@ export default function DealsPage() {
         onClose={() => setEditingDeal(null)}
         onSuccess={handleCreateSuccess}
       />
+
+      {activityFor && currentBusiness && (
+        <InteractionsPanel
+          businessId={currentBusiness.id}
+          dealId={activityFor.id}
+          contactId={activityFor.contact_id || undefined}
+          title={activityFor.title}
+          onClose={() => setActivityFor(null)}
+        />
+      )}
     </div>
   );
 }
