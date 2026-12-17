@@ -28,9 +28,11 @@ import {
   Tag,
   Webhook,
   Images,
+  Bell,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
+import { useNotifications } from '@/lib/hooks';
 
 const dashboardNav = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -51,6 +53,7 @@ const dashboardNav = [
   { href: '/dashboard/partner', label: 'Partner Hub', icon: Handshake },
   { href: '/dashboard/marketplace', label: 'Marketplace', icon: Store },
   { href: '/dashboard/discounts', label: 'Discounts', icon: Tag },
+  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell },
   { href: '/dashboard/support', label: 'Support', icon: LifeBuoy },
   { href: '/dashboard/media', label: 'Media Library', icon: Images },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings2 },
@@ -74,8 +77,9 @@ function DashboardLayoutContent({
   // shell and the page content resolve off the same fetch instead of the
   // shell appearing early while the actual content waits on its own
   // separate, slower chain.
-  const { user, loading } = useBusinessContext();
+  const { user, currentBusiness, loading } = useBusinessContext();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { unreadCount } = useNotifications(currentBusiness?.id || '');
 
   useEffect(() => {
     if (!loading && !user) {
@@ -182,7 +186,12 @@ function DashboardLayoutContent({
                     }`}
                   >
                     <Icon className={`h-5 w-5 transition ${active ? 'text-[#C8FF00]' : 'text-gold group-hover:text-white'}`} />
-                    <span>{item.label}</span>
+                    <span className="flex-1">{item.label}</span>
+                    {item.href === '/dashboard/notifications' && unreadCount > 0 && (
+                      <span className="rounded-full bg-[#C8FF00] px-2 py-0.5 text-[11px] font-semibold text-[#07070A]">
+                        {unreadCount}
+                      </span>
+                    )}
                   </Link>
                 )
               })}
