@@ -28,6 +28,7 @@ import {
   Tag,
   Webhook,
   Images,
+  ClipboardList,
 } from 'lucide-react';
 import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessContext';
 import { Portal } from '@/components/ui/portal';
@@ -38,6 +39,7 @@ const dashboardNav = [
   { href: '/dashboard/crm/contacts', label: 'Contacts', icon: Users },
   { href: '/dashboard/crm/deals', label: 'Deals', icon: Briefcase },
   { href: '/dashboard/tasks', label: 'Tasks', icon: CheckSquare },
+  { href: '/dashboard/forms', label: 'Forms', icon: ClipboardList },
   { href: '/dashboard/videos', label: 'Videos', icon: Video },
   { href: '/dashboard/builder', label: 'Builder', icon: Layers },
   { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3 },
