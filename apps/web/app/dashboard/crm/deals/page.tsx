@@ -16,6 +16,7 @@ import {
 } from '@/lib/services/crm';
 import { CreateDealModal } from '@/components/CreateDealModal';
 import { TagPicker } from '@/components/crm/TagPicker';
+import { NotesPanel } from '@/components/crm/NotesPanel';
 import type { Deal, PipelineStage, CrmTag } from '@/lib/types';
 
 export default function DealsPage() {
@@ -30,6 +31,7 @@ export default function DealsPage() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [tags, setTags] = useState<CrmTag[]>([]);
   const [dealTags, setDealTagsMap] = useState<Record<string, CrmTag[]>>({});
+  const [notesDeal, setNotesDeal] = useState<Deal | null>(null);
 
   async function loadDeals() {
     if (!currentBusiness) {
@@ -234,6 +236,15 @@ export default function DealsPage() {
                                 Edit
                               </button>
                               <button
+                                onClick={() => {
+                                  setOpenMenuId(null);
+                                  setNotesDeal(deal);
+                                }}
+                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
+                              >
+                                Notes
+                              </button>
+                              <button
                                 onClick={() => handleDeleteDeal(deal.id)}
                                 className="w-full px-3 py-2 text-left text-xs text-red-400 hover:bg-red-500/10 transition"
                               >
@@ -298,6 +309,15 @@ export default function DealsPage() {
         }}
         onSuccess={handleCreateSuccess}
       />
+
+      {notesDeal && currentBusiness ? (
+        <NotesPanel
+          businessId={currentBusiness.id}
+          title={notesDeal.title}
+          target={{ dealId: notesDeal.id }}
+          onClose={() => setNotesDeal(null)}
+        />
+      ) : null}
 
       {/* Edit Deal Modal */}
       <CreateDealModal
