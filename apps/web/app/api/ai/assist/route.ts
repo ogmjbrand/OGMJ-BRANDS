@@ -9,6 +9,7 @@ import {
   isAIConfigured,
 } from '@/lib/ai/anthropic';
 import { enforceAIUsageLimit, resolveUserBusinessId } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 
 export const runtime = 'nodejs';
 export const maxDuration = 120;
@@ -98,6 +99,16 @@ export async function POST(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === 'text')
       .map((block) => block.text)
       .join('');
+
+    await logAIUsage({
+      businessId: usageBusinessId,
+      userId: user.id,
+      feature: 'ai:assist',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+      result: task,
+    });
 
     return NextResponse.json({
       success: true,

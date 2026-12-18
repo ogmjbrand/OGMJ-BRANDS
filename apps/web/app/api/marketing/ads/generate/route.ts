@@ -5,6 +5,7 @@ import { getCurrentUserServer as getCurrentUser } from '@/lib/auth.server';
 import { AI_MODEL, getAnthropicClient, isAIConfigured } from '@/lib/ai/anthropic';
 
 import { enforceAIUsageLimit } from '@/lib/ai/usage-limits';
+import { logAIUsage } from '@/lib/ai/log-usage';
 const PLATFORM_GUIDANCE: Record<string, string> = {
   meta: 'Meta Ads (Facebook/Instagram): punchy primary text (under 125 chars ideal), headline under 40 chars, description under 30 chars.',
   google: 'Google Ads (Search): headlines under 30 chars each (provide 5), descriptions under 90 chars each (provide 2), keyword-relevant.',
@@ -78,6 +79,15 @@ export async function POST(request: NextRequest) {
       .filter((block): block is Anthropic.TextBlock => block.type === 'text')
       .map((block) => block.text)
       .join('');
+
+    await logAIUsage({
+      businessId,
+      userId: user.id,
+      feature: 'ai:generate:ads',
+      promptTokens: response.usage.input_tokens,
+      responseTokens: response.usage.output_tokens,
+      model: AI_MODEL,
+    });
 
     let parsed: { primaryText?: string; headlines?: string[]; descriptions?: string[]; cta?: string } = {};
     try {
