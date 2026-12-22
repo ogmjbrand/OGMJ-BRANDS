@@ -55,6 +55,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { getPublicTestimonials } from '@/lib/marketing/content'
+import SceneErrorBoundary from '@/components/three/SceneErrorBoundary'
+import { useWebGLSupport } from '@/components/three/useWebGLSupport'
 
 const syne = Syne({
   subsets: ['latin'],
@@ -647,6 +649,7 @@ function Hero({
   metrics: { label: string; value: string; detail: string }[]
 }) {
   const prefersReduced = useReducedMotion()
+  const webglSupported = useWebGLSupport()
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
   const smoothX = useSpring(mouseX, { stiffness: 60, damping: 20 })
@@ -675,9 +678,11 @@ function Hero({
         />
         <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/85 to-obsidian/40" />
         <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/60" />
-        {!prefersReduced && (
+        {!prefersReduced && webglSupported === true && (
           <div className="absolute inset-0 opacity-70 mix-blend-screen">
-            <HeroNetworkScene pointerX={smoothX} pointerY={smoothY} />
+            <SceneErrorBoundary>
+              <HeroNetworkScene pointerX={smoothX} pointerY={smoothY} />
+            </SceneErrorBoundary>
           </div>
         )}
         <div className="absolute -left-40 -top-40 size-[520px] rounded-full bg-gold/10 blur-[140px]" />
@@ -1015,8 +1020,13 @@ const SERVICE_PHOTOS = [
 
 function ServicesShowcase() {
   const prefersReduced = useReducedMotion()
+  const webglSupported = useWebGLSupport()
+  const [sceneFailed, setSceneFailed] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const active = SERVICE_PHOTOS[activeIndex]
+  // Without WebGL (or after the scene fails) show the static photo grid that
+  // reduced-motion visitors already get, instead of an empty 3D stage.
+  const showStaticGrid = prefersReduced || webglSupported === false || sceneFailed
 
   function goTo(delta: number) {
     setActiveIndex((prev) => (prev + delta + SERVICE_PHOTOS.length) % SERVICE_PHOTOS.length)
@@ -1032,7 +1042,7 @@ function ServicesShowcase() {
           </h2>
         </Reveal>
 
-        {prefersReduced ? (
+        {showStaticGrid ? (
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICE_PHOTOS.map((service, index) => (
               <Reveal key={service.title} delay={index * 0.06}>
@@ -1056,7 +1066,11 @@ function ServicesShowcase() {
         ) : (
           <div className="mt-14">
             <div className="relative h-[420px] select-none sm:h-[480px] lg:h-[560px]">
-              <ServicesCoverflowScene photos={SERVICE_PHOTOS} activeIndex={activeIndex} onSelect={setActiveIndex} />
+              {webglSupported === true && (
+                <SceneErrorBoundary onError={() => setSceneFailed(true)}>
+                  <ServicesCoverflowScene photos={SERVICE_PHOTOS} activeIndex={activeIndex} onSelect={setActiveIndex} />
+                </SceneErrorBoundary>
+              )}
             </div>
 
             <div className="mt-4 flex flex-col items-center gap-6 text-center">
