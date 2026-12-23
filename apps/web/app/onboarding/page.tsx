@@ -110,7 +110,7 @@ export default function OnboardingPage() {
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
             <Rocket className="h-4 w-4" /> Welcome to OGMJ Brands
           </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white">
+          <h1 className="font-brand font-semibold mt-4 text-3xl text-white">
             Set up your business
           </h1>
           <p className="mt-2 text-sm text-[#F8F9FA]/60">

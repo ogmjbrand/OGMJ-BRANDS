@@ -19,9 +19,9 @@ export default function FAQSection({
     <section className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
         <div className="mb-12 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-slate-400">FAQ</p>
-          <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">{title}</h2>
-          <p className="mt-4 text-lg text-slate-300">{subtitle}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">FAQ</p>
+          <h2 className="font-brand font-semibold mt-4 text-3xl text-white sm:text-4xl">{title}</h2>
+          <p className="mt-4 text-lg text-stone-300">{subtitle}</p>
         </div>
 
         <div className="space-y-3">
@@ -36,7 +36,7 @@ export default function FAQSection({
                   <span className="shrink-0 text-gold transition group-open:rotate-45">+</span>
                 </span>
               </summary>
-              <p className="mt-4 text-sm leading-7 text-slate-300">{faq.a}</p>
+              <p className="mt-4 text-sm leading-7 text-stone-300">{faq.a}</p>
             </details>
           ))}
         </div>
@@ -45,7 +45,7 @@ export default function FAQSection({
           <div className="mt-8 text-center">
             <a
               href="/faq"
-              className="text-sm font-semibold text-gold transition hover:text-amber-300"
+              className="text-sm font-semibold text-gold transition hover:text-gold-300"
             >
               View all questions →
             </a>

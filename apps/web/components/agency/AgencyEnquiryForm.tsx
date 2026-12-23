@@ -64,7 +64,7 @@ export default function AgencyEnquiryForm({ email, whatsappHref }: { email: stri
     return (
       <div role="status" className="flex flex-col items-start gap-4 rounded-[2rem] border border-emerald/30 bg-emerald/5 p-8">
         <CheckCircle2 className="size-8 text-emerald" />
-        <h3 className="font-(family-name:--font-syne) text-2xl font-bold text-content">Thank you, we&apos;ve got your enquiry.</h3>
+        <h3 className="font-brand text-2xl font-semibold text-content">Thank you, we&apos;ve got your enquiry.</h3>
         <p className="text-sm leading-7 text-content-muted">
           We&apos;ll reply by email within one business day to arrange your free Growth Audit.
         </p>
@@ -140,7 +140,7 @@ export default function AgencyEnquiryForm({ email, whatsappHref }: { email: stri
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-(family-name:--font-syne) text-sm font-bold text-black transition-colors hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-crimson text-sm font-semibold text-white transition-colors hover:bg-crimson-500 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === 'loading' ? (<><Loader2 className="size-4 animate-spin" /> Sending…</>) : 'Book My Free Growth Audit'}
       </button>

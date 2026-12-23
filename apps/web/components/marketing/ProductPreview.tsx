@@ -55,16 +55,16 @@ export default function ProductPreview() {
         return (
           <div
             key={preview.title}
-            className="overflow-hidden rounded-4xl border border-white/10 bg-[#0B1119]/95 shadow-2xl shadow-black/30"
+            className="overflow-hidden rounded-4xl border border-white/10 bg-ink-900/95 shadow-2xl shadow-black/30"
           >
-            <div className="border-b border-white/10 bg-[#06090F] px-6 py-4">
+            <div className="border-b border-white/10 bg-ink-900 px-6 py-4">
               <div className="flex items-center gap-3">
                 <div className="flex gap-1.5">
                   <span className="h-3 w-3 rounded-full bg-red-500/80" />
                   <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
                   <span className="h-3 w-3 rounded-full bg-green-500/80" />
                 </div>
-                <span className="text-xs text-slate-500">ogmjbrands.com/dashboard</span>
+                <span className="text-xs text-stone-500">ogmjbrands.com/dashboard</span>
               </div>
             </div>
 
@@ -75,7 +75,7 @@ export default function ProductPreview() {
                 </div>
                 <div>
                   <p className="font-semibold text-white">{preview.title}</p>
-                  <p className="text-xs text-slate-400">{preview.description}</p>
+                  <p className="text-xs text-stone-400">{preview.description}</p>
                 </div>
               </div>
 
@@ -83,7 +83,7 @@ export default function ProductPreview() {
                 <div className="grid grid-cols-2 gap-3">
                   {preview.stats.map((stat) => (
                     <div key={stat.label} className="rounded-xl border border-white/5 bg-white/5 p-3">
-                      <p className="text-xs text-slate-400">{stat.label}</p>
+                      <p className="text-xs text-stone-400">{stat.label}</p>
                       <p className="mt-1 text-lg font-semibold text-white">{stat.value}</p>
                     </div>
                   ))}
@@ -96,7 +96,7 @@ export default function ProductPreview() {
                     <div key={stage.name} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-2.5">
                       <div>
                         <p className="text-sm text-white">{stage.name}</p>
-                        <p className="text-xs text-slate-400">{stage.count} deals</p>
+                        <p className="text-xs text-stone-400">{stage.count} deals</p>
                       </div>
                       <p className="text-sm font-semibold text-gold">{stage.value}</p>
                     </div>
@@ -112,7 +112,7 @@ export default function ProductPreview() {
                         <p className="text-sm text-white">{wf.name}</p>
                         <p className="text-xs text-emerald-400">{wf.status}</p>
                       </div>
-                      <p className="text-xs text-slate-400">{wf.runs} runs</p>
+                      <p className="text-xs text-stone-400">{wf.runs} runs</p>
                     </div>
                   ))}
                 </div>
@@ -124,7 +124,7 @@ export default function ProductPreview() {
                     <div key={contact.name} className="flex items-center justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-2.5">
                       <div>
                         <p className="text-sm text-white">{contact.name}</p>
-                        <p className="text-xs text-slate-400">{contact.company}</p>
+                        <p className="text-xs text-stone-400">{contact.company}</p>
                       </div>
                       <span className="rounded-full bg-gold/10 px-2 py-0.5 text-xs text-gold">{contact.status}</span>
                     </div>

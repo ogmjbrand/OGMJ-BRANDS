@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Mail, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
@@ -46,8 +45,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2 text-center">
-        <Image src="/brand/ogmj-mark.png" alt="OGMJ Brands" width={56} height={56} className="mx-auto h-14 w-14 rounded-2xl object-cover" priority />
-        <h1 className="text-3xl font-bold text-white">Reset your password</h1>
+        <h1 className="font-brand font-semibold text-3xl text-white">Reset your password</h1>
         <p className="text-gold/70">We&apos;ll email you a secure link to choose a new one</p>
       </div>
 

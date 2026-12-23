@@ -74,7 +74,7 @@ export default function AcceptInvitePage() {
 
         {status === 'needs-auth' && (
           <div className="space-y-4">
-            <h1 className="text-xl font-semibold text-white">You've been invited to OGMJ BRANDS</h1>
+            <h1 className="font-brand font-semibold text-xl text-white">You've been invited to OGMJ BRANDS</h1>
             <p className="text-sm text-[#F8F9FA]/60">Sign in or create an account to accept this invitation.</p>
             <div className="flex flex-col gap-3">
               <Link
@@ -95,7 +95,7 @@ export default function AcceptInvitePage() {
 
         {status === 'ready' && (
           <div className="space-y-4">
-            <h1 className="text-xl font-semibold text-white">You've been invited to join a team</h1>
+            <h1 className="font-brand font-semibold text-xl text-white">You've been invited to join a team</h1>
             {invitation ? (
               <p className="text-sm text-[#F8F9FA]/60">
                 Join as <span className="font-medium capitalize text-gold">{invitation.role}</span>

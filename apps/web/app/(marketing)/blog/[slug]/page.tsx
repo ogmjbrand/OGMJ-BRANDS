@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { getBlogPost, getPublicBlogPosts, UNVERIFIED_BLOG_SLUGS } from '@/lib/marketing/content'
+import BrandButton from '@/components/brand/BrandButton'
 
 // Only listed (public) posts exist; anything else is a real 404.
 export const dynamicParams = false
@@ -71,38 +72,36 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   return (
     <article className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
-        <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
+        <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-stone-400 transition hover:text-white">
           <ArrowLeft className="h-4 w-4" />
           Back to blog
         </Link>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider text-slate-400">
+        <div className="mt-8 flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider text-stone-400">
           <span className="rounded-full bg-gold/10 px-3 py-1 text-gold">{post.category}</span>
           <span>{post.date}</span>
           <span>{post.readTime}</span>
         </div>
 
-        <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-5xl">{post.title}</h1>
-        <p className="mt-4 text-slate-400">By {post.author}</p>
+        <h1 className="font-brand font-semibold mt-6 text-4xl text-white sm:text-5xl">{post.title}</h1>
+        <p className="mt-4 text-stone-400">By {post.author}</p>
 
         <div className="mt-12 space-y-6">
           {paragraphs.map((paragraph, i) => (
-            <p key={i} className="text-lg leading-8 text-slate-300">
+            <p key={i} className="text-lg leading-8 text-stone-300">
               {paragraph}
             </p>
           ))}
         </div>
 
         <div className="mt-16 rounded-4xl border border-white/10 bg-white/5 p-8 text-center">
-          <h2 className="text-xl font-bold text-white">Ready to see similar results?</h2>
-          <p className="mt-2 text-slate-300">Start your 14-day free trial or talk to our team.</p>
+          <h2 className="font-brand font-semibold text-xl text-white">Ready to see similar results?</h2>
+          <p className="mt-2 text-stone-300">Start your 14-day free trial or talk to our team.</p>
           <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link href="/signup" className="rounded-full bg-gold px-8 py-3 text-sm font-semibold text-black transition hover:bg-amber-400">
-              Start Free Trial
-            </Link>
-            <Link href="/contact" className="rounded-full border border-white/15 px-8 py-3 text-sm font-semibold text-white transition hover:border-gold/50">
+            <BrandButton href="/signup">Start Free Trial</BrandButton>
+            <BrandButton href="/contact" variant="ghost">
               Contact Us
-            </Link>
+            </BrandButton>
           </div>
         </div>
       </div>

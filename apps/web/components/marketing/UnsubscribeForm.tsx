@@ -54,7 +54,7 @@ export default function UnsubscribeForm({
       {done ? (
         <>
           <CheckCircle2 className="mb-4 h-10 w-10 text-emerald" />
-          <h1 className="text-xl font-semibold text-white">You&apos;ve been unsubscribed</h1>
+          <h1 className="font-brand font-semibold text-xl text-white">You&apos;ve been unsubscribed</h1>
           <p className="mt-2 text-sm text-[#F8F9FA]/60">
             {email ? `${email} will` : 'You will'} no longer receive marketing emails from us. It may take a few
             minutes to fully take effect.
@@ -63,7 +63,7 @@ export default function UnsubscribeForm({
       ) : (
         <>
           <MailX className="mb-4 h-10 w-10 text-gold" />
-          <h1 className="text-xl font-semibold text-white">Unsubscribe from emails</h1>
+          <h1 className="font-brand font-semibold text-xl text-white">Unsubscribe from emails</h1>
           <p className="mt-2 text-sm text-[#F8F9FA]/60">
             {email ? `Confirm that you want to stop receiving marketing emails at ${email}.` : 'Confirm that you want to stop receiving marketing emails.'}
           </p>

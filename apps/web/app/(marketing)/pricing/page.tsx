@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import PricingCards from '@/components/marketing/PricingCards'
 import FAQSection from '@/components/marketing/FAQSection'
+import BrandButton from '@/components/brand/BrandButton'
 
 export const metadata: Metadata = {
   title: 'Pricing — OGMJ BRANDS',
@@ -13,11 +13,11 @@ export default function PricingPage() {
     <div className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mb-16 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Pricing</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Pricing</p>
+          <h1 className="font-brand font-semibold mt-4 text-4xl text-white sm:text-5xl">
             Invest in a platform built for premium growth
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-stone-300">
             Start with a 14-day free trial on Professional. No credit card required. Upgrade, downgrade, or cancel anytime.
           </p>
         </div>
@@ -25,16 +25,13 @@ export default function PricingPage() {
         <PricingCards />
 
         <div className="mt-16 rounded-4xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl">
-          <h2 className="text-2xl font-bold text-white">Need a custom enterprise package?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-slate-300">
+          <h2 className="font-brand font-semibold text-2xl text-white">Need a custom enterprise package?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-stone-300">
             We offer bundled service packages (branding, launch, automation) alongside platform access. Get a tailored proposal for your business.
           </p>
-          <Link
-            href="/contact"
-            className="mt-6 inline-flex rounded-full bg-gold px-8 py-3 text-sm font-semibold text-black transition hover:bg-amber-400"
-          >
+          <BrandButton href="/contact" variant="gold" className="mt-6">
             Request a Custom Quote
-          </Link>
+          </BrandButton>
         </div>
       </div>
 

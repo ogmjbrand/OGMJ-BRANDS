@@ -1,15 +1,14 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { DM_Sans, Syne } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react'
 import AgencyNav from '@/components/agency/AgencyNav'
 import AgencyEnquiryForm from '@/components/agency/AgencyEnquiryForm'
 import { SITE } from '@/lib/marketing/content'
 import { AGENCY, AGENCY_PROCESS, AGENCY_SERVICES, getPublishedPortfolio } from '@/lib/marketing/agency'
 
-// Same font setup as the platform homepage (app/page.tsx) for visual consistency.
-const syne = Syne({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-syne' })
+// Same font setup as the platform homepage (app/page.tsx). Headings use the Cinzel brand serif (font-brand).
 const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-dm-sans' })
 
 export const metadata: Metadata = {
@@ -32,7 +31,7 @@ export default function AgencyPage() {
   const portfolio = getPublishedPortfolio()
 
   return (
-    <div className={`${syne.variable} ${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}>
+    <div className={`${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}>
       <AgencyNav />
 
       <main>
@@ -43,7 +42,7 @@ export default function AgencyPage() {
             <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/90 to-obsidian/50" />
             <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/70" />
             <div className="absolute -left-40 top-10 size-[520px] rounded-full bg-gold/10 blur-[140px]" />
-            <div className="absolute -bottom-40 right-0 size-[420px] rounded-full bg-emerald/10 blur-[140px]" />
+            <div className="absolute -bottom-40 right-0 size-[420px] rounded-full bg-crimson/15 blur-[140px]" />
           </div>
 
           <div className="relative mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12 lg:items-end">
@@ -51,7 +50,7 @@ export default function AgencyPage() {
               <p className="inline-flex rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
                 {AGENCY.eyebrow}
               </p>
-              <h1 className="mt-6 font-(family-name:--font-syne) text-5xl font-bold leading-[1.04] sm:text-6xl lg:text-7xl">
+              <h1 className="font-brand font-semibold mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
                 <span className="block">{AGENCY.headline}</span>
                 <span className="block text-gold">{AGENCY.accent}</span>
               </h1>
@@ -59,7 +58,7 @@ export default function AgencyPage() {
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
                   href="#enquiry"
-                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-gold py-1 pl-6 pr-1.5 font-(family-name:--font-syne) text-sm font-bold text-black transition-colors hover:bg-gold-400"
+                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-crimson py-1 pl-6 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
                 >
                   {AGENCY.auditCtaLabel}
                   <span className="flex size-9 items-center justify-center rounded-full bg-obsidian/15 transition-transform group-hover:translate-x-0.5">
@@ -68,7 +67,7 @@ export default function AgencyPage() {
                 </a>
                 <a
                   href="#services"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 font-(family-name:--font-syne) text-sm font-bold text-content transition-colors hover:border-gold/50 hover:text-gold"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-bold text-content transition-colors hover:border-gold/50 hover:text-gold"
                 >
                   See our services
                 </a>
@@ -77,7 +76,7 @@ export default function AgencyPage() {
 
             <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-7 backdrop-blur-xl lg:col-span-4">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">Our promise</p>
-              <p className="mt-4 font-(family-name:--font-syne) text-2xl font-bold leading-snug">&ldquo;{AGENCY.promise}&rdquo;</p>
+              <p className="mt-4 text-2xl font-bold leading-snug">&ldquo;{AGENCY.promise}&rdquo;</p>
               <p className="mt-4 text-sm leading-7 text-content-muted">
                 One partner for brand, website, content, marketing and automation, so nothing gets lost between agencies.
               </p>
@@ -90,7 +89,7 @@ export default function AgencyPage() {
           <div className="mx-auto max-w-[1400px]">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Services</p>
-              <h2 className="mt-4 font-(family-name:--font-syne) text-4xl font-bold leading-tight sm:text-5xl">
+              <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight sm:text-4xl">
                 Everything your brand needs to grow, under one roof.
               </h2>
             </div>
@@ -108,7 +107,7 @@ export default function AgencyPage() {
                     <div className="flex size-11 items-center justify-center rounded-2xl bg-gold/10 text-gold">
                       <Icon className="size-5" strokeWidth={1.75} />
                     </div>
-                    <h3 className="mt-6 font-(family-name:--font-syne) text-xl font-bold">{service.title}</h3>
+                    <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-content-muted">{service.summary}</p>
                     <ul className="mt-6 space-y-2.5">
                       {service.includes.map((item) => (
@@ -130,7 +129,7 @@ export default function AgencyPage() {
           <div className="mx-auto max-w-[1400px]">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Selected work</p>
-              <h2 className="mt-4 font-(family-name:--font-syne) text-4xl font-bold leading-tight sm:text-5xl">Portfolio & case studies</h2>
+              <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight sm:text-4xl">Portfolio & case studies</h2>
             </div>
 
             {portfolio.length > 0 ? (
@@ -138,7 +137,7 @@ export default function AgencyPage() {
                 {portfolio.map((item) => (
                   <article key={item.name} className="rounded-[2rem] border border-white/10 bg-obsidian p-7">
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">{item.category}</p>
-                    <h3 className="mt-3 font-(family-name:--font-syne) text-2xl font-bold">{item.name}</h3>
+                    <h3 className="mt-3 text-2xl font-bold">{item.name}</h3>
                     <p className="mt-3 text-sm leading-7 text-content-muted">{item.workDelivered}</p>
                     {item.url && (
                       <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:underline">
@@ -166,13 +165,13 @@ export default function AgencyPage() {
           <div className="mx-auto max-w-[1400px]">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">How we work</p>
-              <h2 className="mt-4 font-(family-name:--font-syne) text-4xl font-bold leading-tight sm:text-5xl">A clear process, from first call to growth.</h2>
+              <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight sm:text-4xl">A clear process, from first call to growth.</h2>
             </div>
             <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {AGENCY_PROCESS.map((item) => (
                 <li key={item.step} className="rounded-[2rem] border border-white/10 bg-obsidian-soft p-7">
-                  <span className="font-(family-name:--font-syne) text-4xl font-bold text-gold/80">{item.step}</span>
-                  <h3 className="mt-5 font-(family-name:--font-syne) text-lg font-bold">{item.title}</h3>
+                  <span className="font-brand text-4xl font-semibold text-gold/80">{item.step}</span>
+                  <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-content-muted">{item.description}</p>
                 </li>
               ))}
@@ -185,7 +184,7 @@ export default function AgencyPage() {
           <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Free Growth Audit</p>
-              <h2 className="mt-4 font-(family-name:--font-syne) text-4xl font-bold leading-tight sm:text-5xl">{AGENCY.auditCtaLabel}</h2>
+              <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight sm:text-4xl">{AGENCY.auditCtaLabel}</h2>
               <p className="mt-6 text-base leading-8 text-content-muted">{AGENCY.auditDescription}</p>
               <ul className="mt-8 space-y-3">
                 {['Brand and positioning review', 'Website and conversion check', 'Social media and visibility review', 'Your top 3 growth opportunities'].map((item) => (
@@ -214,12 +213,12 @@ export default function AgencyPage() {
           <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 rounded-[2rem] border border-emerald/20 bg-emerald/5 p-8 sm:flex-row sm:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">Prefer to do it yourself?</p>
-              <p className="mt-2 font-(family-name:--font-syne) text-2xl font-bold">Explore the OGMJ Business OS</p>
+              <p className="mt-2 text-2xl font-bold">Explore the OGMJ Business OS</p>
               <p className="mt-2 text-sm text-content-muted">CRM, website builder, automation and AI tools to run and grow your business.</p>
             </div>
             <Link
               href="/"
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-emerald/40 px-6 font-(family-name:--font-syne) text-sm font-bold text-emerald transition-colors hover:bg-emerald/10"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-emerald/40 px-6 text-sm font-bold text-emerald transition-colors hover:bg-emerald/10"
             >
               Explore OGMJ Business OS <ArrowUpRight className="size-4" />
             </Link>
