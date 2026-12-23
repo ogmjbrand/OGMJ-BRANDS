@@ -1,26 +1,86 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { TrendingUp, Users, DollarSign, ShoppingCart, AlertCircle, Sparkles, MessageCircle, Zap, BarChart3, Mail, Package, Rocket, BrainCircuit, ShieldCheck, Workflow, Compass } from 'lucide-react';
+import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+  AlertCircle,
+  BarChart3,
+  BrainCircuit,
+  Briefcase,
+  Globe2,
+  Layers,
+  Mail,
+  MessageCircle,
+  Package,
+  Plus,
+  Trophy,
+  UserPlus,
+  Users,
+  Video,
+  Wallet,
+  Workflow,
+} from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { useFeatureFlags } from '@/lib/hooks';
 import { listContacts, listDeals, listPipelineStages } from '@/lib/services/crm';
 import { getRevenueData } from '@/lib/services/analytics.service';
+import { getWebsites, type Website } from '@/lib/services/builder.service';
 import { listActivity, type ActivityEntry } from '@/lib/services/team.service';
 import { MetricCard, ModuleCard, SectionPanel } from '@/components/dashboard/EmpireCards';
 import { OnboardingChecklist } from '@/components/dashboard/OnboardingChecklist';
+import { brandButtonClasses } from '@/components/brand/BrandButton';
+
+interface TopDeal {
+  id: string;
+  title: string;
+  value: number;
+  status: string;
+  stageName: string | null;
+}
 
 interface DashboardMetrics {
   totalContacts: number;
-  activeDeals: number;
-  totalRevenue: number;
-  conversionRate: number;
+  openDeals: number;
+  pipelineValue: number;
+  revenue12m: number;
+  winRate: number;
+  closedDeals: number;
   revenueData: Array<{ month: string; amount: number }>;
-  pipelineData: any[];
-  topDeals: any[];
+  pipelineData: Array<{ name: string; value: number }>;
+  topDeals: TopDeal[];
+  websites: Website[];
   recentActivities: ActivityEntry[];
+}
+
+// Chart colours from the brand palette (tailwind.config.js: gold, crimson, ink).
+const CHART = {
+  gold: '#E1B854',
+  grid: 'rgba(225,184,84,0.10)',
+  axis: 'rgba(245,245,244,0.45)',
+  tooltipBg: '#0E100F',
+  tooltipBorder: '1px solid rgba(225,184,84,0.3)',
+};
+
+function formatMoney(amount: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat('en', {
+      style: 'currency',
+      currency,
+      notation: amount >= 100000 ? 'compact' : 'standard',
+      maximumFractionDigits: amount >= 100000 ? 1 : 0,
+    }).format(amount);
+  } catch {
+    return `${currency} ${Math.round(amount).toLocaleString()}`;
+  }
+}
+
+function greeting(date: Date): string {
+  const hour = date.getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
 }
 
 function formatRelativeTime(iso: string): string {
@@ -41,8 +101,27 @@ function describeActivity(activity: ActivityEntry): string {
   return `${actorName} ${activity.action.replace(/_/g, ' ')}${entity}`;
 }
 
+const WEBSITE_STATUS_STYLE: Record<Website['status'], string> = {
+  published: 'border-emerald/30 bg-emerald-deep text-emerald-bright',
+  draft: 'border-gold/30 bg-gold/10 text-gold',
+  archived: 'border-white/10 bg-white/5 text-stone-400',
+};
+
+function EmptyState({ text, href, cta }: { text: string; href?: string; cta?: string }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-gold/15 px-4 py-10 text-center">
+      <p className="text-sm text-stone-400">{text}</p>
+      {href && cta ? (
+        <Link href={href} className="text-sm font-semibold text-gold hover:text-white">
+          {cta}
+        </Link>
+      ) : null}
+    </div>
+  );
+}
+
 export default function DashboardPage() {
-  const { currentBusiness } = useBusinessContext();
+  const { currentBusiness, user } = useBusinessContext();
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -58,63 +137,72 @@ export default function DashboardPage() {
         setLoading(true);
         setError(null);
 
-        const [contactsResult, dealsResult, stagesResult, revenueResult, activityResult] = await Promise.all([
-          listContacts(businessId, { pageSize: 100 }),
+        const [contactsResult, dealsResult, stagesResult, revenueResult, websitesResult, activityResult] = await Promise.all([
+          listContacts(businessId, { pageSize: 1 }),
           listDeals(businessId, { pageSize: 100 }),
           listPipelineStages(businessId),
           getRevenueData(businessId, '1y'),
+          getWebsites(businessId),
           listActivity(businessId, 5),
         ]);
 
-        const contactsList = contactsResult.success && contactsResult.data ? contactsResult.data.items : [];
-        const dealsList = dealsResult.success && dealsResult.data ? dealsResult.data.items : [];
+        // Contact count comes from the query's exact count, not the size of
+        // one page, so it stays right past the first page of contacts.
+        const totalContacts = contactsResult.success && contactsResult.data ? contactsResult.data.total : 0;
+        const dealsList: any[] = dealsResult.success && dealsResult.data ? dealsResult.data.items : [];
 
-        // Calculate metrics
-        const totalContacts = contactsList.length;
-        const activeDeals = dealsList.filter((d: any) => d.status !== 'won' && d.status !== 'lost').length;
-        const totalRevenue = dealsList.reduce((sum: number, d: any) => sum + (d.value || 0), 0);
-        const wonDeals = dealsList.filter((d: any) => d.status === 'won').length;
-        const conversionRate = dealsList.length > 0 ? Math.round((wonDeals / dealsList.length) * 100) : 0;
+        const openDealsList = dealsList.filter((d) => d.status !== 'won' && d.status !== 'lost');
+        const wonDeals = dealsList.filter((d) => d.status === 'won').length;
+        const lostDeals = dealsList.filter((d) => d.status === 'lost').length;
+        const closedDeals = wonDeals + lostDeals;
+        // Win rate counts closed deals only; an open deal is neither a win nor a loss yet.
+        const winRate = closedDeals > 0 ? Math.round((wonDeals / closedDeals) * 100) : 0;
+        const pipelineValue = openDealsList.reduce((sum, d) => sum + (d.value || 0), 0);
 
-        // Revenue trend — real monthly breakdown from completed transactions
-        // + won deals over the last year, via the same endpoint the
-        // Analytics page uses. An empty/zero result here is a true zero
-        // (no revenue recorded yet), not a loading or error state.
+        // Revenue: completed transactions + won deals over the last 12 months,
+        // from the same endpoint the Analytics page uses. Zero means none recorded.
+        const revenue12m = revenueResult.success && revenueResult.data ? revenueResult.data.total : 0;
         const revenueData = revenueResult.success && revenueResult.data ? revenueResult.data.monthlyBreakdown : [];
 
-        // Pipeline by real stage
         const stages = stagesResult.success && stagesResult.data ? stagesResult.data.stages : [];
-        const pipelineData = stages.map(stage => ({
+        const stageName = new Map<string, string>(stages.map((stage) => [stage.id, stage.name] as [string, string]));
+        const pipelineData = stages.map((stage) => ({
           name: stage.name,
-          value: dealsList.filter((d: any) => d.stage_id === stage.id).length || 0,
-          revenue: dealsList.filter((d: any) => d.stage_id === stage.id).reduce((sum: number, d: any) => sum + (d.value || 0), 0) || 0,
+          value: openDealsList.filter((d) => d.stage_id === stage.id).length,
         }));
 
-        // Top deals
-        const topDeals = (dealsList || [])
-          .sort((a: any, b: any) => (b.value || 0) - (a.value || 0))
+        const topDeals: TopDeal[] = [...openDealsList]
+          .sort((a, b) => (b.value || 0) - (a.value || 0))
           .slice(0, 5)
-          .map((deal: any) => ({
+          .map((deal) => ({
+            id: deal.id,
             title: deal.title,
-            value: deal.value,
+            value: deal.value || 0,
             status: deal.status,
-            stage: deal.stage,
+            stageName: (deal.stage_id && stageName.get(deal.stage_id)) || deal.stage || null,
           }));
 
-        // Recent activity — real entries from activity_logs (team/business
-        // membership changes today; see /api/businesses/[id]/activity).
-        // An empty result means no activity has been logged yet, not that
-        // loading failed — the empty state below says so explicitly.
+        const websites = websitesResult.success && websitesResult.data
+          ? [...websitesResult.data]
+              .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+              .slice(0, 4)
+          : [];
+
+        // Recent activity — real entries from activity_logs. Empty means none
+        // logged yet, not a failed load; the empty state says so.
         const recentActivities = activityResult.success && activityResult.data ? activityResult.data : [];
 
         setMetrics({
           totalContacts,
-          activeDeals,
-          totalRevenue,
-          conversionRate,
+          openDeals: openDealsList.length,
+          pipelineValue,
+          revenue12m,
+          winRate,
+          closedDeals,
           revenueData,
           pipelineData,
           topDeals,
+          websites,
           recentActivities,
         });
       } catch (err) {
@@ -130,12 +218,12 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <div className="animate-pulse">
-          <div className="h-8 bg-gold/20 rounded-sm w-1/3 mb-8"></div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
+        <div className="animate-pulse space-y-6">
+          <div className="h-36 rounded-[1.5rem] bg-ink-800" />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-32 bg-gold/20 rounded-sm"></div>
+              <div key={i} className="h-40 rounded-[1.5rem] bg-ink-800" />
             ))}
           </div>
         </div>
@@ -145,8 +233,8 @@ export default function DashboardPage() {
 
   if (error) {
     return (
-      <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-6 text-red-300 flex items-center gap-3">
-        <AlertCircle className="w-5 h-5" />
+      <div className="flex items-center gap-3 rounded-2xl border border-crimson/40 bg-crimson-950/60 p-6 text-crimson-200">
+        <AlertCircle className="h-5 w-5" />
         {error}
       </div>
     );
@@ -156,130 +244,204 @@ export default function DashboardPage() {
     return null;
   }
 
+  const currency = currentBusiness?.currency || 'NGN';
+  const firstName = user?.full_name?.split(' ')[0];
+  const now = new Date();
+
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
+      {/* Welcome */}
+      <section className="relative overflow-hidden rounded-[1.5rem] border border-gold/15 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(149,27,26,0.35),transparent_60%),radial-gradient(40%_60%_at_100%_0%,rgba(225,184,84,0.14),transparent_70%)] bg-ink-900 p-6 sm:p-8">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
-              <Rocket className="h-4 w-4" /> Executive Command Center
-            </div>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Build your empire from one premium operating surface.</h1>
-            <p className="mt-3 text-base leading-7 text-[#F8F9FA]/70">Track revenue, orchestrate growth, move deals, launch campaigns and keep every team aligned in real time.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">
+              {now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}
+            </p>
+            <h1 className="mt-3 font-brand text-3xl font-semibold text-white sm:text-4xl">
+              {greeting(now)}{firstName ? `, ${firstName}` : ''}
+            </h1>
+            <p className="mt-2 text-base text-stone-300">
+              {currentBusiness?.name ? `Here is where ${currentBusiness.name} stands today.` : 'Here is where your business stands today.'}
+            </p>
           </div>
-          <div className="rounded-3xl border border-gold/10 bg-obsidian-panel/90 p-4 text-sm text-[#F8F9FA]/70">
-            <p className="font-semibold text-white">Business health score</p>
-            <p className="mt-2">Excellent momentum with strong conversion signals and rising automation coverage.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/dashboard/builder" className={brandButtonClasses('primary', 'md')}>
+              <Plus className="h-4 w-4" />
+              New website
+            </Link>
+            <Link href="/dashboard/crm/contacts" className={brandButtonClasses('ghost', 'md')}>
+              <UserPlus className="h-4 w-4" />
+              Add contact
+            </Link>
           </div>
         </div>
-      </div>
-
-      <FeatureGatingSection businessId={currentBusiness?.id || ''} />
+      </section>
 
       {currentBusiness && <OnboardingChecklist businessId={currentBusiness.id} />}
 
+      {/* Stat tiles — every figure is read from the business's own data. */}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MetricCard title="Total revenue" value={`₦${(metrics.totalRevenue / 1000000).toFixed(1)}M`} description={`From ${metrics.activeDeals} active deals`} icon={DollarSign} accent="gold" />
-        <MetricCard title="Active deals" value={metrics.activeDeals.toString()} description="In proposal, negotiation or decision" icon={ShoppingCart} accent="emerald" />
-        <MetricCard title="Contacts in CRM" value={metrics.totalContacts.toString()} description="Tracked prospects and customers" icon={Users} accent="slate" />
-        <MetricCard title="Conversion rate" value={`${metrics.conversionRate}%`} description="Deals won versus total opportunities" icon={TrendingUp} accent="gold" />
+        <MetricCard
+          title="Revenue, last 12 months"
+          value={formatMoney(metrics.revenue12m, currency)}
+          description="Paid transactions and won deals"
+          icon={Wallet}
+          accent="gold"
+        />
+        <MetricCard
+          title="Open pipeline"
+          value={formatMoney(metrics.pipelineValue, currency)}
+          description={`${metrics.openDeals} open ${metrics.openDeals === 1 ? 'deal' : 'deals'}`}
+          icon={Briefcase}
+          accent="crimson"
+        />
+        <MetricCard
+          title="Contacts"
+          value={metrics.totalContacts.toLocaleString()}
+          description="People and companies in your CRM"
+          icon={Users}
+          accent="slate"
+        />
+        <MetricCard
+          title="Win rate"
+          value={metrics.closedDeals > 0 ? `${metrics.winRate}%` : '—'}
+          description={metrics.closedDeals > 0 ? `Of ${metrics.closedDeals} closed deals` : 'Shows once a deal is won or lost'}
+          icon={Trophy}
+          accent="emerald"
+        />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <SectionPanel title="Revenue intelligence" subtitle="Growth signals and pipeline momentum" actionLabel="Open analytics" actionHref="/dashboard/analytics">
-          {metrics.revenueData.length === 0 ? (
-            <div className="flex h-[300px] items-center justify-center text-sm text-[#F8F9FA]/40">
-              No revenue recorded yet
-            </div>
+      {/* Analytics + brand projects */}
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <SectionPanel title="Revenue" subtitle="Last 12 months, by month" actionLabel="Open analytics" actionHref="/dashboard/analytics">
+          {metrics.revenueData.length === 0 || metrics.revenue12m === 0 ? (
+            <EmptyState text="No revenue recorded yet. Paid invoices and won deals show here." href="/dashboard/invoices" cta="Create an invoice" />
           ) : (
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={metrics.revenueData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E1B854/20" />
-                <XAxis dataKey="month" stroke="#E1B854/50" />
-                <YAxis stroke="#E1B854/50" />
-                <Tooltip contentStyle={{ backgroundColor: '#0E100F', border: '1px solid rgba(225,184,84,0.3)' }} labelStyle={{ color: '#E1B854' }} />
-                <Line type="monotone" dataKey="amount" stroke="#E1B854" strokeWidth={2.8} dot={{ r: 3, fill: '#E1B854' }} />
-              </LineChart>
+            <ResponsiveContainer width="100%" height={280}>
+              <AreaChart data={metrics.revenueData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="dashRevenueFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={CHART.gold} stopOpacity={0.4} />
+                    <stop offset="100%" stopColor={CHART.gold} stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="month" stroke={CHART.axis} tickLine={false} axisLine={false} fontSize={12} />
+                <YAxis stroke={CHART.axis} tickLine={false} axisLine={false} fontSize={12} width={64}
+                  tickFormatter={(v) => formatMoney(Number(v), currency)} />
+                <Tooltip
+                  formatter={(v) => formatMoney(Number(v), currency)}
+                  contentStyle={{ backgroundColor: CHART.tooltipBg, border: CHART.tooltipBorder, borderRadius: 12 }}
+                  labelStyle={{ color: CHART.gold }}
+                />
+                <Area type="monotone" dataKey="amount" name="Revenue" stroke={CHART.gold} strokeWidth={2.5} fill="url(#dashRevenueFill)" />
+              </AreaChart>
             </ResponsiveContainer>
           )}
         </SectionPanel>
 
-        <SectionPanel title="Growth modules" subtitle="Every core operating layer at your fingertips">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <ModuleCard title="AI assistant" description="Strategic prompts, campaigns and next steps" icon={BrainCircuit} href="/dashboard/ai" badge="AI" />
-            <ModuleCard title="CRM" description="Leads, deals and customer relationships" icon={Users} href="/dashboard/crm/contacts" badge="Live" />
-            <ModuleCard title="Builder" description="Launch pages, funnels and offers" icon={Compass} href="/dashboard/builder" badge="Launch" />
-            <ModuleCard title="Automation" description="Workflows, reminders and actions" icon={Workflow} href="/dashboard/workflows" badge="Flow" />
-          </div>
-        </SectionPanel>
-      </div>
-
-      <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <SectionPanel title="Pipeline by stage" subtitle="Convert momentum into predictable growth" actionLabel="Open CRM" actionHref="/dashboard/crm/deals">
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={metrics.pipelineData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E1B854/20" />
-              <XAxis stroke="#E1B854/50" />
-              <YAxis stroke="#E1B854/50" />
-              <Tooltip contentStyle={{ backgroundColor: '#0E100F', border: '1px solid rgba(225,184,84,0.3)' }} labelStyle={{ color: '#E1B854' }} />
-              <Bar dataKey="value" fill="#E1B854" radius={[8, 8, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </SectionPanel>
-
-        <SectionPanel title="Next-best actions" subtitle="Launch faster with one-click operating moves">
-          <div className="grid gap-3">
-            <a href="/dashboard/crm/contacts" className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4 hover:border-gold/40">
-              <p className="text-sm font-semibold text-white">Add a new contact</p>
-              <p className="mt-1 text-sm text-[#F8F9FA]/60">Capture new demand and assign a follow-up sequence instantly.</p>
-            </a>
-            <a href="/dashboard/invoices" className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4 hover:border-gold/40">
-              <p className="text-sm font-semibold text-white">Issue an invoice</p>
-              <p className="mt-1 text-sm text-[#F8F9FA]/60">Keep revenue moving and automate your billing flow.</p>
-            </a>
-            <a href="/dashboard/videos" className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4 hover:border-gold/40">
-              <p className="text-sm font-semibold text-white">Launch content</p>
-              <p className="mt-1 text-sm text-[#F8F9FA]/60">Publish a new video or asset into your brand studio.</p>
-            </a>
-          </div>
-        </SectionPanel>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <SectionPanel title="Top deals" subtitle="Your highest-value opportunities">
-          <div className="space-y-3">
-            {metrics.topDeals.map((deal, idx) => (
-              <div key={idx} className="flex items-center justify-between rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-3">
-                <div>
-                  <p className="text-sm font-semibold text-white">{deal.title}</p>
-                  <p className="text-xs text-gold/60">{deal.stage}</p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-white">₦{(deal.value / 1000000).toFixed(1)}M</p>
-                  <p className={`text-xs ${deal.status === 'won' ? 'text-emerald' : 'text-gold/60'}`}>{deal.status}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </SectionPanel>
-
-        <SectionPanel title="Operating pulse" subtitle="Key activity and momentum from your stack">
-          {metrics.recentActivities.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#F8F9FA]/40">No recent activity yet</p>
+        <SectionPanel title="Brand projects" subtitle="Your most recent websites" actionLabel="All websites" actionHref="/dashboard/builder">
+          {metrics.websites.length === 0 ? (
+            <EmptyState text="No websites yet." href="/dashboard/builder" cta="Build your first website" />
           ) : (
-            <div className="space-y-3">
-              {metrics.recentActivities.map((activity) => (
-                <div key={activity.id} className="flex items-center gap-3 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-3">
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-white">{describeActivity(activity)}</p>
-                    <p className="text-xs text-gold/60">{formatRelativeTime(activity.created_at)}</p>
-                  </div>
-                </div>
+            <ul className="space-y-3">
+              {metrics.websites.map((site) => (
+                <li key={site.id}>
+                  <Link
+                    href="/dashboard/builder"
+                    className="flex items-center gap-3 rounded-2xl border border-gold/10 bg-ink-900 p-3 transition hover:border-gold/40"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
+                      <Globe2 className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-white">{site.name}</p>
+                      <p className="text-xs text-stone-500">
+                        {site.pages ?? 0} {site.pages === 1 ? 'page' : 'pages'} · updated {formatRelativeTime(site.updatedAt)}
+                      </p>
+                    </div>
+                    <span className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${WEBSITE_STATUS_STYLE[site.status] ?? WEBSITE_STATUS_STYLE.draft}`}>
+                      {site.status}
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </SectionPanel>
       </div>
+
+      {/* AI tools + pipeline */}
+      <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
+        <SectionPanel title="AI tools" subtitle="Create, launch and automate from one place">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <ModuleCard title="AI assistant" description="Campaign ideas, copy and next steps" icon={BrainCircuit} href="/dashboard/ai" badge="AI" />
+            <ModuleCard title="Video studio" description="Make and publish brand videos" icon={Video} href="/dashboard/videos" />
+            <ModuleCard title="Website builder" description="Pages, funnels and offers" icon={Layers} href="/dashboard/builder" />
+            <ModuleCard title="Automation" description="Workflows, reminders and actions" icon={Workflow} href="/dashboard/workflows" />
+          </div>
+        </SectionPanel>
+
+        <SectionPanel title="Pipeline by stage" subtitle="Open deals in each stage" actionLabel="Open deals" actionHref="/dashboard/crm/deals">
+          {metrics.pipelineData.length === 0 || metrics.openDeals === 0 ? (
+            <EmptyState text="No open deals yet." href="/dashboard/crm/deals" cta="Add a deal" />
+          ) : (
+            <ResponsiveContainer width="100%" height={260}>
+              <BarChart data={metrics.pipelineData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="name" stroke={CHART.axis} tickLine={false} axisLine={false} fontSize={12} />
+                <YAxis stroke={CHART.axis} tickLine={false} axisLine={false} fontSize={12} allowDecimals={false} width={32} />
+                <Tooltip
+                  cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                  contentStyle={{ backgroundColor: CHART.tooltipBg, border: CHART.tooltipBorder, borderRadius: 12 }}
+                  labelStyle={{ color: CHART.gold }}
+                />
+                <Bar dataKey="value" name="Deals" fill="#951B1A" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </SectionPanel>
+      </div>
+
+      {/* Top deals + activity */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <SectionPanel title="Top open deals" subtitle="Highest value first" actionLabel="Open CRM" actionHref="/dashboard/crm/deals">
+          {metrics.topDeals.length === 0 ? (
+            <EmptyState text="No open deals yet." href="/dashboard/crm/deals" cta="Add a deal" />
+          ) : (
+            <ul className="space-y-3">
+              {metrics.topDeals.map((deal) => (
+                <li key={deal.id} className="flex items-center justify-between gap-3 rounded-2xl border border-gold/10 bg-ink-900 p-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-white">{deal.title}</p>
+                    <p className="text-xs text-stone-500">{deal.stageName ?? deal.status.replace(/_/g, ' ')}</p>
+                  </div>
+                  <p className="shrink-0 font-brand text-sm font-semibold text-gold">{formatMoney(deal.value, currency)}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </SectionPanel>
+
+        <SectionPanel title="Recent activity" subtitle="What changed in your workspace">
+          {metrics.recentActivities.length === 0 ? (
+            <EmptyState text="No recent activity yet." />
+          ) : (
+            <ol className="relative space-y-4 border-l border-gold/15 pl-5">
+              {metrics.recentActivities.map((activity) => (
+                <li key={activity.id} className="relative">
+                  <span aria-hidden className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full bg-crimson ring-2 ring-ink-800" />
+                  <p className="text-sm text-white">{describeActivity(activity)}</p>
+                  <p className="text-xs text-stone-500">{formatRelativeTime(activity.created_at)}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+        </SectionPanel>
+      </div>
+
+      <FeatureGatingSection businessId={currentBusiness?.id || ''} />
     </div>
   );
 }
@@ -341,7 +503,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
     <div className="space-y-6">
       {enabledFeatures.length > 0 && (
         <div>
-          <h2 className="text-xl font-semibold text-white mb-4">Available Features</h2>
+          <h2 className="mb-4 font-brand text-xl font-semibold text-white">Available features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {enabledFeatures.map(feature => {
               const Icon = feature.icon;
@@ -349,13 +511,13 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
                 <button
                   key={feature.name}
                   onClick={() => router.push(feature.path)}
-                  className="backdrop-blur-md bg-obsidian-soft/50 border border-gold/20 rounded-lg p-4 hover:border-gold/50 hover:bg-obsidian-soft/70 transition text-left group"
+                  className="group rounded-2xl border border-gold/15 bg-ink-800/90 p-4 text-left transition hover:border-gold/50 hover:bg-ink-700"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/20 group-hover:bg-gold/30 rounded-sm transition">
                       <Icon className="w-5 h-5 text-gold" />
                     </div>
-                    <span className="text-xs px-2 py-1 bg-green-500/20 text-green-400 rounded-sm">Active</span>
+                    <span className="rounded-sm bg-emerald-deep px-2 py-1 text-xs text-emerald-bright">Active</span>
                   </div>
                   <h3 className="font-semibold text-white text-sm">{feature.name}</h3>
                   <p className="text-xs text-gold/70 mt-1">{feature.description}</p>
@@ -368,14 +530,14 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
 
       {disabledFeatures.length > 0 && (
         <div>
-          <h2 className="text-xl font-semibold text-white mb-4">Unlock More Features</h2>
+          <h2 className="mb-4 font-brand text-xl font-semibold text-white">Unlock more features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {disabledFeatures.map(feature => {
               const Icon = feature.icon;
               return (
                 <div
                   key={feature.name}
-                  className="backdrop-blur-md bg-obsidian-soft/30 border border-gold/10 rounded-lg p-4 opacity-60"
+                  className="rounded-2xl border border-gold/10 bg-ink-900/70 p-4 opacity-70"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/10 rounded-sm">
@@ -389,7 +551,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
                   <p className="text-xs text-gold/50 mt-1">{feature.description}</p>
                   <a
                     href="/dashboard/settings/billing"
-                    className="mt-3 inline-block text-xs px-2 py-1 bg-gold/20 text-gold/70 rounded-sm hover:bg-gold/30"
+                    className="mt-3 inline-block rounded-full bg-linear-to-b from-gold-400 to-gold-700 px-3 py-1 text-xs font-semibold text-ink-950 hover:from-gold-300"
                   >
                     Upgrade Plan
                   </a>
