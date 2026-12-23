@@ -236,7 +236,7 @@ export default function BillingPage() {
       {/* Header */}
       <div>
         <h1 className="text-4xl font-bold text-white">Billing & Plans</h1>
-        <p className="text-[#C8FF00]/70 mt-2">Choose the perfect plan for your business</p>
+        <p className="text-gold/70 mt-2">Choose the perfect plan for your business</p>
       </div>
 
       {/* Error Alert */}
@@ -248,18 +248,18 @@ export default function BillingPage() {
       )}
 
       {/* Billing Period Tabs */}
-      <div className="flex gap-4 border-b border-[#C8FF00]/10">
-        <button className="px-4 py-3 font-medium text-[#C8FF00] border-b-2 border-[#C8FF00]">
+      <div className="flex gap-4 border-b border-gold/10">
+        <button className="px-4 py-3 font-medium text-gold border-b-2 border-gold">
           Monthly
         </button>
-        <button className="px-4 py-3 font-medium text-[#C8FF00]/50 hover:text-[#C8FF00]/70">
+        <button className="px-4 py-3 font-medium text-gold/50 hover:text-gold/70">
           Annual (Save 20%)
         </button>
       </div>
 
       {/* Plans Grid */}
       {plansLoading ? (
-        <p className="text-[#C8FF00]/70">Loading plans...</p>
+        <p className="text-gold/70">Loading plans...</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {plans.map((plan) => {
@@ -269,14 +269,14 @@ export default function BillingPage() {
                 key={plan.id}
                 className={`relative rounded-xl border transition-all ${
                   plan.is_popular
-                    ? 'border-[#C8FF00] bg-[#0E1116]/80 ring-2 ring-[#C8FF00]/20 transform md:scale-105'
-                    : 'border-[#C8FF00]/10 bg-[#0E1116]'
+                    ? 'border-gold bg-obsidian-soft/80 ring-2 ring-gold/20 transform md:scale-105'
+                    : 'border-gold/10 bg-obsidian-soft'
                 }`}
               >
                 {/* Popular Badge */}
                 {plan.is_popular && (
                   <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                    <span className="px-3 py-1 bg-[#C8FF00] text-[#07070A] text-xs font-semibold rounded-full">
+                    <span className="px-3 py-1 bg-crimson text-white text-xs font-semibold rounded-full">
                       MOST POPULAR
                     </span>
                   </div>
@@ -293,16 +293,16 @@ export default function BillingPage() {
                   {/* Plan Name */}
                   <div>
                     <h3 className="text-2xl font-bold text-white">{plan.name}</h3>
-                    <p className="text-sm text-[#C8FF00]/70 mt-1">{plan.description}</p>
+                    <p className="text-sm text-gold/70 mt-1">{plan.description}</p>
                   </div>
 
                   {/* Price */}
                   <div>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-[#C8FF00]">
+                      <span className="text-4xl font-bold text-gold">
                         ₦{Number(plan.price_ngn).toLocaleString('en-NG')}
                       </span>
-                      <span className="text-[#C8FF00]/50">/{plan.billing_period}</span>
+                      <span className="text-gold/50">/{plan.billing_period}</span>
                     </div>
                   </div>
 
@@ -310,8 +310,8 @@ export default function BillingPage() {
                   <ul className="space-y-3">
                     {plan.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-[#C8FF00] shrink-0 mt-0.5" />
-                        <span className="text-[#C8FF00]/80">{feature}</span>
+                        <Check className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                        <span className="text-gold/80">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -324,14 +324,14 @@ export default function BillingPage() {
                   {Number(plan.price_ngn) <= 0 ? (
                     <a
                       href="/contact"
-                      className="block w-full py-3 rounded-lg font-semibold text-center bg-[#C8FF00] text-[#07070A] hover:bg-[#C8FF00]/90 transition"
+                      className="block w-full py-3 rounded-lg font-semibold text-center bg-crimson text-white hover:bg-crimson-500 transition"
                     >
                       Contact sales
                     </a>
                   ) : isCurrent ? (
                     <button
                       disabled
-                      className="w-full py-3 rounded-lg font-semibold bg-[#C8FF00]/20 text-[#C8FF00] cursor-default"
+                      className="w-full py-3 rounded-lg font-semibold bg-gold/20 text-gold cursor-default"
                     >
                       Current Plan
                     </button>
@@ -340,7 +340,7 @@ export default function BillingPage() {
                       <button
                         onClick={() => handlePaystackCheckout(plan.id)}
                         disabled={loading}
-                        className="w-full py-3 rounded-lg font-semibold bg-[#C8FF00] text-[#07070A] hover:bg-[#C8FF00]/90 disabled:opacity-50 transition"
+                        className="w-full py-3 rounded-lg font-semibold bg-crimson text-white hover:bg-crimson-500 disabled:opacity-50 transition"
                       >
                         {loading ? 'Processing...' : 'Pay with Paystack'}
                       </button>
@@ -348,7 +348,7 @@ export default function BillingPage() {
                         <button
                           onClick={() => handleFlutterwaveCheckout(plan.id)}
                           disabled={loading}
-                          className="w-full py-3 rounded-lg font-semibold bg-transparent border border-[#C8FF00]/40 text-[#C8FF00] hover:bg-[#C8FF00]/10 disabled:opacity-50 transition"
+                          className="w-full py-3 rounded-lg font-semibold bg-transparent border border-gold/40 text-gold hover:bg-gold/10 disabled:opacity-50 transition"
                         >
                           {loading ? 'Processing...' : 'Pay with Flutterwave'}
                         </button>
@@ -387,13 +387,13 @@ export default function BillingPage() {
           ].map((faq, idx) => (
             <details
               key={idx}
-              className="group p-4 bg-[#0E1116] border border-[#C8FF00]/10 rounded-lg cursor-pointer hover:border-[#C8FF00]/30 transition"
+              className="group p-4 bg-obsidian-soft border border-gold/10 rounded-lg cursor-pointer hover:border-gold/30 transition"
             >
               <summary className="font-semibold text-white flex items-center justify-between">
                 {faq.q}
                 <span className="transform group-open:rotate-180 transition">▼</span>
               </summary>
-              <p className="mt-3 text-[#C8FF00]/70">{faq.a}</p>
+              <p className="mt-3 text-gold/70">{faq.a}</p>
             </details>
           ))}
         </div>

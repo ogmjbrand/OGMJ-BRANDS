@@ -254,11 +254,11 @@ export default function VideosPage() {
       {/* Header */}
       <div>
         <h1 className="text-4xl font-bold text-white">AI Video Studio</h1>
-        <p className="text-[#C8FF00]/70 mt-2">Upload, generate and repurpose video content in one place</p>
+        <p className="text-gold/70 mt-2">Upload, generate and repurpose video content in one place</p>
       </div>
 
       {/* Tab navigation */}
-      <div className="flex flex-wrap gap-2 border-b border-[#C8FF00]/10 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-gold/10 pb-3">
         {STUDIO_TABS.map((tab) => {
           const TabIcon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -268,8 +268,8 @@ export default function VideosPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
                 isActive
-                  ? 'bg-[#C8FF00]/10 text-[#C8FF00] ring-1 ring-inset ring-[#C8FF00]/30'
-                  : 'text-[#C8FF00]/50 hover:bg-white/5 hover:text-white'
+                  ? 'bg-gold/10 text-gold ring-1 ring-inset ring-gold/30'
+                  : 'text-gold/50 hover:bg-white/5 hover:text-white'
               }`}
             >
               <TabIcon className="h-4 w-4" />
@@ -319,8 +319,8 @@ export default function VideosPage() {
       {activeTab === 'library' && loading && (
         <div className="flex items-center justify-center p-12">
           <div className="text-center space-y-4">
-            <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-            <p className="text-[#C8FF00]/70">Loading videos...</p>
+            <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+            <p className="text-gold/70">Loading videos...</p>
           </div>
         </div>
       )}
@@ -332,7 +332,7 @@ export default function VideosPage() {
             <p className="text-red-400">{error}</p>
             <button
               onClick={loadVideos}
-              className="px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+              className="px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
             >
               Try Again
             </button>
@@ -346,11 +346,11 @@ export default function VideosPage() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-semibold text-white">Video Library</h2>
-          <p className="text-[#C8FF00]/70 mt-1 text-sm">Your uploaded video assets</p>
+          <p className="text-gold/70 mt-1 text-sm">Your uploaded video assets</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition" size="sm">
+            <Button className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition" size="sm">
               <Upload className="w-5 h-5" />
               Upload Video
             </Button>
@@ -366,59 +366,59 @@ export default function VideosPage() {
                 </div>
               )}
               <div className="grid gap-4">
-                <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                <label className="space-y-2 text-sm text-gold/70">
                   Title
                   <input
                     type="text"
                     value={newVideoTitle}
                     onChange={(e) => setNewVideoTitle(e.target.value)}
-                    className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                     placeholder="Enter video title"
                     required
                   />
                 </label>
-                <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                <label className="space-y-2 text-sm text-gold/70">
                   Description
                   <textarea
                     value={newVideoDescription}
                     onChange={(e) => setNewVideoDescription(e.target.value)}
                     rows={4}
-                    className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                     placeholder="Video description"
                   />
                 </label>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                  <label className="space-y-2 text-sm text-gold/70">
                     Source URL
                     <input
                       type="url"
                       required
                       value={newVideoSourceUrl}
                       onChange={(e) => setNewVideoSourceUrl(e.target.value)}
-                      className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                      className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                       placeholder="https://"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                  <label className="space-y-2 text-sm text-gold/70">
                     Duration (seconds)
                     <input
                       type="number"
                       min={0}
                       value={newVideoDuration}
                       onChange={(e) => setNewVideoDuration(e.target.value)}
-                      className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                      className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                       placeholder="120"
                     />
                   </label>
                 </div>
-                <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                <label className="space-y-2 text-sm text-gold/70">
                   File size (bytes)
                   <input
                     type="number"
                     min={0}
                     value={newVideoFileSize}
                     onChange={(e) => setNewVideoFileSize(e.target.value)}
-                    className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                     placeholder="42000000"
                   />
                 </label>
@@ -443,13 +443,13 @@ export default function VideosPage() {
         ].map((stat, idx) => (
           <div
             key={idx}
-            className="p-4 bg-[#0E1116] border border-[#C8FF00]/10 rounded-lg space-y-2"
+            className="p-4 bg-obsidian-soft border border-gold/10 rounded-lg space-y-2"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm text-[#C8FF00]/70">{stat.label}</p>
+              <p className="text-sm text-gold/70">{stat.label}</p>
               <span className="text-xl">{stat.icon}</span>
             </div>
-            <p className="text-2xl font-bold text-[#C8FF00]">{stat.value}</p>
+            <p className="text-2xl font-bold text-gold">{stat.value}</p>
           </div>
         ))}
       </div>
@@ -460,16 +460,16 @@ export default function VideosPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {videos.length === 0 ? (
             <div className="col-span-full text-center py-12">
-              <p className="text-[#C8FF00]/50">No videos uploaded yet</p>
+              <p className="text-gold/50">No videos uploaded yet</p>
             </div>
           ) : (
             videos.map((video) => (
               <div
                 key={video.id}
-                className="group bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl overflow-hidden hover:border-[#C8FF00]/30 transition"
+                className="group bg-obsidian-soft border border-gold/10 rounded-xl overflow-hidden hover:border-gold/30 transition"
               >
                 {/* Thumbnail */}
-                <div className="relative h-40 overflow-hidden bg-[#07070A]">
+                <div className="relative h-40 overflow-hidden bg-obsidian">
                   {video.thumbnailUrl ? (
                     <img
                       src={video.thumbnailUrl}
@@ -477,13 +477,13 @@ export default function VideosPage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#C8FF00]/30">
+                    <div className="w-full h-full flex items-center justify-center text-gold/30">
                       <Play className="w-12 h-12" />
                     </div>
                   )}
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
-                    <button title="Play video" className="p-2 bg-[#C8FF00] text-[#07070A] rounded-full opacity-0 group-hover:opacity-100 transition">
+                    <button title="Play video" className="p-2 bg-crimson text-white rounded-full opacity-0 group-hover:opacity-100 transition">
                       <Play className="w-6 h-6 ml-0.5" />
                     </button>
                   </div>
@@ -512,16 +512,16 @@ export default function VideosPage() {
                 {/* Content */}
                 <div className="p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-white group-hover:text-[#C8FF00] transition">
+                    <h3 className="font-semibold text-white group-hover:text-gold transition">
                       {video.title}
                     </h3>
-                    <button title="More options" className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] opacity-0 group-hover:opacity-100 transition">
+                    <button title="More options" className="p-1 text-gold/50 hover:text-gold opacity-0 group-hover:opacity-100 transition">
                       <MoreHorizontal className="w-4 h-4" />
                     </button>
                   </div>
 
                   {/* Stats */}
-                  <div className="flex items-center gap-4 text-sm text-[#C8FF00]/70">
+                  <div className="flex items-center gap-4 text-sm text-gold/70">
                     <span className="flex items-center gap-1">
                       <Play className="w-3 h-3" />
                       {video.metadata?.views || 0} views
@@ -537,7 +537,7 @@ export default function VideosPage() {
                     <button
                       onClick={() => handleProcessVideo(video.id)}
                       disabled={video.status === 'processing' || video.status === 'processed' || operationVideoId === video.id}
-                      className="flex-1 min-w-[120px] px-3 py-1.5 bg-[#C8FF00]/20 text-[#C8FF00] rounded-sm text-sm font-medium hover:bg-[#C8FF00]/30 transition disabled:cursor-not-allowed disabled:opacity-60"
+                      className="flex-1 min-w-[120px] px-3 py-1.5 bg-gold/20 text-gold rounded-sm text-sm font-medium hover:bg-gold/30 transition disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {operationVideoId === video.id
                         ? 'Working…'
@@ -547,7 +547,7 @@ export default function VideosPage() {
                             ? 'Processed'
                             : 'Process'}
                     </button>
-                    <button className="flex-1 min-w-[120px] px-3 py-1.5 bg-[#C8FF00]/10 text-[#C8FF00]/50 rounded-sm text-sm font-medium hover:bg-[#C8FF00]/20 transition">
+                    <button className="flex-1 min-w-[120px] px-3 py-1.5 bg-gold/10 text-gold/50 rounded-sm text-sm font-medium hover:bg-gold/20 transition">
                       Clip
                     </button>
                     <button
@@ -583,10 +583,10 @@ export default function VideosPage() {
             aria-label="Upload new video"
             className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center text-center transition group ${
               fileUploading
-                ? 'border-[#C8FF00]/30 cursor-not-allowed'
+                ? 'border-gold/30 cursor-not-allowed'
                 : isDragging
-                  ? 'border-[#C8FF00] bg-[#C8FF00]/5 cursor-pointer'
-                  : 'border-[#C8FF00]/20 hover:border-[#C8FF00]/40 cursor-pointer'
+                  ? 'border-gold bg-gold/5 cursor-pointer'
+                  : 'border-gold/20 hover:border-gold/40 cursor-pointer'
             }`}
           >
             <input
@@ -600,22 +600,22 @@ export default function VideosPage() {
 
             {fileUploading ? (
               <>
-                <Loader2 className="w-12 h-12 text-[#C8FF00] animate-spin mb-3" />
+                <Loader2 className="w-12 h-12 text-gold animate-spin mb-3" />
                 <p className="font-semibold text-white">Uploading… {fileUploadProgress}%</p>
-                <div className="w-full max-w-[200px] h-1.5 rounded-full bg-[#C8FF00]/10 mt-3 overflow-hidden">
+                <div className="w-full max-w-[200px] h-1.5 rounded-full bg-gold/10 mt-3 overflow-hidden">
                   <div
-                    className="h-full bg-[#C8FF00] transition-all"
+                    className="h-full bg-gold transition-all"
                     style={{ width: `${fileUploadProgress}%` }}
                   />
                 </div>
               </>
             ) : (
               <>
-                <Upload className="w-12 h-12 text-[#C8FF00]/50 group-hover:text-[#C8FF00] transition mb-3" />
-                <p className="font-semibold text-white group-hover:text-[#C8FF00] transition">
+                <Upload className="w-12 h-12 text-gold/50 group-hover:text-gold transition mb-3" />
+                <p className="font-semibold text-white group-hover:text-gold transition">
                   Upload New Video
                 </p>
-                <p className="text-sm text-[#C8FF00]/50 mt-1">
+                <p className="text-sm text-gold/50 mt-1">
                   Drag and drop or click to browse
                 </p>
               </>

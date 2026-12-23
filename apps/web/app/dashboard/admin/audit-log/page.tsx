@@ -95,7 +95,7 @@ export default function AdminAuditLogPage() {
 
   if (!status?.isCurrentUserAdmin) {
     return (
-      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-8 text-center">
+      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-8 text-center">
         {status?.hasAnyAdmin ? (
           <>
             <ShieldAlert className="mx-auto h-8 w-8 text-red-400" />
@@ -104,7 +104,7 @@ export default function AdminAuditLogPage() {
           </>
         ) : (
           <>
-            <ShieldCheck className="mx-auto h-8 w-8 text-[#C8FF00]" />
+            <ShieldCheck className="mx-auto h-8 w-8 text-gold" />
             <h1 className="text-lg font-semibold text-white">No platform admin yet</h1>
             <p className="text-sm text-[#F8F9FA]/60">
               Nobody has claimed admin access on this platform. Claim it now to view the audit log.
@@ -113,7 +113,7 @@ export default function AdminAuditLogPage() {
               type="button"
               onClick={handleClaim}
               disabled={claiming}
-              className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {claiming ? 'Claiming…' : 'Claim admin access'}
             </button>
@@ -142,18 +142,18 @@ export default function AdminAuditLogPage() {
             placeholder="Action (e.g. payout.update_status)"
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <input
             type="text"
             placeholder="Target type (e.g. payout_request)"
             value={targetTypeFilter}
             onChange={(e) => setTargetTypeFilter(e.target.value)}
-            className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <History className="h-4 w-4" />
             Apply
@@ -169,7 +169,7 @@ export default function AdminAuditLogPage() {
             {entries.map((entry) => {
               const expanded = expandedId === entry.id;
               return (
-                <div key={entry.id} className="rounded-xl bg-[#11151E] px-4 py-3">
+                <div key={entry.id} className="rounded-xl bg-obsidian-panel px-4 py-3">
                   <button
                     type="button"
                     onClick={() => setExpandedId(expanded ? null : entry.id)}

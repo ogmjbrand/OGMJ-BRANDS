@@ -15,8 +15,8 @@ import {
 } from '@/lib/services/reviews.service';
 
 const STATUS_STYLE: Record<string, string> = {
-  new: 'text-[#C8FF00]',
-  responded: 'text-[#10B981]',
+  new: 'text-gold',
+  responded: 'text-emerald',
   flagged: 'text-red-400',
 };
 
@@ -24,7 +24,7 @@ function Stars({ rating }: { rating: number }) {
   return (
     <span className="inline-flex items-center gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className={`h-3.5 w-3.5 ${i < rating ? 'fill-[#C8FF00] text-[#C8FF00]' : 'text-white/15'}`} />
+        <Star key={i} className={`h-3.5 w-3.5 ${i < rating ? 'fill-gold text-gold' : 'text-white/15'}`} />
       ))}
     </span>
   );
@@ -124,7 +124,7 @@ export default function ReviewsPage() {
             <select
               value={form.platform}
               onChange={(e) => setForm((f) => ({ ...f, platform: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {REVIEW_PLATFORMS.map((p) => (
                 <option key={p.value} value={p.value}>
@@ -137,12 +137,12 @@ export default function ReviewsPage() {
               placeholder="Reviewer name (optional)"
               value={form.reviewerName}
               onChange={(e) => setForm((f) => ({ ...f, reviewerName: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <select
               value={form.rating}
               onChange={(e) => setForm((f) => ({ ...f, rating: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {[5, 4, 3, 2, 1].map((r) => (
                 <option key={r} value={r}>
@@ -157,12 +157,12 @@ export default function ReviewsPage() {
             placeholder="Review text"
             value={form.reviewText}
             onChange={(e) => setForm((f) => ({ ...f, reviewText: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <PlusCircle className="h-4 w-4" />
             {creating ? 'Saving…' : 'Log review'}
@@ -179,10 +179,10 @@ export default function ReviewsPage() {
         ) : (
           <div className="space-y-3">
             {reviews.map((r) => (
-              <div key={r.id} className="rounded-xl bg-[#11151E] p-4">
+              <div key={r.id} className="rounded-xl bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C8FF00]">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
                       {REVIEW_PLATFORMS.find((p) => p.value === r.platform)?.label || r.platform}
                       {r.reviewer_name ? ` · ${r.reviewer_name}` : ''}
                     </p>
@@ -195,8 +195,8 @@ export default function ReviewsPage() {
                     </p>
 
                     {r.response_text ? (
-                      <div className="mt-2 rounded-lg border border-[#10B981]/20 bg-[#10B981]/5 p-2.5 text-xs text-[#F8F9FA]/70">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#10B981]">Your response</p>
+                      <div className="mt-2 rounded-lg border border-emerald/20 bg-emerald/5 p-2.5 text-xs text-[#F8F9FA]/70">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-emerald">Your response</p>
                         <p className="mt-1">{r.response_text}</p>
                       </div>
                     ) : drafts[r.id] !== undefined ? (
@@ -205,12 +205,12 @@ export default function ReviewsPage() {
                           rows={3}
                           value={drafts[r.id]}
                           onChange={(e) => setDrafts((d) => ({ ...d, [r.id]: e.target.value }))}
-                          className="w-full rounded-lg border border-white/10 bg-[#07070A] px-3 py-2 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                          className="w-full rounded-lg border border-white/10 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveResponse(r.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 text-xs font-medium text-[#10B981] transition hover:bg-[#10B981]/20"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-xs font-medium text-emerald transition hover:bg-emerald/20"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Save response
@@ -225,7 +225,7 @@ export default function ReviewsPage() {
                         type="button"
                         onClick={() => handleGenerateResponse(r.id)}
                         disabled={generatingId === r.id}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                       >
                         <Sparkles className={`h-3.5 w-3.5 ${generatingId === r.id ? 'animate-pulse' : ''}`} />
                         {generatingId === r.id ? 'Writing…' : 'AI draft'}

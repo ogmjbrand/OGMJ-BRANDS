@@ -91,10 +91,10 @@ export default function TasksPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles className="h-4 w-4" /> Execution, organized
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Move every task from idea to done.</h1>
@@ -102,7 +102,7 @@ export default function TasksPage() {
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-5 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-3 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plus className="h-4 w-4" /> New task
           </button>
@@ -124,7 +124,7 @@ export default function TasksPage() {
       <SectionPanel title="Task board" subtitle="Drag-free, status-driven: move a task forward with one click">
         {loading ? (
           <div className="flex min-h-[200px] items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+            <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-gold" />
           </div>
         ) : (
           <div className="grid gap-4 lg:grid-cols-3">
@@ -133,17 +133,17 @@ export default function TasksPage() {
               return (
                 <div key={column.status} className="space-y-3">
                   <div className="flex items-center justify-between px-1">
-                    <h3 className="text-sm font-semibold text-[#C8FF00]">{column.label}</h3>
+                    <h3 className="text-sm font-semibold text-gold">{column.label}</h3>
                     <span className="text-xs text-[#F8F9FA]/40">{columnTasks.length}</span>
                   </div>
                   <div className="space-y-3">
                     {columnTasks.length === 0 ? (
-                      <div className="rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#11151E] p-6 text-center text-sm text-[#F8F9FA]/40">
+                      <div className="rounded-[1.1rem] border border-gold/10 bg-obsidian-panel p-6 text-center text-sm text-[#F8F9FA]/40">
                         Nothing here
                       </div>
                     ) : (
                       columnTasks.map((task) => (
-                        <div key={task.id} className="rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                        <div key={task.id} className="rounded-[1.1rem] border border-gold/10 bg-obsidian-panel p-4">
                           <div className="flex items-start justify-between gap-2">
                             <h4 className="font-medium text-white">{task.title}</h4>
                             <button
@@ -162,18 +162,18 @@ export default function TasksPage() {
                               <Flag className="h-3 w-3" /> {task.priority}
                             </span>
                             {task.due_date ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-[#C8FF00]/10 bg-[#0E1116] px-2.5 py-1 text-xs text-[#F8F9FA]/60">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-gold/10 bg-obsidian-soft px-2.5 py-1 text-xs text-[#F8F9FA]/60">
                                 <Clock3 className="h-3 w-3" /> {new Date(task.due_date).toLocaleDateString()}
                               </span>
                             ) : null}
                           </div>
-                          <div className="mt-3 flex flex-wrap gap-2 border-t border-[#C8FF00]/10 pt-3">
+                          <div className="mt-3 flex flex-wrap gap-2 border-t border-gold/10 pt-3">
                             {STATUS_COLUMNS.filter((c) => c.status !== task.status).map((c) => (
                               <button
                                 key={c.status}
                                 onClick={() => handleMoveTask(task.id, c.status)}
                                 disabled={actioningId === task.id}
-                                className="rounded-full border border-[#C8FF00]/20 px-3 py-1 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10 disabled:opacity-50"
+                                className="rounded-full border border-gold/20 px-3 py-1 text-xs font-medium text-gold transition hover:bg-gold/10 disabled:opacity-50"
                               >
                                 Move to {c.label}
                               </button>
@@ -194,7 +194,7 @@ export default function TasksPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="text-xl font-semibold text-white">New task</h2>
             {createError && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-200">{createError}</div>
@@ -205,22 +205,22 @@ export default function TasksPage() {
                 placeholder="Title *"
                 value={newTask.title}
                 onChange={(e) => setNewTask((prev) => ({ ...prev, title: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <textarea
                 placeholder="Description"
                 rows={3}
                 value={newTask.description}
                 onChange={(e) => setNewTask((prev) => ({ ...prev, description: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs text-[#C8FF00]/70">Priority</label>
+                  <label className="mb-1 block text-xs text-gold/70">Priority</label>
                   <select
                     value={newTask.priority}
                     onChange={(e) => setNewTask((prev) => ({ ...prev, priority: e.target.value as Task['priority'] }))}
-                    className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -229,12 +229,12 @@ export default function TasksPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#C8FF00]/70">Due date</label>
+                  <label className="mb-1 block text-xs text-gold/70">Due date</label>
                   <input
                     type="date"
                     value={newTask.dueDate}
                     onChange={(e) => setNewTask((prev) => ({ ...prev, dueDate: e.target.value }))}
-                    className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                   />
                 </div>
               </div>
@@ -242,14 +242,14 @@ export default function TasksPage() {
                 <button
                   type="button"
                   onClick={() => { setShowAddModal(false); setCreateError(null) }}
-                  className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                  className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                 >
                   {creating ? 'Adding...' : 'Add task'}
                 </button>

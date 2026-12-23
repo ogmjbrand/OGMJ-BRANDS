@@ -105,16 +105,16 @@ export default function DiscountsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles className="h-4 w-4" /> Promotions
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Run discount codes that move your catalog.</h1>
             <p className="mt-3 text-base leading-7 text-[#F8F9FA]/70">Create, track, and retire promo codes without touching a spreadsheet.</p>
           </div>
-          <button onClick={() => setShowCreateModal(true)} className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-5 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90">
+          <button onClick={() => setShowCreateModal(true)} className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-3 text-sm font-semibold text-white transition hover:bg-crimson-500">
             <Plus className="h-4 w-4" /> New discount code
           </button>
         </div>
@@ -130,32 +130,32 @@ export default function DiscountsPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-[1.6rem] border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md rounded-[1.6rem] border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="mb-4 text-2xl font-bold text-white">{editingId ? 'Edit discount code' : 'New discount code'}</h2>
             <div className="space-y-4">
-              <input type="text" placeholder="CODE (e.g. SAVE20)" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00] uppercase" />
-              <input type="text" placeholder="Internal name (optional)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
-              <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as any })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]">
+              <input type="text" placeholder="CODE (e.g. SAVE20)" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold uppercase" />
+              <input type="text" placeholder="Internal name (optional)" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold" />
+              <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as any })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold">
                 <option value="percentage">Percentage off</option>
                 <option value="fixed">Fixed amount off</option>
                 <option value="free_shipping">Free shipping</option>
                 <option value="buy_x_get_y">Buy X get Y</option>
               </select>
               {form.type !== 'free_shipping' ? (
-                <input type="number" placeholder={form.type === 'percentage' ? 'Percent off (e.g. 20)' : 'Amount off'} value={form.value} onChange={(e) => setForm({ ...form, value: parseFloat(e.target.value) || 0 })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
+                <input type="number" placeholder={form.type === 'percentage' ? 'Percent off (e.g. 20)' : 'Amount off'} value={form.value} onChange={(e) => setForm({ ...form, value: parseFloat(e.target.value) || 0 })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold" />
               ) : null}
-              <input type="number" placeholder="Minimum order (optional)" value={form.minimumOrder} onChange={(e) => setForm({ ...form, minimumOrder: e.target.value })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
-              <input type="number" placeholder="Usage limit (optional)" value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
-              <input type="date" placeholder="Expires on (optional)" value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} className="w-full rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]" />
+              <input type="number" placeholder="Minimum order (optional)" value={form.minimumOrder} onChange={(e) => setForm({ ...form, minimumOrder: e.target.value })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold" />
+              <input type="number" placeholder="Usage limit (optional)" value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold" />
+              <input type="date" placeholder="Expires on (optional)" value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} className="w-full rounded-[1.1rem] border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold" />
             </div>
             <div className="mt-6 flex gap-4">
               <button
                 onClick={() => { setShowCreateModal(false); setEditingId(null); setForm(emptyDiscountForm) }}
-                className="flex-1 rounded-full border border-[#C8FF00]/20 px-4 py-2 text-white transition hover:bg-[#C8FF00]/10"
+                className="flex-1 rounded-full border border-gold/20 px-4 py-2 text-white transition hover:bg-gold/10"
               >
                 Cancel
               </button>
-              <button onClick={handleSaveDiscount} className="flex-1 rounded-full bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90">
+              <button onClick={handleSaveDiscount} className="flex-1 rounded-full bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500">
                 {editingId ? 'Save changes' : 'Create'}
               </button>
             </div>
@@ -170,10 +170,10 @@ export default function DiscountsPage() {
             const isExpired = discount.expires_at ? new Date(discount.expires_at) < new Date() : false
             const limitReached = discount.usage_limit != null && discount.times_used >= discount.usage_limit
             return (
-              <div key={discount.id} className="rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E] p-6 transition hover:border-[#C8FF00]/30">
+              <div key={discount.id} className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-6 transition hover:border-gold/30">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="rounded-2xl bg-[#C8FF00]/10 p-3 text-[#C8FF00]">
+                    <div className="rounded-2xl bg-gold/10 p-3 text-gold">
                       <Tag className="h-5 w-5" />
                     </div>
                     <div>
@@ -181,13 +181,13 @@ export default function DiscountsPage() {
                       <p className="text-sm text-[#F8F9FA]/60">{discount.name || discount.type.replace('_', ' ')}</p>
                     </div>
                   </div>
-                  <span className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] ${discount.is_active && !isExpired && !limitReached ? 'bg-[#C8FF00]/10 text-[#C8FF00]' : 'bg-red-500/10 text-red-400'}`}>
+                  <span className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] ${discount.is_active && !isExpired && !limitReached ? 'bg-gold/10 text-gold' : 'bg-red-500/10 text-red-400'}`}>
                     {!discount.is_active ? 'Paused' : isExpired ? 'Expired' : limitReached ? 'Limit reached' : 'Active'}
                   </span>
                 </div>
-                <div className="mt-5 rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] p-3">
-                  <p className="text-xs uppercase tracking-[0.24em] text-[#C8FF00]/60">Value</p>
-                  <p className="mt-1 text-2xl font-semibold text-[#C8FF00]">{formatValue(discount.type, discount.value)}</p>
+                <div className="mt-5 rounded-[1.1rem] border border-gold/10 bg-obsidian p-3">
+                  <p className="text-xs uppercase tracking-[0.24em] text-gold/60">Value</p>
+                  <p className="mt-1 text-2xl font-semibold text-gold">{formatValue(discount.type, discount.value)}</p>
                 </div>
                 <p className="mt-4 text-sm text-[#F8F9FA]/60">
                   Used {discount.times_used}{discount.usage_limit != null ? ` / ${discount.usage_limit}` : ''} times
@@ -196,13 +196,13 @@ export default function DiscountsPage() {
                 <div className="mt-5 flex gap-2">
                   <button
                     onClick={() => handleEditDiscount(discount)}
-                    className="flex-1 rounded-full bg-[#C8FF00] px-3 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+                    className="flex-1 rounded-full bg-crimson px-3 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
                   >
                     Edit
                   </button>
                   <button
                     onClick={() => toggleActive(discount.id, !discount.is_active)}
-                    className="rounded-full border border-[#C8FF00]/20 p-2 text-[#F8F9FA]/70 transition hover:bg-[#C8FF00]/10"
+                    className="rounded-full border border-gold/20 p-2 text-[#F8F9FA]/70 transition hover:bg-gold/10"
                     title={discount.is_active ? 'Deactivate' : 'Activate'}
                   >
                     {discount.is_active ? <XCircle className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
@@ -215,10 +215,10 @@ export default function DiscountsPage() {
         </div>
 
         {discountCodes.length === 0 ? (
-          <div className="rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E] p-12 text-center">
-            <Tag className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
+          <div className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-12 text-center">
+            <Tag className="mx-auto mb-4 h-12 w-12 text-gold/30" />
             <p className="mb-4 text-[#F8F9FA]/60">No discount codes yet</p>
-            <button onClick={() => setShowCreateModal(true)} className="rounded-full bg-[#C8FF00] px-6 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90">Create your first code</button>
+            <button onClick={() => setShowCreateModal(true)} className="rounded-full bg-crimson px-6 py-2 font-semibold text-white transition hover:bg-crimson-500">Create your first code</button>
           </div>
         ) : null}
       </SectionPanel>

@@ -132,7 +132,7 @@ export default function AdminSettingsPage() {
 
   if (!status?.isCurrentUserAdmin) {
     return (
-      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-8 text-center">
+      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-8 text-center">
         {status?.hasAnyAdmin ? (
           <>
             <ShieldAlert className="mx-auto h-8 w-8 text-red-400" />
@@ -141,7 +141,7 @@ export default function AdminSettingsPage() {
           </>
         ) : (
           <>
-            <ShieldCheck className="mx-auto h-8 w-8 text-[#C8FF00]" />
+            <ShieldCheck className="mx-auto h-8 w-8 text-gold" />
             <h1 className="text-lg font-semibold text-white">No platform admin yet</h1>
             <p className="text-sm text-[#F8F9FA]/60">
               Nobody has claimed admin access on this platform. Claim it now to manage platform settings.
@@ -150,7 +150,7 @@ export default function AdminSettingsPage() {
               type="button"
               onClick={handleClaim}
               disabled={claiming}
-              className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {claiming ? 'Claiming…' : 'Claim admin access'}
             </button>
@@ -169,7 +169,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {error ? <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">{error}</div> : null}
-      {message ? <div className="rounded-2xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-3 text-sm text-[#10B981]">{message}</div> : null}
+      {message ? <div className="rounded-2xl border border-emerald/30 bg-emerald/10 px-4 py-3 text-sm text-emerald">{message}</div> : null}
 
       <SectionPanel title="New setting">
         <form onSubmit={handleCreate} className="space-y-3">
@@ -180,14 +180,14 @@ export default function AdminSettingsPage() {
               placeholder="Key (e.g. maintenance_mode)"
               value={newForm.key}
               onChange={(e) => setNewForm((f) => ({ ...f, key: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="text"
               placeholder="Description (optional)"
               value={newForm.description}
               onChange={(e) => setNewForm((f) => ({ ...f, description: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <textarea
@@ -196,12 +196,12 @@ export default function AdminSettingsPage() {
             placeholder='Value as JSON (e.g. true, 42, "text", or { "x": 1 })'
             value={newForm.value}
             onChange={(e) => setNewForm((f) => ({ ...f, value: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 font-mono text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 font-mono text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Settings className="h-4 w-4" />
             {creating ? 'Creating…' : 'Create setting'}
@@ -215,7 +215,7 @@ export default function AdminSettingsPage() {
         ) : (
           <div className="space-y-2">
             {settings.map((setting) => (
-              <div key={setting.id} className="rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={setting.id} className="rounded-xl bg-obsidian-panel px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium text-white">{setting.key}</p>
@@ -227,7 +227,7 @@ export default function AdminSettingsPage() {
                         type="button"
                         onClick={() => handleSaveEdit(setting.key)}
                         disabled={savingKey === setting.key}
-                        className="rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                        className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                       >
                         {savingKey === setting.key ? 'Saving…' : 'Save'}
                       </button>
@@ -254,7 +254,7 @@ export default function AdminSettingsPage() {
                     rows={3}
                     value={editingValue}
                     onChange={(e) => setEditingValue(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#0B0E13] px-3 py-2 font-mono text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#0B0E13] px-3 py-2 font-mono text-xs text-white focus:border-gold/40 focus:outline-hidden"
                   />
                 ) : (
                   <pre className="mt-2 overflow-x-auto rounded-xl bg-[#0B0E13] px-3 py-2 font-mono text-xs text-[#F8F9FA]/70">

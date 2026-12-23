@@ -18,8 +18,8 @@ import {
 
 const STATUS_STYLE: Record<string, string> = {
   draft: 'text-[#F8F9FA]/40',
-  active: 'text-[#10B981]',
-  paused: 'text-[#C8FF00]',
+  active: 'text-emerald',
+  paused: 'text-gold',
   completed: 'text-[#F8F9FA]/60',
 };
 
@@ -125,7 +125,7 @@ export default function AdsMarketingPage() {
               placeholder="Campaign name"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="number"
@@ -134,12 +134,12 @@ export default function AdsMarketingPage() {
               placeholder="Daily budget (optional)"
               value={form.budgetAmount}
               onChange={(e) => setForm((f) => ({ ...f, budgetAmount: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <select
               value={form.platform}
               onChange={(e) => setForm((f) => ({ ...f, platform: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {AD_PLATFORMS.map((p) => (
                 <option key={p.value} value={p.value}>
@@ -150,7 +150,7 @@ export default function AdsMarketingPage() {
             <select
               value={form.objective}
               onChange={(e) => setForm((f) => ({ ...f, objective: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {AD_OBJECTIVES.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -166,14 +166,14 @@ export default function AdsMarketingPage() {
               placeholder="Product / offer (for AI copy)"
               value={form.product}
               onChange={(e) => setForm((f) => ({ ...f, product: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="text"
               placeholder="Target audience (optional)"
               value={form.audience}
               onChange={(e) => setForm((f) => ({ ...f, audience: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
 
@@ -181,14 +181,14 @@ export default function AdsMarketingPage() {
             type="button"
             onClick={handleGenerateAI}
             disabled={generatingAI || !form.product.trim()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
           >
             <Sparkles className={`h-3.5 w-3.5 ${generatingAI ? 'animate-pulse' : ''}`} />
             {generatingAI ? 'Writing…' : 'Generate ad copy'}
           </button>
 
           {adCopy ? (
-            <div className="space-y-2 rounded-xl bg-[#11151E] p-4 text-sm">
+            <div className="space-y-2 rounded-xl bg-obsidian-panel p-4 text-sm">
               {adCopy.primaryText ? <p className="text-white">{adCopy.primaryText}</p> : null}
               {adCopy.headlines?.length ? (
                 <div>
@@ -211,7 +211,7 @@ export default function AdsMarketingPage() {
                 </div>
               ) : null}
               {adCopy.cta ? (
-                <p className="text-xs text-[#C8FF00]">CTA: {adCopy.cta}</p>
+                <p className="text-xs text-gold">CTA: {adCopy.cta}</p>
               ) : null}
             </div>
           ) : null}
@@ -219,7 +219,7 @@ export default function AdsMarketingPage() {
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Megaphone className="h-4 w-4" />
             {creating ? 'Saving…' : 'Save campaign'}
@@ -236,10 +236,10 @@ export default function AdsMarketingPage() {
         ) : (
           <div className="space-y-2">
             {campaigns.map((c) => (
-              <div key={c.id} className="rounded-xl bg-[#11151E] p-4">
+              <div key={c.id} className="rounded-xl bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C8FF00]">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
                       {AD_PLATFORMS.find((p) => p.value === c.platform)?.label || c.platform}
                     </p>
                     <p className="mt-1 text-sm text-white">{c.name}</p>
@@ -254,7 +254,7 @@ export default function AdsMarketingPage() {
                       <button
                         type="button"
                         onClick={() => handleStatusChange(c.id, 'active')}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 text-xs font-medium text-[#10B981] transition hover:bg-[#10B981]/20"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-xs font-medium text-emerald transition hover:bg-emerald/20"
                       >
                         <Play className="h-3.5 w-3.5" />
                         Activate
@@ -264,7 +264,7 @@ export default function AdsMarketingPage() {
                       <button
                         type="button"
                         onClick={() => handleStatusChange(c.id, 'paused')}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-2.5 py-1 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-1 text-xs font-medium text-gold transition hover:bg-gold/20"
                       >
                         <Pause className="h-3.5 w-3.5" />
                         Pause

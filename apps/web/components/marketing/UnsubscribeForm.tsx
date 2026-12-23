@@ -53,7 +53,7 @@ export default function UnsubscribeForm({
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-6 py-16 text-center">
       {done ? (
         <>
-          <CheckCircle2 className="mb-4 h-10 w-10 text-[#10B981]" />
+          <CheckCircle2 className="mb-4 h-10 w-10 text-emerald" />
           <h1 className="text-xl font-semibold text-white">You&apos;ve been unsubscribed</h1>
           <p className="mt-2 text-sm text-[#F8F9FA]/60">
             {email ? `${email} will` : 'You will'} no longer receive marketing emails from us. It may take a few
@@ -62,7 +62,7 @@ export default function UnsubscribeForm({
         </>
       ) : (
         <>
-          <MailX className="mb-4 h-10 w-10 text-[#C8FF00]" />
+          <MailX className="mb-4 h-10 w-10 text-gold" />
           <h1 className="text-xl font-semibold text-white">Unsubscribe from emails</h1>
           <p className="mt-2 text-sm text-[#F8F9FA]/60">
             {email ? `Confirm that you want to stop receiving marketing emails at ${email}.` : 'Confirm that you want to stop receiving marketing emails.'}
@@ -74,12 +74,12 @@ export default function UnsubscribeForm({
               placeholder="Let us know why (optional)"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <button
               type="submit"
               disabled={submitting || !token}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {submitting ? 'Unsubscribing…' : 'Confirm unsubscribe'}
             </button>

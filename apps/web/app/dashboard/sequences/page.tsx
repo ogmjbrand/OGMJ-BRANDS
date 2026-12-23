@@ -48,17 +48,17 @@ export default function SequencesPage() {
   if (!businessId) return <div className="p-6">Loading...</div>
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#07070A] via-[#0E1116] to-[#07070A] p-6">
+    <div className="min-h-screen bg-linear-to-br from-obsidian via-obsidian-soft to-obsidian p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
             <h1 className="text-4xl font-bold text-white">Email Sequences</h1>
-            <p className="text-[#C8FF00]/70">Automate your email campaigns</p>
+            <p className="text-gold/70">Automate your email campaigns</p>
           </div>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-6 py-3 bg-[#C8FF00] hover:bg-[#C8FF00]/90 text-black rounded-lg font-semibold flex items-center gap-2"
+            className="px-6 py-3 bg-crimson hover:bg-crimson-500 text-white rounded-lg font-semibold flex items-center gap-2"
           >
             <Plus className="w-5 h-5" />
             Create Sequence
@@ -69,25 +69,25 @@ export default function SequencesPage() {
         {showCreateModal && (
           <Portal>
           <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50">
-            <div className="bg-[#0E1116] border border-[#C8FF00]/20 rounded-lg p-6 w-full max-w-md">
+            <div className="bg-obsidian-soft border border-gold/20 rounded-lg p-6 w-full max-w-md">
               <h2 className="text-2xl font-bold text-white mb-4">Create New Sequence</h2>
               <input
                 type="text"
                 placeholder="Sequence name"
                 value={newSequenceName}
                 onChange={(e) => setNewSequenceName(e.target.value)}
-                className="w-full px-4 py-2 bg-[#0E1116] border border-[#C8FF00]/20 rounded-sm text-white mb-4"
+                className="w-full px-4 py-2 bg-obsidian-soft border border-gold/20 rounded-sm text-white mb-4"
               />
               <div className="flex gap-4">
                 <button
                   onClick={() => setShowCreateModal(false)}
-                  className="flex-1 px-4 py-2 border border-[#C8FF00]/20 rounded-sm text-white hover:bg-[#C8FF00]/10"
+                  className="flex-1 px-4 py-2 border border-gold/20 rounded-sm text-white hover:bg-gold/10"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCreateSequence}
-                  className="flex-1 px-4 py-2 bg-[#C8FF00] text-black rounded-sm font-semibold hover:bg-[#C8FF00]/90"
+                  className="flex-1 px-4 py-2 bg-crimson text-white rounded-sm font-semibold hover:bg-crimson-500"
                 >
                   Create
                 </button>
@@ -102,33 +102,33 @@ export default function SequencesPage() {
           {sequences.map(sequence => (
             <div
               key={sequence.id}
-              className="backdrop-blur-md bg-[#0E1116]/80 border border-[#C8FF00]/10 rounded-lg p-6 hover:border-[#C8FF00]/30 transition"
+              className="backdrop-blur-md bg-obsidian-soft/80 border border-gold/10 rounded-lg p-6 hover:border-gold/30 transition"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#C8FF00]/20 rounded-sm">
-                    <Mail className="w-5 h-5 text-[#C8FF00]" />
+                  <div className="p-2 bg-gold/20 rounded-sm">
+                    <Mail className="w-5 h-5 text-gold" />
                   </div>
                   <div>
                     <h3 className="font-bold text-white">{sequence.name}</h3>
-                    <p className="text-sm text-[#C8FF00]/50">{sequence.description}</p>
+                    <p className="text-sm text-gold/50">{sequence.description}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 px-3 py-1 bg-[#C8FF00]/10 rounded-full text-xs font-semibold text-[#C8FF00]">
+                <div className="flex items-center gap-1 px-3 py-1 bg-gold/10 rounded-full text-xs font-semibold text-gold">
                   {sequence.status === 'active' ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
                   {sequence.status}
                 </div>
               </div>
 
               {/* Stats */}
-              <div className="flex items-center gap-4 mb-4 p-3 bg-[#C8FF00]/5 rounded-sm">
+              <div className="flex items-center gap-4 mb-4 p-3 bg-gold/5 rounded-sm">
                 <div>
-                  <p className="text-[#C8FF00]/50 text-xs">Enrolled</p>
+                  <p className="text-gold/50 text-xs">Enrolled</p>
                   <p className="text-xl font-bold text-white">{sequence.total_enrolled ?? 0}</p>
                 </div>
                 <div>
-                  <p className="text-[#C8FF00]/50 text-xs">Completed</p>
+                  <p className="text-gold/50 text-xs">Completed</p>
                   <p className="text-xl font-bold text-white">{sequence.total_completed ?? 0}</p>
                 </div>
               </div>
@@ -137,13 +137,13 @@ export default function SequencesPage() {
               <div className="flex gap-2">
                 <button
                   onClick={() => updateStatus(sequence.id, sequence.status === 'active' ? 'paused' : 'active')}
-                  className="flex-1 px-3 py-2 bg-[#C8FF00]/10 hover:bg-[#C8FF00]/20 border border-[#C8FF00]/30 rounded-sm text-[#C8FF00] font-semibold text-sm transition"
+                  className="flex-1 px-3 py-2 bg-gold/10 hover:bg-gold/20 border border-gold/30 rounded-sm text-gold font-semibold text-sm transition"
                 >
                   {sequence.status === 'active' ? 'Pause' : 'Launch'}
                 </button>
                 <button
                   onClick={() => setEditingSequence({ id: sequence.id, name: sequence.name })}
-                  className="flex-1 px-3 py-2 bg-[#C8FF00] hover:bg-[#C8FF00]/90 text-black rounded-sm font-semibold text-sm transition"
+                  className="flex-1 px-3 py-2 bg-crimson hover:bg-crimson-500 text-white rounded-sm font-semibold text-sm transition"
                 >
                   Edit
                 </button>
@@ -156,7 +156,7 @@ export default function SequencesPage() {
               </div>
               <button
                 onClick={() => setEnrollingSequence({ id: sequence.id, name: sequence.name })}
-                className="mt-2 w-full flex items-center justify-center gap-1.5 px-3 py-2 border border-[#C8FF00]/15 rounded-sm text-[#C8FF00]/80 hover:text-[#C8FF00] hover:bg-[#C8FF00]/5 font-medium text-xs transition"
+                className="mt-2 w-full flex items-center justify-center gap-1.5 px-3 py-2 border border-gold/15 rounded-sm text-gold/80 hover:text-gold hover:bg-gold/5 font-medium text-xs transition"
               >
                 <Users className="w-3.5 h-3.5" />
                 Manage enrollments
@@ -167,11 +167,11 @@ export default function SequencesPage() {
 
         {sequences.length === 0 && (
           <div className="text-center py-12">
-            <Mail className="w-12 h-12 text-[#C8FF00]/30 mx-auto mb-4" />
-            <p className="text-[#C8FF00]/50 mb-4">No sequences yet</p>
+            <Mail className="w-12 h-12 text-gold/30 mx-auto mb-4" />
+            <p className="text-gold/50 mb-4">No sequences yet</p>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="px-6 py-2 bg-[#C8FF00] text-black rounded-sm font-semibold hover:bg-[#C8FF00]/90"
+              className="px-6 py-2 bg-crimson text-white rounded-sm font-semibold hover:bg-crimson-500"
             >
               Create Your First Sequence
             </button>

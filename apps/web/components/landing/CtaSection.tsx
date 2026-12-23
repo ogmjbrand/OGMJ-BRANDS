@@ -41,7 +41,7 @@ export default function CtaSection() {
       ref={sectionRef}
       id="cta"
       className="relative w-full"
-      style={{ background: "linear-gradient(to bottom, transparent 0%, #07070A 100%)" }}
+      style={{ background: "linear-gradient(to bottom, transparent 0%, #0A0C0C 100%)" }}
     >
       <div className="relative mx-auto max-w-[1080px] px-4 pb-[440px] pt-24 sm:px-6 sm:pb-[520px] sm:pt-32 md:pb-[440px] md:pt-40">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">

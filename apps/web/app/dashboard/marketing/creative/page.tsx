@@ -17,8 +17,8 @@ import {
 
 const STATUS_STYLE: Record<string, string> = {
   draft: 'text-[#F8F9FA]/40',
-  ready: 'text-[#C8FF00]',
-  in_production: 'text-[#10B981]',
+  ready: 'text-gold',
+  in_production: 'text-emerald',
   complete: 'text-[#F8F9FA]/60',
 };
 
@@ -114,12 +114,12 @@ export default function CreativeStudioPage() {
               placeholder="Brief title"
               value={form.title}
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <select
               value={form.format}
               onChange={(e) => setForm((f) => ({ ...f, format: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {CREATIVE_FORMATS.map((f) => (
                 <option key={f.value} value={f.value}>
@@ -132,7 +132,7 @@ export default function CreativeStudioPage() {
               placeholder="Platform (optional, e.g. Instagram Reels)"
               value={form.platform}
               onChange={(e) => setForm((f) => ({ ...f, platform: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
 
@@ -142,13 +142,13 @@ export default function CreativeStudioPage() {
               placeholder="Campaign / topic (e.g. 'Launch of the new collection')"
               value={form.topic}
               onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}
-              className="flex-1 rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="flex-1 rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <button
               type="button"
               onClick={handleGenerateAI}
               disabled={generatingAI || !form.topic.trim()}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
             >
               <Sparkles className={`h-3.5 w-3.5 ${generatingAI ? 'animate-pulse' : ''}`} />
               {generatingAI ? 'Directing…' : 'Generate brief'}
@@ -156,7 +156,7 @@ export default function CreativeStudioPage() {
           </div>
 
           {preview ? (
-            <div className="space-y-3 rounded-xl bg-[#11151E] p-4 text-sm">
+            <div className="space-y-3 rounded-xl bg-obsidian-panel p-4 text-sm">
               {preview.logline ? <p className="font-medium text-white">{preview.logline}</p> : null}
               {preview.visualDirection ? (
                 <div>
@@ -170,7 +170,7 @@ export default function CreativeStudioPage() {
                   <ol className="mt-1 space-y-1.5">
                     {preview.shotList.map((s, i) => (
                       <li key={i} className="text-[#F8F9FA]/70">
-                        <span className="text-[#C8FF00]">{s.beat}</span>
+                        <span className="text-gold">{s.beat}</span>
                         {s.durationSeconds ? ` (${s.durationSeconds}s)` : ''} — {s.description}
                       </li>
                     ))}
@@ -188,7 +188,7 @@ export default function CreativeStudioPage() {
             type="button"
             onClick={handleSave}
             disabled={saving || !preview || !form.title.trim()}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Clapperboard className="h-4 w-4" />
             {saving ? 'Saving…' : 'Save brief'}
@@ -205,10 +205,10 @@ export default function CreativeStudioPage() {
         ) : (
           <div className="space-y-2">
             {briefs.map((b) => (
-              <div key={b.id} className="rounded-xl bg-[#11151E] p-4">
+              <div key={b.id} className="rounded-xl bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C8FF00]">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
                       {CREATIVE_FORMATS.find((f) => f.value === b.format)?.label || b.format}
                       {b.platform ? ` · ${b.platform}` : ''}
                     </p>
@@ -223,7 +223,7 @@ export default function CreativeStudioPage() {
                       <select
                         value={b.status}
                         onChange={(e) => handleStatusChange(b.id, e.target.value)}
-                        className="rounded-lg border border-white/10 bg-[#07070A] px-2 py-1 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                        className="rounded-lg border border-white/10 bg-obsidian px-2 py-1 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                       >
                         {['draft', 'ready', 'in_production', 'complete'].map((s) => (
                           <option key={s} value={s}>

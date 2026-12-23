@@ -86,7 +86,7 @@ export default function AIContentLibraryPage() {
       <div>
         <Link
           href="/dashboard/ai"
-          className="inline-flex items-center gap-2 text-sm text-[#C8FF00]/70 hover:text-[#C8FF00]"
+          className="inline-flex items-center gap-2 text-sm text-gold/70 hover:text-gold"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Empire AI
         </Link>
@@ -101,7 +101,7 @@ export default function AIContentLibraryPage() {
           <button
             onClick={() => setToolFilter('')}
             className={`rounded-full border px-4 py-1.5 text-xs font-medium transition ${
-              toolFilter === '' ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10 text-[#C8FF00]' : 'border-[#C8FF00]/10 text-[#F8F9FA]/60 hover:border-[#C8FF00]/30'
+              toolFilter === '' ? 'border-gold/60 bg-gold/10 text-gold' : 'border-gold/10 text-[#F8F9FA]/60 hover:border-gold/30'
             }`}
           >
             All agents
@@ -111,7 +111,7 @@ export default function AIContentLibraryPage() {
               key={tool}
               onClick={() => setToolFilter(tool)}
               className={`rounded-full border px-4 py-1.5 text-xs font-medium transition ${
-                toolFilter === tool ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10 text-[#C8FF00]' : 'border-[#C8FF00]/10 text-[#F8F9FA]/60 hover:border-[#C8FF00]/30'
+                toolFilter === tool ? 'border-gold/60 bg-gold/10 text-gold' : 'border-gold/10 text-[#F8F9FA]/60 hover:border-gold/30'
               }`}
             >
               {TOOL_LABELS[tool] ?? tool}
@@ -127,8 +127,8 @@ export default function AIContentLibraryPage() {
       {loading ? (
         <p className="text-[#F8F9FA]/60">Loading your library...</p>
       ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-[#C8FF00]/10 bg-[#11151E] p-10 text-center">
-          <Bookmark className="mx-auto h-8 w-8 text-[#C8FF00]/40" />
+        <div className="rounded-2xl border border-gold/10 bg-obsidian-panel p-10 text-center">
+          <Bookmark className="mx-auto h-8 w-8 text-gold/40" />
           <p className="mt-3 text-[#F8F9FA]/60">
             Nothing saved yet. Open a conversation with an agent and save a response you want to keep.
           </p>
@@ -136,10 +136,10 @@ export default function AIContentLibraryPage() {
       ) : (
         <div className="space-y-4">
           {items.map((item) => (
-            <div key={item.id} className="rounded-2xl border border-[#C8FF00]/10 bg-[#11151E] p-5">
+            <div key={item.id} className="rounded-2xl border border-gold/10 bg-obsidian-panel p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#C8FF00]/60">
+                  <p className="text-xs uppercase tracking-[0.2em] text-gold/60">
                     {TOOL_LABELS[item.tool] ?? item.tool} · {item.category}
                   </p>
                   <h3 className="mt-1 text-lg font-semibold text-white">
@@ -156,7 +156,7 @@ export default function AIContentLibraryPage() {
                     >
                       <Star
                         className={`h-4 w-4 ${
-                          item.rating && n <= item.rating ? 'fill-[#C8FF00] text-[#C8FF00]' : 'text-[#F8F9FA]/30'
+                          item.rating && n <= item.rating ? 'fill-gold text-gold' : 'text-[#F8F9FA]/30'
                         }`}
                       />
                     </button>
@@ -171,7 +171,7 @@ export default function AIContentLibraryPage() {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#C8FF00]/10 px-3 py-1 text-xs text-[#C8FF00]"
+                      className="inline-flex items-center gap-1 rounded-full bg-gold/10 px-3 py-1 text-xs text-gold"
                     >
                       <Tag className="h-3 w-3" /> {tag}
                     </span>
@@ -187,11 +187,11 @@ export default function AIContentLibraryPage() {
                   <button
                     disabled={actioningId === item.id}
                     onClick={() => handleTogglePublish(item)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/10 px-3 py-1.5 text-xs text-[#F8F9FA]/70 transition hover:border-[#C8FF00]/40 hover:text-white disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold/10 px-3 py-1.5 text-xs text-[#F8F9FA]/70 transition hover:border-gold/40 hover:text-white disabled:opacity-50"
                   >
                     {item.is_published ? (
                       <>
-                        <Globe className="h-3.5 w-3.5 text-[#C8FF00]" /> Published
+                        <Globe className="h-3.5 w-3.5 text-gold" /> Published
                       </>
                     ) : (
                       <>

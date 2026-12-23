@@ -104,17 +104,17 @@ export default function PartnerPage() {
         <SectionPanel title={program.name} subtitle={program.description ?? undefined}>
           <div className="space-y-4">
             <div className="grid gap-3 text-sm text-[#F8F9FA]/70 sm:grid-cols-3">
-              <div className="rounded-xl bg-[#11151E] px-3 py-2.5">
+              <div className="rounded-xl bg-obsidian-panel px-3 py-2.5">
                 <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">Commission</p>
-                <p className="mt-1 font-medium text-[#C8FF00]">
+                <p className="mt-1 font-medium text-gold">
                   {program.commission_type === 'percentage' ? `${program.commission_value}%` : formatMoney(program.commission_value, program.payout_currency)}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#11151E] px-3 py-2.5">
+              <div className="rounded-xl bg-obsidian-panel px-3 py-2.5">
                 <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">Cookie window</p>
                 <p className="mt-1 font-medium text-white">{program.cookie_days} days</p>
               </div>
-              <div className="rounded-xl bg-[#11151E] px-3 py-2.5">
+              <div className="rounded-xl bg-obsidian-panel px-3 py-2.5">
                 <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">Minimum payout</p>
                 <p className="mt-1 font-medium text-white">{formatMoney(program.min_payout, program.payout_currency)}</p>
               </div>
@@ -123,7 +123,7 @@ export default function PartnerPage() {
               type="button"
               onClick={handleJoin}
               disabled={joining}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               <Handshake className="h-4 w-4" />
               {joining ? 'Joining…' : 'Join the Partner Program'}
@@ -135,13 +135,13 @@ export default function PartnerPage() {
         <>
           <SectionPanel title="Your referral link" subtitle="Share it anywhere — earn when it converts.">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <code className="flex-1 truncate rounded-xl border border-white/10 bg-[#11151E] px-3 py-2.5 text-sm text-[#C8FF00]">
+              <code className="flex-1 truncate rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2.5 text-sm text-gold">
                 {referral?.link}
               </code>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-4 py-2.5 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/30 bg-gold/10 px-4 py-2.5 text-sm font-medium text-gold transition hover:bg-gold/20"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? 'Copied' : 'Copy link'}
@@ -168,7 +168,7 @@ export default function PartnerPage() {
             ) : (
               <div className="space-y-2">
                 {commissions.map((c) => (
-                  <div key={c.id} className="flex items-center justify-between rounded-xl bg-[#11151E] px-3 py-2.5 text-sm">
+                  <div key={c.id} className="flex items-center justify-between rounded-xl bg-obsidian-panel px-3 py-2.5 text-sm">
                     <span className="text-white">{formatMoney(c.amount, c.currency)}</span>
                     <span className="capitalize text-[#F8F9FA]/50">{c.status}</span>
                     <span className="text-xs text-[#F8F9FA]/40">{new Date(c.created_at).toLocaleDateString()}</span>
@@ -188,7 +188,7 @@ export default function PartnerPage() {
                 placeholder="Amount"
                 value={payoutForm.amount}
                 onChange={(e) => setPayoutForm((f) => ({ ...f, amount: e.target.value }))}
-                className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="text"
@@ -196,7 +196,7 @@ export default function PartnerPage() {
                 placeholder="Bank name"
                 value={payoutForm.bankName}
                 onChange={(e) => setPayoutForm((f) => ({ ...f, bankName: e.target.value }))}
-                className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="text"
@@ -204,7 +204,7 @@ export default function PartnerPage() {
                 placeholder="Account number"
                 value={payoutForm.accountNumber}
                 onChange={(e) => setPayoutForm((f) => ({ ...f, accountNumber: e.target.value }))}
-                className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="text"
@@ -212,23 +212,23 @@ export default function PartnerPage() {
                 placeholder="Account name"
                 value={payoutForm.accountName}
                 onChange={(e) => setPayoutForm((f) => ({ ...f, accountName: e.target.value }))}
-                className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <button
                 type="submit"
                 disabled={requesting || availableBalance < program.min_payout}
-                className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+                className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
               >
                 {requesting ? 'Requesting…' : 'Request payout'}
               </button>
             </form>
-            {message ? <p className="mt-3 text-xs text-[#10B981]">{message}</p> : null}
+            {message ? <p className="mt-3 text-xs text-emerald">{message}</p> : null}
             {error ? <p className="mt-3 text-xs text-red-400">{error}</p> : null}
 
             {payouts.length > 0 && (
               <div className="mt-4 space-y-2 border-t border-white/5 pt-4">
                 {payouts.map((p) => (
-                  <div key={p.id} className="flex items-center justify-between rounded-xl bg-[#11151E] px-3 py-2.5 text-sm">
+                  <div key={p.id} className="flex items-center justify-between rounded-xl bg-obsidian-panel px-3 py-2.5 text-sm">
                     <span className="text-white">{formatMoney(p.amount, p.currency)}</span>
                     <span className="capitalize text-[#F8F9FA]/50">{p.status}</span>
                     <span className="text-xs text-[#F8F9FA]/40">{new Date(p.created_at).toLocaleDateString()}</span>

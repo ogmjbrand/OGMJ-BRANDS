@@ -17,10 +17,10 @@ import {
 
 const STATUS_STYLE: Record<string, string> = {
   prospecting: 'text-[#F8F9FA]/40',
-  contacted: 'text-[#C8FF00]',
-  negotiating: 'text-[#C8FF00]',
-  active: 'text-[#10B981]',
-  completed: 'text-[#10B981]',
+  contacted: 'text-gold',
+  negotiating: 'text-gold',
+  active: 'text-emerald',
+  completed: 'text-emerald',
   declined: 'text-red-400',
 };
 
@@ -116,19 +116,19 @@ export default function InfluencersPage() {
               placeholder="Name"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="text"
               placeholder="@handle"
               value={form.handle}
               onChange={(e) => setForm((f) => ({ ...f, handle: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <select
               value={form.platform}
               onChange={(e) => setForm((f) => ({ ...f, platform: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {INFLUENCER_PLATFORMS.map((p) => (
                 <option key={p.value} value={p.value}>
@@ -142,13 +142,13 @@ export default function InfluencersPage() {
               placeholder="Followers"
               value={form.followersCount}
               onChange={(e) => setForm((f) => ({ ...f, followersCount: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <UserPlus className="h-4 w-4" />
             {creating ? 'Saving…' : 'Add influencer'}
@@ -165,10 +165,10 @@ export default function InfluencersPage() {
         ) : (
           <div className="space-y-2">
             {influencers.map((inf) => (
-              <div key={inf.id} className="rounded-xl bg-[#11151E] p-4">
+              <div key={inf.id} className="rounded-xl bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1">
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#C8FF00]">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
                       {INFLUENCER_PLATFORMS.find((p) => p.value === inf.platform)?.label || inf.platform}
                       {inf.followers_count ? ` · ${inf.followers_count.toLocaleString()} followers` : ''}
                     </p>
@@ -180,7 +180,7 @@ export default function InfluencersPage() {
                       {` · ${inf.collab_type}`}
                     </p>
                     {outreach[inf.id] ? (
-                      <div className="mt-2 rounded-lg bg-[#07070A] p-2.5 text-xs text-[#F8F9FA]/70">{outreach[inf.id]}</div>
+                      <div className="mt-2 rounded-lg bg-obsidian p-2.5 text-xs text-[#F8F9FA]/70">{outreach[inf.id]}</div>
                     ) : null}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
@@ -188,7 +188,7 @@ export default function InfluencersPage() {
                       type="button"
                       onClick={() => handleGenerateOutreach(inf)}
                       disabled={generatingId === inf.id}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                     >
                       <Sparkles className={`h-3.5 w-3.5 ${generatingId === inf.id ? 'animate-pulse' : ''}`} />
                       {generatingId === inf.id ? 'Writing…' : 'Draft outreach'}
@@ -196,7 +196,7 @@ export default function InfluencersPage() {
                     <select
                       value={inf.status}
                       onChange={(e) => handleStatusChange(inf.id, e.target.value)}
-                      className="rounded-lg border border-white/10 bg-[#07070A] px-2 py-1 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                      className="rounded-lg border border-white/10 bg-obsidian px-2 py-1 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                     >
                       {INFLUENCER_STATUSES.map((s) => (
                         <option key={s} value={s}>

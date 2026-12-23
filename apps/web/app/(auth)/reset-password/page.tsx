@@ -67,13 +67,13 @@ export default function ResetPasswordPage() {
           <p className="text-sm text-white/80">
             This reset link is invalid or has expired. Links work only once, and only in the browser where you requested them.
           </p>
-          <Link href="/forgot-password" className="inline-block rounded-lg bg-[#C8FF00] px-5 py-2.5 font-semibold text-[#07070A] hover:bg-[#C8FF00]/90">
+          <Link href="/forgot-password" className="inline-block rounded-lg bg-crimson px-5 py-2.5 font-semibold text-white hover:bg-crimson-500">
             Request a new link
           </Link>
         </div>
       ) : done ? (
         <div role="status" className="space-y-3 text-center">
-          <CheckCircle2 className="mx-auto h-8 w-8 text-[#C8FF00]" />
+          <CheckCircle2 className="mx-auto h-8 w-8 text-gold" />
           <p className="text-sm text-white">Your password has been updated. Taking you to your dashboard…</p>
         </div>
       ) : (
@@ -90,7 +90,7 @@ export default function ResetPasswordPage() {
             <div key={field.id}>
               <label htmlFor={field.id} className="mb-2 block text-sm font-medium text-white">{field.label}</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+                <Lock className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
                 <input
                   id={field.id}
                   type="password"
@@ -99,7 +99,7 @@ export default function ResetPasswordPage() {
                   required
                   value={field.value}
                   onChange={(e) => field.set(e.target.value)}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] py-2.5 pl-10 pr-4 text-white placeholder-[#C8FF00]/30 transition focus:border-[#C8FF00]/60 focus:outline-hidden"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian py-2.5 pl-10 pr-4 text-white placeholder-gold/30 transition focus:border-gold/60 focus:outline-hidden"
                 />
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#C8FF00] py-2.5 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:cursor-not-allowed disabled:bg-[#C8FF00]/50"
+            className="w-full rounded-lg bg-crimson py-2.5 font-semibold text-white transition hover:bg-crimson-500 disabled:cursor-not-allowed disabled:bg-crimson/50"
           >
             {loading ? 'Updating…' : 'Update password'}
           </button>

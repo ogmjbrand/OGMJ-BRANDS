@@ -70,7 +70,7 @@ export default function AdminKnowledgeBasePage() {
 
   if (!status?.isCurrentUserAdmin) {
     return (
-      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-8 text-center">
+      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-8 text-center">
         {status?.hasAnyAdmin ? (
           <>
             <ShieldAlert className="mx-auto h-8 w-8 text-red-400" />
@@ -79,7 +79,7 @@ export default function AdminKnowledgeBasePage() {
           </>
         ) : (
           <>
-            <ShieldCheck className="mx-auto h-8 w-8 text-[#C8FF00]" />
+            <ShieldCheck className="mx-auto h-8 w-8 text-gold" />
             <h1 className="text-lg font-semibold text-white">No platform admin yet</h1>
             <p className="text-sm text-[#F8F9FA]/60">
               Nobody has claimed admin access on this platform. Claim it now to manage Help Center articles.
@@ -88,7 +88,7 @@ export default function AdminKnowledgeBasePage() {
               type="button"
               onClick={handleClaim}
               disabled={claiming}
-              className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {claiming ? 'Claiming…' : 'Claim admin access'}
             </button>
@@ -117,7 +117,7 @@ export default function AdminKnowledgeBasePage() {
         ) : (
           <div className="space-y-2">
             {published.map((article) => (
-              <div key={article.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={article.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div>
                   <p className="text-sm font-medium text-white">{article.title}</p>
                   <p className="text-xs text-[#F8F9FA]/50">
@@ -145,7 +145,7 @@ export default function AdminKnowledgeBasePage() {
         ) : (
           <div className="space-y-2">
             {unpublished.map((article) => (
-              <div key={article.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={article.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div>
                   <p className="text-sm font-medium text-white">{article.title}</p>
                   <p className="text-xs text-[#F8F9FA]/50">{article.category}</p>
@@ -154,7 +154,7 @@ export default function AdminKnowledgeBasePage() {
                   type="button"
                   onClick={() => handleToggle(article)}
                   disabled={togglingId === article.id}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Publish

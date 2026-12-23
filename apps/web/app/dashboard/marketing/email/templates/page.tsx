@@ -105,7 +105,7 @@ export default function EmailTemplatesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/dashboard/marketing/email" className="inline-flex items-center gap-1.5 text-sm text-[#C8FF00] hover:underline">
+        <Link href="/dashboard/marketing/email" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Email Marketing
         </Link>
         <div className="mt-2 flex items-start justify-between gap-3">
@@ -116,7 +116,7 @@ export default function EmailTemplatesPage() {
           <button
             type="button"
             onClick={() => startEdit()}
-            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plus className="h-4 w-4" />
             New template
@@ -133,9 +133,9 @@ export default function EmailTemplatesPage() {
         ) : (
           <div className="space-y-2">
             {templates.map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={t.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C8FF00]/10 text-[#C8FF00]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                     <FileText className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -181,7 +181,7 @@ export default function EmailTemplatesPage() {
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setEditing(null)}>
             <div
-              className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0E1116] p-5 shadow-2xl"
+              className="w-full max-w-lg rounded-2xl border border-white/10 bg-obsidian-soft p-5 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between">
@@ -197,7 +197,7 @@ export default function EmailTemplatesPage() {
                   placeholder="Template name"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <input
                   type="text"
@@ -205,14 +205,14 @@ export default function EmailTemplatesPage() {
                   placeholder="Subject line"
                   value={form.subject}
                   onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <input
                   type="text"
                   placeholder="Preview text (optional)"
                   value={form.previewText}
                   onChange={(e) => setForm((f) => ({ ...f, previewText: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <textarea
                   required
@@ -220,12 +220,12 @@ export default function EmailTemplatesPage() {
                   placeholder="Email body"
                   value={form.htmlBody}
                   onChange={(e) => setForm((f) => ({ ...f, htmlBody: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <select
                   value={form.category}
                   onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
                 >
                   <option value="marketing">Marketing</option>
                   <option value="transactional">Transactional</option>
@@ -235,7 +235,7 @@ export default function EmailTemplatesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                 >
                   {saving ? 'Saving…' : 'Save template'}
                 </button>

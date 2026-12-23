@@ -80,11 +80,11 @@ export default function FormsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">Forms</h1>
-          <p className="text-[#C8FF00]/70 mt-2">Build lead-capture forms and review their responses</p>
+          <p className="text-gold/70 mt-2">Build lead-capture forms and review their responses</p>
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
         >
           <Plus className="w-5 h-5" />
           New Form
@@ -101,17 +101,17 @@ export default function FormsPage() {
       {loading ? (
         <div className="flex items-center justify-center p-12">
           <div className="text-center space-y-4">
-            <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-            <p className="text-[#C8FF00]/70">Loading forms...</p>
+            <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+            <p className="text-gold/70">Loading forms...</p>
           </div>
         </div>
       ) : forms.length === 0 ? (
-        <div className="bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl p-12 text-center">
-          <ClipboardList className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
-          <p className="text-[#C8FF00]/70 mb-4">No forms yet</p>
+        <div className="bg-obsidian-soft border border-gold/10 rounded-xl p-12 text-center">
+          <ClipboardList className="mx-auto mb-4 h-12 w-12 text-gold/30" />
+          <p className="text-gold/70 mb-4">No forms yet</p>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-4 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/30 transition"
+            className="px-4 py-2 bg-gold/20 text-gold rounded-lg font-medium hover:bg-gold/30 transition"
           >
             Create your first form
           </button>
@@ -119,11 +119,11 @@ export default function FormsPage() {
       ) : (
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {forms.map((form) => (
-            <div key={form.id} className="rounded-xl border border-[#C8FF00]/10 bg-[#0E1116] p-6 transition hover:border-[#C8FF00]/30">
+            <div key={form.id} className="rounded-xl border border-gold/10 bg-obsidian-soft p-6 transition hover:border-gold/30">
               <div className="flex items-start justify-between gap-3">
                 <Link href={`/dashboard/forms/${form.id}`} className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-white truncate hover:text-[#C8FF00] transition">{form.name}</h3>
-                  {form.description ? <p className="mt-1 text-sm text-[#C8FF00]/50 line-clamp-2">{form.description}</p> : null}
+                  <h3 className="font-semibold text-white truncate hover:text-gold transition">{form.name}</h3>
+                  {form.description ? <p className="mt-1 text-sm text-gold/50 line-clamp-2">{form.description}</p> : null}
                 </Link>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -131,26 +131,26 @@ export default function FormsPage() {
                       ? 'bg-green-500/20 text-green-400'
                       : form.status === 'archived'
                       ? 'bg-gray-500/20 text-gray-400'
-                      : 'bg-[#C8FF00]/20 text-[#C8FF00]'
+                      : 'bg-gold/20 text-gold'
                   }`}
                 >
                   {form.status}
                 </span>
               </div>
-              <p className="mt-4 text-sm text-[#C8FF00]/70">
+              <p className="mt-4 text-sm text-gold/70">
                 {form.fields.length} field{form.fields.length === 1 ? '' : 's'} · {form.submissions} submission{form.submissions === 1 ? '' : 's'}
               </p>
               <div className="mt-5 flex gap-2">
                 <Link
                   href={`/dashboard/forms/${form.id}`}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-3 py-2 text-center text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+                  className="flex-1 rounded-lg bg-crimson px-3 py-2 text-center text-sm font-semibold text-white transition hover:bg-crimson-500"
                 >
                   Edit
                 </Link>
                 <button
                   onClick={() => handleToggleStatus(form)}
                   title={form.status === 'active' ? 'Deactivate' : 'Activate'}
-                  className="rounded-lg border border-[#C8FF00]/20 p-2 text-[#F8F9FA]/70 transition hover:bg-[#C8FF00]/10"
+                  className="rounded-lg border border-gold/20 p-2 text-[#F8F9FA]/70 transition hover:bg-gold/10"
                 >
                   {form.status === 'active' ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -171,7 +171,7 @@ export default function FormsPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md rounded-2xl border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="mb-4 text-xl font-bold text-white">New form</h2>
             <div className="space-y-4">
               <input
@@ -179,14 +179,14 @@ export default function FormsPage() {
                 placeholder="Form name (e.g. Contact us)"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold"
               />
               <textarea
                 placeholder="Description (optional)"
                 value={newDescription}
                 onChange={(e) => setNewDescription(e.target.value)}
                 rows={2}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold"
               />
             </div>
             <div className="mt-6 flex gap-3">
@@ -196,14 +196,14 @@ export default function FormsPage() {
                   setNewName('');
                   setNewDescription('');
                 }}
-                className="flex-1 rounded-lg border border-[#C8FF00]/20 px-4 py-2 text-white transition hover:bg-[#C8FF00]/10"
+                className="flex-1 rounded-lg border border-gold/20 px-4 py-2 text-white transition hover:bg-gold/10"
               >
                 Cancel
               </button>
               <button
                 onClick={handleCreate}
                 disabled={!newName.trim() || creating}
-                className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                className="flex-1 rounded-lg bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
               >
                 {creating ? 'Creating…' : 'Create'}
               </button>

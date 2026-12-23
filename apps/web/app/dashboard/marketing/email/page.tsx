@@ -157,14 +157,14 @@ export default function EmailMarketingPage() {
               placeholder="Campaign name"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="text"
               placeholder="Recipient status filter (optional, e.g. lead)"
               value={form.statusFilter}
               onChange={(e) => setForm((f) => ({ ...f, statusFilter: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
 
@@ -172,7 +172,7 @@ export default function EmailMarketingPage() {
             <select
               value={form.templateId}
               onChange={(e) => handleSelectTemplate(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               <option value="">Start from a template (optional)</option>
               {templates.map((t) => (
@@ -189,13 +189,13 @@ export default function EmailMarketingPage() {
               placeholder="AI topic (e.g. 'New collection launch')"
               value={form.topic}
               onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}
-              className="flex-1 rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="flex-1 rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <button
               type="button"
               onClick={handleGenerateAI}
               disabled={generatingAI || !form.topic.trim()}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
             >
               <Sparkles className={`h-3.5 w-3.5 ${generatingAI ? 'animate-pulse' : ''}`} />
               {generatingAI ? 'Writing…' : 'AI draft'}
@@ -208,7 +208,7 @@ export default function EmailMarketingPage() {
             placeholder="Subject line"
             value={form.subject}
             onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <textarea
             required
@@ -216,19 +216,19 @@ export default function EmailMarketingPage() {
             placeholder="Email body"
             value={form.body}
             onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
 
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Mail className="h-4 w-4" />
             {creating ? 'Saving…' : 'Save as draft'}
           </button>
           {error ? <p className="text-xs text-red-400">{error}</p> : null}
-          {message ? <p className="text-xs text-[#10B981]">{message}</p> : null}
+          {message ? <p className="text-xs text-emerald">{message}</p> : null}
         </form>
       </SectionPanel>
 
@@ -240,7 +240,7 @@ export default function EmailMarketingPage() {
         ) : (
           <div className="space-y-2">
             {campaigns.map((c) => (
-              <div key={c.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={c.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div>
                   <p className="text-sm font-medium text-white">{c.name}</p>
                   <p className="text-xs text-[#F8F9FA]/50">{c.subject}</p>
@@ -248,10 +248,10 @@ export default function EmailMarketingPage() {
                     <span
                       className={
                         c.status === 'sent'
-                          ? 'text-[#10B981]'
+                          ? 'text-emerald'
                           : c.status === 'failed'
                             ? 'text-red-400'
-                            : 'text-[#C8FF00]'
+                            : 'text-gold'
                       }
                     >
                       {c.status}
@@ -265,7 +265,7 @@ export default function EmailMarketingPage() {
                       type="button"
                       onClick={() => handleSend(c.id)}
                       disabled={sendingId === c.id}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                     >
                       <Send className="h-3.5 w-3.5" />
                       {sendingId === c.id ? 'Sending…' : 'Send'}
@@ -296,7 +296,7 @@ export default function EmailMarketingPage() {
         ) : (
           <div className="space-y-2">
             {unsubscribes.map((u) => (
-              <div key={u.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={u.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div className="flex items-center gap-2">
                   <MailX className="h-3.5 w-3.5 text-[#F8F9FA]/40" />
                   <div>

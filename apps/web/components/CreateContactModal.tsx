@@ -116,13 +116,13 @@ export function CreateContactModal({
     // Portaled: see components/ui/portal.tsx's doc comment.
     <Portal>
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="bg-[#0E1116] border border-[#C8FF00]/20 rounded-xl p-6 max-w-md w-full mx-4 space-y-4">
+      <div className="bg-obsidian-soft border border-gold/20 rounded-xl p-6 max-w-md w-full mx-4 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-white">{isEditing ? 'Edit Contact' : 'Create Contact'}</h2>
           <button
             onClick={onClose}
-            className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] transition"
+            className="p-1 text-gold/50 hover:text-gold transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -140,7 +140,7 @@ export function CreateContactModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 First Name *
               </label>
               <input
@@ -149,11 +149,11 @@ export function CreateContactModal({
                 value={formData.firstName}
                 onChange={handleChange}
                 placeholder="John"
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Last Name
               </label>
               <input
@@ -162,13 +162,13 @@ export function CreateContactModal({
                 value={formData.lastName}
                 onChange={handleChange}
                 placeholder="Doe"
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+            <label className="block text-xs font-medium text-gold mb-1">
               Email *
             </label>
             <input
@@ -177,12 +177,12 @@ export function CreateContactModal({
               value={formData.email}
               onChange={handleChange}
               placeholder="john@example.com"
-              className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+              className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+            <label className="block text-xs font-medium text-gold mb-1">
               Phone
             </label>
             <input
@@ -191,13 +191,13 @@ export function CreateContactModal({
               value={formData.phone}
               onChange={handleChange}
               placeholder="+1 (555) 000-0000"
-              className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+              className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Job Title
               </label>
               <input
@@ -206,11 +206,11 @@ export function CreateContactModal({
                 value={formData.jobTitle}
                 onChange={handleChange}
                 placeholder="CEO"
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Company
               </label>
               <input
@@ -219,7 +219,7 @@ export function CreateContactModal({
                 value={formData.companyName}
                 onChange={handleChange}
                 placeholder="Company Inc"
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
               />
             </div>
           </div>
@@ -229,14 +229,14 @@ export function CreateContactModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 bg-[#C8FF00]/10 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/20 transition"
+              className="flex-1 px-4 py-2 bg-gold/10 text-gold rounded-lg font-medium hover:bg-gold/20 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-medium hover:bg-[#C8FF00]/90 disabled:opacity-50 transition"
+              className="flex-1 px-4 py-2 bg-crimson text-white rounded-lg font-medium hover:bg-crimson-500 disabled:opacity-50 transition"
             >
               {loading ? (isEditing ? 'Saving...' : 'Creating...') : isEditing ? 'Save Changes' : 'Create'}
             </button>

@@ -89,7 +89,7 @@ export default function CustomEventsPage() {
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+          className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
         >
           <Plus className="h-4 w-4" />
           Log event
@@ -107,7 +107,7 @@ export default function CustomEventsPage() {
               onClick={() => setTypeFilter(typeFilter === tc.eventType ? '' : tc.eventType)}
               className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                 typeFilter === tc.eventType
-                  ? 'border-[#C8FF00]/40 bg-[#C8FF00]/10 text-[#C8FF00]'
+                  ? 'border-gold/40 bg-gold/10 text-gold'
                   : 'border-white/10 text-[#F8F9FA]/70 hover:bg-white/5'
               }`}
             >
@@ -119,20 +119,20 @@ export default function CustomEventsPage() {
         </div>
       ) : null}
 
-      <div className="rounded-[1.75rem] border border-white/10 bg-[#0E1116]/90 p-4">
+      <div className="rounded-[1.75rem] border border-white/10 bg-obsidian-soft/90 p-4">
         {events.length === 0 ? (
           <p className="py-6 text-center text-sm text-[#F8F9FA]/50">No events logged yet.</p>
         ) : (
           <div className="space-y-2">
             {events.map((event) => (
-              <div key={event.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={event.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-[#F8F9FA]/70">
                       {event.event_type}
                     </span>
                     <p className="truncate text-sm font-medium text-white">{event.event_name}</p>
-                    {event.value != null ? <span className="text-xs text-[#C8FF00]">{event.value}</span> : null}
+                    {event.value != null ? <span className="text-xs text-gold">{event.value}</span> : null}
                   </div>
                   <p className="mt-0.5 text-xs text-[#F8F9FA]/40">
                     {event.created_at ? new Date(event.created_at).toLocaleString() : '—'}
@@ -154,7 +154,7 @@ export default function CustomEventsPage() {
       {showModal ? (
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-            <div className="w-full max-w-md rounded-[1.75rem] border border-white/10 bg-[#0E1116] p-6">
+            <div className="w-full max-w-md rounded-[1.75rem] border border-white/10 bg-obsidian-soft p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-lg font-semibold text-white">Log a custom event</h2>
                 <button type="button" onClick={() => setShowModal(false)} className="text-[#F8F9FA]/50 hover:text-white">
@@ -168,7 +168,7 @@ export default function CustomEventsPage() {
                   placeholder="Event type (e.g. feature_used)"
                   value={form.eventType}
                   onChange={(e) => setForm((f) => ({ ...f, eventType: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <input
                   type="text"
@@ -176,19 +176,19 @@ export default function CustomEventsPage() {
                   placeholder="Event name"
                   value={form.eventName}
                   onChange={(e) => setForm((f) => ({ ...f, eventName: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <input
                   type="number"
                   placeholder="Value (optional)"
                   value={form.value}
                   onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+                  className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                 >
                   {saving ? 'Saving…' : 'Log event'}
                 </button>

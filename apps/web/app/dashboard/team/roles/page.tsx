@@ -161,17 +161,17 @@ export default function PermissionRolesPage() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <Link href="/dashboard/team" className="inline-flex items-center gap-1 text-xs text-[#C8FF00]/60 hover:text-[#C8FF00] transition mb-2">
+          <Link href="/dashboard/team" className="inline-flex items-center gap-1 text-xs text-gold/60 hover:text-gold transition mb-2">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Team
           </Link>
           <h1 className="text-4xl font-bold text-white">Custom Roles</h1>
-          <p className="text-[#C8FF00]/70 mt-2">
+          <p className="text-gold/70 mt-2">
             Define granular permission roles and assign them to members, on top of their base team role
           </p>
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
         >
           <Plus className="w-5 h-5" />
           New Role
@@ -188,17 +188,17 @@ export default function PermissionRolesPage() {
       {loading ? (
         <div className="flex items-center justify-center p-12">
           <div className="text-center space-y-4">
-            <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-            <p className="text-[#C8FF00]/70">Loading roles...</p>
+            <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+            <p className="text-gold/70">Loading roles...</p>
           </div>
         </div>
       ) : roles.length === 0 ? (
-        <div className="p-12 text-center bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl">
-          <ShieldPlus className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
-          <p className="text-[#C8FF00]/70 mb-4">No custom roles yet</p>
+        <div className="p-12 text-center bg-obsidian-soft border border-gold/10 rounded-xl">
+          <ShieldPlus className="mx-auto mb-4 h-12 w-12 text-gold/30" />
+          <p className="text-gold/70 mb-4">No custom roles yet</p>
           <button
             onClick={openCreateModal}
-            className="px-4 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/30 transition"
+            className="px-4 py-2 bg-gold/20 text-gold rounded-lg font-medium hover:bg-gold/30 transition"
           >
             Create your first role
           </button>
@@ -210,18 +210,18 @@ export default function PermissionRolesPage() {
             return (
               <div
                 key={role.id}
-                className="p-4 bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl"
+                className="p-4 bg-obsidian-soft border border-gold/10 rounded-xl"
                 style={{ borderLeftColor: role.color, borderLeftWidth: 3 }}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <button
                       onClick={() => openEditModal(role)}
-                      className="text-left font-semibold text-white hover:text-[#C8FF00] transition"
+                      className="text-left font-semibold text-white hover:text-gold transition"
                     >
                       {role.name}
                     </button>
-                    {role.description ? <p className="text-xs text-[#C8FF00]/50 mt-0.5">{role.description}</p> : null}
+                    {role.description ? <p className="text-xs text-gold/50 mt-0.5">{role.description}</p> : null}
                   </div>
                   <button
                     onClick={() => handleDeleteRole(role.id, role.name)}
@@ -235,16 +235,16 @@ export default function PermissionRolesPage() {
                 {role.permissions.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {role.permissions.map((p) => (
-                      <span key={p} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#C8FF00]/10 text-[#C8FF00]">
+                      <span key={p} className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-gold/10 text-gold">
                         {p}
                       </span>
                     ))}
                   </div>
                 ) : null}
 
-                <div className="mt-4 border-t border-[#C8FF00]/10 pt-3 space-y-2">
+                <div className="mt-4 border-t border-gold/10 pt-3 space-y-2">
                   {roleAssignments.length === 0 ? (
-                    <p className="text-xs text-[#C8FF00]/40">Not assigned to anyone yet</p>
+                    <p className="text-xs text-gold/40">Not assigned to anyone yet</p>
                   ) : (
                     roleAssignments.map((a) => (
                       <div key={a.id} className="flex items-center justify-between text-sm">
@@ -265,7 +265,7 @@ export default function PermissionRolesPage() {
                       <select
                         value={memberToAssign}
                         onChange={(e) => setMemberToAssign(e.target.value)}
-                        className="flex-1 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-2 py-1.5 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                        className="flex-1 rounded-lg border border-gold/20 bg-obsidian px-2 py-1.5 text-sm text-white outline-hidden focus:border-gold"
                       >
                         <option value="">Select a member</option>
                         {members.map((m) => (
@@ -277,7 +277,7 @@ export default function PermissionRolesPage() {
                       <button
                         onClick={() => handleAssign(role.id)}
                         disabled={!memberToAssign || actioningId === role.id}
-                        className="rounded-lg bg-[#C8FF00] px-3 py-1.5 text-xs font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                        className="rounded-lg bg-crimson px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                       >
                         Add
                       </button>
@@ -288,7 +288,7 @@ export default function PermissionRolesPage() {
                         setAssigningRoleId(role.id);
                         setMemberToAssign('');
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF00] hover:text-[#C8FF00]/80 transition pt-1"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:text-gold/80 transition pt-1"
                     >
                       <UserPlus className="w-3.5 h-3.5" /> Assign member
                     </button>
@@ -304,9 +304,9 @@ export default function PermissionRolesPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+            <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6">
               <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                <ShieldPlus className="w-5 h-5 text-[#C8FF00]" />
+                <ShieldPlus className="w-5 h-5 text-gold" />
                 {editingId ? 'Edit role' : 'New role'}
               </h2>
               <form onSubmit={handleSave} className="space-y-3">
@@ -316,29 +316,29 @@ export default function PermissionRolesPage() {
                   placeholder="Role name (e.g. Billing Manager)"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <textarea
                   placeholder="Description (optional)"
                   rows={2}
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <input
                   type="text"
                   placeholder="Permissions, comma separated (e.g. invoices.view, invoices.send)"
                   value={form.permissions}
                   onChange={(e) => setForm((f) => ({ ...f, permissions: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <div>
-                  <label className="mb-1 block text-xs text-[#C8FF00]/70">Color</label>
+                  <label className="mb-1 block text-xs text-gold/70">Color</label>
                   <input
                     type="color"
                     value={form.color}
                     onChange={(e) => setForm((f) => ({ ...f, color: e.target.value }))}
-                    className="h-9 w-16 rounded-lg border border-[#C8FF00]/20 bg-[#07070A]"
+                    className="h-9 w-16 rounded-lg border border-gold/20 bg-obsidian"
                   />
                 </div>
                 <div className="flex gap-3 pt-2">
@@ -348,14 +348,14 @@ export default function PermissionRolesPage() {
                       setShowModal(false);
                       setEditingId(null);
                     }}
-                    className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                    className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                    className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                   >
                     {saving ? 'Saving…' : editingId ? 'Save changes' : 'Create'}
                   </button>

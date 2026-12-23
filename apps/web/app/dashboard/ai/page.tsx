@@ -61,7 +61,7 @@ function renderMessageContent(content: string): React.ReactNode {
   return parts.map((part, index) => {
     if (/^\/dashboard\/builder\//.test(part)) {
       return (
-        <Link key={index} href={part} className="underline decoration-dotted underline-offset-2 text-[#C8FF00] hover:text-[#C8FF00]/80">
+        <Link key={index} href={part} className="underline decoration-dotted underline-offset-2 text-gold hover:text-gold/80">
           {part}
         </Link>
       );
@@ -73,7 +73,7 @@ function renderMessageContent(content: string): React.ReactNode {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-dotted underline-offset-2 text-[#C8FF00] hover:text-[#C8FF00]/80"
+          className="underline decoration-dotted underline-offset-2 text-gold hover:text-gold/80"
         >
           {part}
         </a>
@@ -211,10 +211,10 @@ export default function AIPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles className="h-4 w-4" /> Empire AI — your unfair advantage
             </div>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -227,12 +227,12 @@ export default function AIPage() {
             </p>
             <Link
               href="/dashboard/ai/memory"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-[#C8FF00] hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm text-gold hover:underline"
             >
               Business memory →
             </Link>
           </div>
-          <div className="rounded-3xl border border-[#C8FF00]/10 bg-[#11151E]/90 p-4 text-sm text-[#F8F9FA]/70">
+          <div className="rounded-3xl border border-gold/10 bg-obsidian-panel/90 p-4 text-sm text-[#F8F9FA]/70">
             <p className="font-semibold text-white">Speaking with: {activeAgent.label}</p>
             <p className="mt-2">{activeAgent.focus}</p>
           </div>
@@ -254,7 +254,7 @@ export default function AIPage() {
         >
           <div
             ref={scrollRef}
-            className="max-h-[480px] min-h-[260px] space-y-4 overflow-y-auto rounded-[1.4rem] border border-[#C8FF00]/10 bg-[#07070A] p-4"
+            className="max-h-[480px] min-h-[260px] space-y-4 overflow-y-auto rounded-[1.4rem] border border-gold/10 bg-obsidian p-4"
           >
             {messages.length === 0 && (
               <div className="flex h-full min-h-[220px] flex-col items-center justify-center gap-4 text-center">
@@ -267,7 +267,7 @@ export default function AIPage() {
                     <button
                       key={item}
                       onClick={() => sendMessage(item)}
-                      className="rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-4 py-2 text-xs text-[#F8F9FA]/70 transition hover:border-[#C8FF00]/40 hover:text-white sm:text-sm"
+                      className="rounded-full border border-gold/10 bg-obsidian-panel px-4 py-2 text-xs text-[#F8F9FA]/70 transition hover:border-gold/40 hover:text-white sm:text-sm"
                     >
                       {item}
                     </button>
@@ -282,22 +282,22 @@ export default function AIPage() {
                 className={`flex gap-3 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {message.role === 'assistant' && (
-                  <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-[#C8FF00]/15 text-[#C8FF00]">
+                  <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-gold/15 text-gold">
                     <Sparkles className="h-4 w-4" />
                   </div>
                 )}
                 <div
                   className={`max-w-[85%] whitespace-pre-wrap rounded-[1.2rem] px-4 py-3 text-sm leading-7 ${
                     message.role === 'user'
-                      ? 'bg-[#C8FF00]/15 text-white'
-                      : 'border border-[#C8FF00]/10 bg-[#11151E] text-[#F8F9FA]/85'
+                      ? 'bg-gold/15 text-white'
+                      : 'border border-gold/10 bg-obsidian-panel text-[#F8F9FA]/85'
                   }`}
                 >
                   {message.content ? (
                     renderMessageContent(message.content)
                   ) : (
                     <span className="inline-flex items-center gap-2 text-[#F8F9FA]/50">
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-[#C8FF00]" />
+                      <span className="h-2 w-2 animate-pulse rounded-full bg-gold" />
                       Thinking…
                     </span>
                   )}
@@ -307,7 +307,7 @@ export default function AIPage() {
                         handleSave(index, messages[index - 1]?.content ?? '', message.content)
                       }
                       disabled={savedIndexes.has(index) || savingIndex === index}
-                      className="mt-2 flex items-center gap-1.5 text-xs text-[#F8F9FA]/40 transition hover:text-[#C8FF00] disabled:cursor-default disabled:text-[#C8FF00]"
+                      className="mt-2 flex items-center gap-1.5 text-xs text-[#F8F9FA]/40 transition hover:text-gold disabled:cursor-default disabled:text-gold"
                     >
                       {savedIndexes.has(index) ? (
                         <>
@@ -346,7 +346,7 @@ export default function AIPage() {
               onKeyDown={handleKeyDown}
               placeholder={`Ask the ${activeAgent.label.toLowerCase()} to draft a launch, investor update, campaign plan or automation sequence…`}
               rows={3}
-              className="w-full rounded-[1.4rem] border border-[#C8FF00]/10 bg-[#07070A] p-4 text-sm text-white outline-hidden ring-0 transition focus:border-[#C8FF00]"
+              className="w-full rounded-[1.4rem] border border-gold/10 bg-obsidian p-4 text-sm text-white outline-hidden ring-0 transition focus:border-gold"
             />
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {messages.length > 0 && (
@@ -357,7 +357,7 @@ export default function AIPage() {
                     setError(null);
                     setSavedIndexes(new Set());
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-4 py-2 text-xs text-[#F8F9FA]/60 transition hover:border-[#C8FF00]/40 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/10 bg-obsidian-panel px-4 py-2 text-xs text-[#F8F9FA]/60 transition hover:border-gold/40 hover:text-white"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> New conversation
                 </button>
@@ -366,7 +366,7 @@ export default function AIPage() {
               {streaming ? (
                 <button
                   onClick={stopStreaming}
-                  className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/40 bg-[#11151E] px-5 py-2.5 text-sm font-semibold text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+                  className="ml-auto inline-flex items-center gap-2 rounded-full border border-gold/40 bg-obsidian-panel px-5 py-2.5 text-sm font-semibold text-gold transition hover:bg-gold/10"
                 >
                   <Square className="h-4 w-4" /> Stop
                 </button>
@@ -374,7 +374,7 @@ export default function AIPage() {
                 <button
                   onClick={() => sendMessage()}
                   disabled={!input.trim()}
-                  className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-5 py-2.5 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="ml-auto inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" /> Send
                 </button>
@@ -394,15 +394,15 @@ export default function AIPage() {
                   key={agent.id}
                   className={`w-full rounded-[1.4rem] border p-4 text-left transition ${
                     selected
-                      ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10'
-                      : 'border-[#C8FF00]/10 bg-[#11151E] hover:border-[#C8FF00]/30'
+                      ? 'border-gold/60 bg-gold/10'
+                      : 'border-gold/10 bg-obsidian-panel hover:border-gold/30'
                   } ${disabled ? 'opacity-50' : ''}`}
                 >
                   <button onClick={() => setSelectedAgent(agent.id)} className="w-full text-left">
                     <div className="flex items-center gap-3">
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
-                          selected ? 'bg-[#C8FF00]/20 text-[#C8FF00]' : 'bg-white/5 text-[#F8F9FA]/60'
+                          selected ? 'bg-gold/20 text-gold' : 'bg-white/5 text-[#F8F9FA]/60'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -412,7 +412,7 @@ export default function AIPage() {
                         <p className="text-xs uppercase tracking-[0.2em] text-[#F8F9FA]/40">{agent.role}</p>
                       </div>
                       {selected && (
-                        <span className="ml-auto rounded-full bg-[#C8FF00]/20 px-3 py-1 text-xs font-semibold text-[#C8FF00]">
+                        <span className="ml-auto rounded-full bg-gold/20 px-3 py-1 text-xs font-semibold text-gold">
                           Active
                         </span>
                       )}
@@ -423,7 +423,7 @@ export default function AIPage() {
                     {disabled && <span className="text-xs font-medium text-amber-400">Disabled for this business</span>}
                     <button
                       onClick={() => setSettingsFor(agent.id)}
-                      className="ml-auto inline-flex items-center gap-1 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-3 py-1 text-xs text-[#F8F9FA]/50 transition hover:border-[#C8FF00]/40 hover:text-white"
+                      className="ml-auto inline-flex items-center gap-1 rounded-full border border-gold/10 bg-obsidian px-3 py-1 text-xs text-[#F8F9FA]/50 transition hover:border-gold/40 hover:text-white"
                     >
                       <Settings className="h-3 w-3" /> Configure
                     </button>
@@ -487,7 +487,7 @@ function AgentSettingsModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
       <div
-        className="w-full max-w-lg rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6"
+        className="w-full max-w-lg rounded-[1.6rem] border border-gold/10 bg-obsidian-soft p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 className="text-lg font-semibold text-white">{agent.label} settings</h2>
@@ -499,7 +499,7 @@ function AgentSettingsModal({
           onClick={() => setIsEnabled((v) => !v)}
           className={`mt-5 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
             isEnabled
-              ? 'border-[#C8FF00]/40 bg-[#C8FF00]/10 text-[#C8FF00]'
+              ? 'border-gold/40 bg-gold/10 text-gold'
               : 'border-white/10 bg-white/5 text-[#F8F9FA]/60'
           }`}
         >
@@ -513,7 +513,7 @@ function AgentSettingsModal({
             onChange={(event) => setCustomInstructions(event.target.value)}
             rows={4}
             placeholder="e.g. Always mention our 30-day return policy."
-            className="mt-2 w-full rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#07070A] p-3 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+            className="mt-2 w-full rounded-[1.2rem] border border-gold/10 bg-obsidian p-3 text-sm text-white outline-hidden focus:border-gold"
           />
         </label>
 
@@ -522,14 +522,14 @@ function AgentSettingsModal({
         <div className="mt-6 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-4 py-2 text-sm text-[#F8F9FA]/70 hover:text-white"
+            className="rounded-full border border-gold/10 bg-obsidian-panel px-4 py-2 text-sm text-[#F8F9FA]/70 hover:text-white"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-full bg-[#C8FF00] px-5 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+            className="rounded-full bg-crimson px-5 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

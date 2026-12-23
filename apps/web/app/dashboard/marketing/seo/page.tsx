@@ -63,19 +63,19 @@ export default function SEOPage() {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="Page topic or URL purpose"
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
             rows={3}
             placeholder="Paste existing content (optional) for more accurate suggestions"
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           <button
             type="submit"
             disabled={generatingMeta}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Search className={`h-4 w-4 ${generatingMeta ? 'animate-pulse' : ''}`} />
             {generatingMeta ? 'Analyzing…' : 'Generate'}
@@ -97,7 +97,7 @@ export default function SEOPage() {
               <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#F8F9FA]/50">Keywords</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
                 {meta.keywords.map((k, i) => (
-                  <span key={i} className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-2.5 py-1 text-xs text-[#C8FF00]">
+                  <span key={i} className="rounded-full border border-gold/20 bg-gold/10 px-2.5 py-1 text-xs text-gold">
                     {k}
                   </span>
                 ))}
@@ -120,7 +120,7 @@ export default function SEOPage() {
           type="button"
           onClick={handleAnalyzeGaps}
           disabled={analyzingGaps}
-          className="inline-flex items-center gap-2 rounded-2xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-2xl border border-gold/30 bg-gold/10 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
         >
           <TrendingUp className={`h-4 w-4 ${analyzingGaps ? 'animate-pulse' : ''}`} />
           {analyzingGaps ? 'Analyzing…' : 'Analyze content gaps'}
@@ -133,10 +133,10 @@ export default function SEOPage() {
 
             {gaps.wellCovered.length > 0 ? (
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#10B981]">Well covered</p>
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-emerald">Well covered</p>
                 <div className="mt-1.5 flex flex-wrap gap-2">
                   {gaps.wellCovered.map((item, i) => (
-                    <span key={i} className="rounded-full border border-[#10B981]/20 bg-[#10B981]/10 px-2.5 py-1 text-xs text-[#10B981]">
+                    <span key={i} className="rounded-full border border-emerald/20 bg-emerald/10 px-2.5 py-1 text-xs text-emerald">
                       {item}
                     </span>
                   ))}
@@ -149,8 +149,8 @@ export default function SEOPage() {
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#F8F9FA]/50">Gaps</p>
                 <div className="mt-1.5 space-y-2">
                   {gaps.gaps.map((g, i) => (
-                    <div key={i} className="rounded-xl bg-[#11151E] px-4 py-2.5">
-                      <p className="text-xs font-semibold text-[#C8FF00]">{g.pillar}</p>
+                    <div key={i} className="rounded-xl bg-obsidian-panel px-4 py-2.5">
+                      <p className="text-xs font-semibold text-gold">{g.pillar}</p>
                       <p className="mt-1 text-sm text-[#F8F9FA]/70">{g.suggestion}</p>
                     </div>
                   ))}

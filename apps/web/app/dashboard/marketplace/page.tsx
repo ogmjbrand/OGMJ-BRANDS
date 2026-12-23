@@ -24,9 +24,9 @@ function formatMoney(amount: number, currency: string) {
 function ListingCard({ listing, onOrder }: { listing: MarketplaceListing; onOrder: (listing: MarketplaceListing) => void }) {
   const price = listing.sale_price ?? listing.price;
   return (
-    <div className="flex flex-col rounded-3xl border border-white/10 bg-[#0E1116]/90 p-5">
+    <div className="flex flex-col rounded-3xl border border-white/10 bg-obsidian-soft/90 p-5">
       {listing.is_featured ? (
-        <span className="mb-3 inline-flex w-fit items-center rounded-full border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C8FF00]">
+        <span className="mb-3 inline-flex w-fit items-center rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">
           Featured
         </span>
       ) : null}
@@ -53,7 +53,7 @@ function ListingCard({ listing, onOrder }: { listing: MarketplaceListing; onOrde
         <button
           type="button"
           onClick={() => onOrder(listing)}
-          className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+          className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
         >
           <ShoppingBag className="h-4 w-4" />
           Order
@@ -97,7 +97,7 @@ function OrderModal({
     <Portal>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4" onClick={onClose}>
       <div
-        className="w-full max-w-md rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6"
+        className="w-full max-w-md rounded-[1.75rem] border border-gold/10 bg-obsidian-soft p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between">
@@ -118,13 +118,13 @@ function OrderModal({
             onChange={(e) => setRequirements(e.target.value)}
             rows={4}
             placeholder="Tell OGMJ anything relevant before we start…"
-            className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+            className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
           />
           {error ? <p className="text-xs text-red-400">{error}</p> : null}
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             {submitting ? 'Placing order…' : 'Confirm order'}
           </button>
@@ -183,7 +183,7 @@ function OrderMessagesModal({ order, onClose }: { order: MarketplaceOrder; onClo
     <Portal>
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4" onClick={onClose}>
         <div
-          className="flex h-[32rem] w-full max-w-lg flex-col rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6"
+          className="flex h-[32rem] w-full max-w-lg flex-col rounded-[1.75rem] border border-gold/10 bg-obsidian-soft p-6"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between">
@@ -196,7 +196,7 @@ function OrderMessagesModal({ order, onClose }: { order: MarketplaceOrder; onClo
             </button>
           </div>
 
-          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-[#07070A] p-3">
+          <div className="mt-4 flex-1 space-y-3 overflow-y-auto rounded-xl bg-obsidian p-3">
             {loading ? (
               <p className="text-sm text-[#F8F9FA]/50">Loading...</p>
             ) : messages.length === 0 ? (
@@ -211,8 +211,8 @@ function OrderMessagesModal({ order, onClose }: { order: MarketplaceOrder; onClo
                         m.is_system
                           ? 'bg-white/5 text-[#F8F9FA]/50 italic'
                           : isMine
-                          ? 'bg-[#C8FF00] text-black'
-                          : 'bg-[#11151E] text-white'
+                          ? 'bg-crimson text-white'
+                          : 'bg-obsidian-panel text-white'
                       }`}
                     >
                       <p>{m.message}</p>
@@ -234,12 +234,12 @@ function OrderMessagesModal({ order, onClose }: { order: MarketplaceOrder; onClo
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Message about this order..."
-              className="flex-1 rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="flex-1 rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <button
               type="submit"
               disabled={sending || !draft.trim()}
-              className="flex items-center justify-center rounded-xl bg-[#C8FF00] px-3 py-2 text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="flex items-center justify-center rounded-xl bg-crimson px-3 py-2 text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -289,7 +289,7 @@ export default function MarketplacePage() {
       </div>
 
       {message ? (
-        <div className="rounded-2xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-3 text-sm text-[#10B981]">{message}</div>
+        <div className="rounded-2xl border border-emerald/30 bg-emerald/10 px-4 py-3 text-sm text-emerald">{message}</div>
       ) : null}
 
       {loading ? (
@@ -315,7 +315,7 @@ export default function MarketplacePage() {
                     type="button"
                     key={order.id}
                     onClick={() => setSelectedOrder(order)}
-                    className="flex w-full items-center justify-between rounded-xl bg-[#11151E] px-4 py-3 text-left text-sm transition hover:bg-[#161B26]"
+                    className="flex w-full items-center justify-between rounded-xl bg-obsidian-panel px-4 py-3 text-left text-sm transition hover:bg-[#161B26]"
                   >
                     <div className="flex items-center gap-3">
                       <MessageSquare className="h-4 w-4 text-[#F8F9FA]/30" />

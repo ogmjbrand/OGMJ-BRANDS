@@ -34,7 +34,7 @@ export default function PreviewPage({ params }: { params: { websiteId: string; p
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="sticky top-0 z-50 flex h-10 items-center gap-2 bg-[#07070A] px-3 text-xs text-[#E5E5E5]">
+      <div className="sticky top-0 z-50 flex h-10 items-center gap-2 bg-obsidian px-3 text-xs text-[#E5E5E5]">
         <Link href={`/dashboard/builder/${params.websiteId}/${params.pageId}`} className="flex items-center gap-1.5 hover:text-[#D4AF37]">
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to editor

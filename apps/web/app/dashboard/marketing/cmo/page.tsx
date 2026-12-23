@@ -39,7 +39,7 @@ export default function CMOPage() {
           type="button"
           onClick={handleGenerate}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
         >
           <Sparkles className={`h-4 w-4 ${loading ? 'animate-pulse' : ''}`} />
           {loading ? 'Briefing…' : briefing ? 'Regenerate' : 'Generate briefing'}
@@ -72,7 +72,7 @@ export default function CMOPage() {
                 <ul className="space-y-2">
                   {briefing.wins.map((w, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#F8F9FA]/80">
-                      <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]" />
+                      <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
                       {w}
                     </li>
                   ))}
@@ -103,7 +103,7 @@ export default function CMOPage() {
               <ol className="space-y-2">
                 {briefing.priorities.map((p, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-[#F8F9FA]/80">
-                    <Target className="mt-0.5 h-4 w-4 shrink-0 text-[#C8FF00]" />
+                    <Target className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                     {p}
                   </li>
                 ))}

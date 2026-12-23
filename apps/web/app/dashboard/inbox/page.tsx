@@ -80,9 +80,9 @@ export default function InboxPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
             <Sparkles className="h-4 w-4" /> Team communication
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Keep collaboration elegant, fast and always in context.</h1>
@@ -91,26 +91,26 @@ export default function InboxPage() {
       </div>
 
       <div className="grid h-[calc(100vh-260px)] gap-6 xl:grid-cols-[0.95fr_1.6fr]">
-        <div className="flex flex-col rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116]/90">
-          <div className="flex items-center justify-between border-b border-[#C8FF00]/10 p-4">
+        <div className="flex flex-col rounded-[1.6rem] border border-gold/10 bg-obsidian-soft/90">
+          <div className="flex items-center justify-between border-b border-gold/10 p-4">
             <h2 className="font-semibold text-white">Conversations</h2>
-            <button onClick={handleNewConversation} className="rounded-full bg-[#C8FF00]/10 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/20">
+            <button onClick={handleNewConversation} className="rounded-full bg-gold/10 p-2 text-gold transition hover:bg-gold/20">
               <Plus className="h-4 w-4" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto">
             {conversations.length === 0 ? (
               <div className="p-4 text-center text-[#F8F9FA]/60">
-                <MessageCircle className="mx-auto mb-2 h-8 w-8 text-[#C8FF00]/30" />
+                <MessageCircle className="mx-auto mb-2 h-8 w-8 text-gold/30" />
                 <p className="text-sm">No conversations yet</p>
               </div>
             ) : (
               conversations.map((conv) => (
-                <div key={conv.id} onClick={() => setSelectedConversation(conv)} className={`cursor-pointer border-b border-[#C8FF00]/5 p-4 transition ${selectedConversation?.id === conv.id ? 'bg-[#C8FF00]/10 border-l-2 border-l-[#C8FF00]' : 'hover:bg-[#C8FF00]/5'}`}>
+                <div key={conv.id} onClick={() => setSelectedConversation(conv)} className={`cursor-pointer border-b border-gold/5 p-4 transition ${selectedConversation?.id === conv.id ? 'bg-gold/10 border-l-2 border-l-gold' : 'hover:bg-gold/5'}`}>
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate font-semibold text-white">{conv.title}</p>
                     {!!unreadByConversation[conv.id] && (
-                      <span className="shrink-0 rounded-full bg-[#C8FF00] px-2 py-0.5 text-[11px] font-semibold text-[#07070A]">
+                      <span className="shrink-0 rounded-full bg-crimson px-2 py-0.5 text-[11px] font-semibold text-white">
                         {unreadByConversation[conv.id]}
                       </span>
                     )}
@@ -122,10 +122,10 @@ export default function InboxPage() {
           </div>
         </div>
 
-        <div className="flex flex-col rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116]/90">
+        <div className="flex flex-col rounded-[1.6rem] border border-gold/10 bg-obsidian-soft/90">
           {selectedConversation ? (
             <>
-              <div className="flex items-center justify-between border-b border-[#C8FF00]/10 p-4">
+              <div className="flex items-center justify-between border-b border-gold/10 p-4">
                 <div>
                   <h2 className="font-semibold text-white">{selectedConversation.title}</h2>
                   <p className="mt-1 text-xs text-[#F8F9FA]/60">{new Date(selectedConversation.updated_at).toLocaleString()}</p>
@@ -133,14 +133,14 @@ export default function InboxPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => myParticipant && setMuted(selectedConversation.id, !myParticipant.is_muted)}
-                    className="rounded-full bg-[#C8FF00]/10 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                    className="rounded-full bg-gold/10 p-2 text-gold transition hover:bg-gold/20"
                     title={myParticipant?.is_muted ? 'Unmute' : 'Mute'}
                   >
                     {myParticipant?.is_muted ? <BellOff className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
                   </button>
                   <button
                     onClick={() => setShowParticipants((v) => !v)}
-                    className="rounded-full bg-[#C8FF00]/10 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                    className="rounded-full bg-gold/10 p-2 text-gold transition hover:bg-gold/20"
                     title="Participants"
                   >
                     <UserPlus className="h-4 w-4" />
@@ -149,13 +149,13 @@ export default function InboxPage() {
               </div>
 
               {showParticipants && (
-                <div className="space-y-3 border-b border-[#C8FF00]/10 bg-[#07070A]/60 p-4">
+                <div className="space-y-3 border-b border-gold/10 bg-obsidian/60 p-4">
                   <div className="space-y-2">
                     {participants.map((p) => (
-                      <div key={p.user_id} className="flex items-center justify-between gap-2 rounded-[0.9rem] border border-[#C8FF00]/10 bg-[#11151E] px-3 py-2">
+                      <div key={p.user_id} className="flex items-center justify-between gap-2 rounded-[0.9rem] border border-gold/10 bg-obsidian-panel px-3 py-2">
                         <span className="truncate text-sm text-white">
                           {(p as any).profile?.name || (p as any).profile?.email || p.user_id}
-                          <span className="ml-2 text-xs text-[#C8FF00]/70">{p.role}</span>
+                          <span className="ml-2 text-xs text-gold/70">{p.role}</span>
                         </span>
                         <button
                           onClick={() => removeParticipant(selectedConversation.id, p.user_id)}
@@ -172,7 +172,7 @@ export default function InboxPage() {
                       <select
                         value={newParticipantUserId}
                         onChange={(e) => setNewParticipantUserId(e.target.value)}
-                        className="flex-1 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden"
+                        className="flex-1 rounded-full border border-gold/10 bg-obsidian px-3 py-2 text-sm text-white outline-hidden"
                       >
                         <option value="">Add a team member...</option>
                         {availableTeamMembers.map((m) => (
@@ -184,7 +184,7 @@ export default function InboxPage() {
                       <button
                         onClick={handleAddParticipant}
                         disabled={!newParticipantUserId}
-                        className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+                        className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                       >
                         Add
                       </button>
@@ -195,24 +195,24 @@ export default function InboxPage() {
               <div className="flex-1 space-y-4 overflow-y-auto p-4">
                 {messages.length === 0 ? (
                   <div className="py-8 text-center text-[#F8F9FA]/60">
-                    <MessageCircle className="mx-auto mb-2 h-8 w-8 text-[#C8FF00]/30" />
+                    <MessageCircle className="mx-auto mb-2 h-8 w-8 text-gold/30" />
                     <p>No messages yet</p>
                   </div>
                 ) : (
                   messages.map((msg) => (
                     <div key={msg.id} className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-[#C8FF00]">{msg.sender?.name || 'Unknown'}</span>
+                        <span className="text-sm font-semibold text-gold">{msg.sender?.name || 'Unknown'}</span>
                         <span className="text-xs text-[#F8F9FA]/50">{new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                       </div>
-                      <div className="rounded-[1.1rem] border border-[#C8FF00]/20 bg-[#C8FF00]/10 p-3 text-white wrap-break-word">{msg.content}</div>
+                      <div className="rounded-[1.1rem] border border-gold/20 bg-gold/10 p-3 text-white wrap-break-word">{msg.content}</div>
                     </div>
                   ))
                 )}
               </div>
-              <div className="flex gap-2 border-t border-[#C8FF00]/10 p-4">
-                <input type="text" placeholder="Type a message..." value={messageInput} onChange={(e) => setMessageInput(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()} className="flex-1 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-4 py-2 text-white outline-hidden placeholder:text-[#F8F9FA]/40" />
-                <button onClick={handleSendMessage} className="rounded-full bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90">
+              <div className="flex gap-2 border-t border-gold/10 p-4">
+                <input type="text" placeholder="Type a message..." value={messageInput} onChange={(e) => setMessageInput(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()} className="flex-1 rounded-full border border-gold/10 bg-obsidian px-4 py-2 text-white outline-hidden placeholder:text-[#F8F9FA]/40" />
+                <button onClick={handleSendMessage} className="rounded-full bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500">
                   <Send className="h-4 w-4" />
                 </button>
               </div>
@@ -220,7 +220,7 @@ export default function InboxPage() {
           ) : (
             <div className="flex h-full items-center justify-center text-center text-[#F8F9FA]/60">
               <div>
-                <MessageCircle className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
+                <MessageCircle className="mx-auto mb-4 h-12 w-12 text-gold/30" />
                 <p>Select a conversation to start messaging</p>
               </div>
             </div>

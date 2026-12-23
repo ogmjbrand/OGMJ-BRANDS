@@ -103,8 +103,8 @@ export default function AnalyticsPage() {
     return (
       <div className="flex items-center justify-center p-12">
         <div className="space-y-4 text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#C8FF00]/20 border-t-[#C8FF00]" />
-          <p className="text-[#C8FF00]/70">Loading analytics...</p>
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-gold/20 border-t-gold" />
+          <p className="text-gold/70">Loading analytics...</p>
         </div>
       </div>
     );
@@ -118,7 +118,7 @@ export default function AnalyticsPage() {
           <p className="text-red-400">{error}</p>
           <button
             onClick={loadAnalytics}
-            className="rounded-full bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+            className="rounded-full bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500"
           >
             Try again
           </button>
@@ -183,15 +183,15 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles className="h-4 w-4" /> Intelligence overview
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Analytics that read like a boardroom briefing.</h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#F8F9FA]/70">Track performance, monitor momentum and translate data into your next growth move.</p>
-            <Link href="/dashboard/analytics/custom-events" className="mt-3 inline-flex items-center gap-1 text-sm text-[#C8FF00] hover:underline">
+            <Link href="/dashboard/analytics/custom-events" className="mt-3 inline-flex items-center gap-1 text-sm text-gold hover:underline">
               <Activity className="h-3.5 w-3.5" /> Custom events log
             </Link>
           </div>
@@ -202,8 +202,8 @@ export default function AnalyticsPage() {
                 onClick={() => setTimeframe(period)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   timeframe === period
-                    ? 'bg-[#C8FF00] text-[#07070A]'
-                    : 'bg-[#C8FF00]/10 text-[#C8FF00] hover:bg-[#C8FF00]/20'
+                    ? 'bg-crimson text-white'
+                    : 'bg-crimson/10 text-gold hover:bg-crimson/20'
                 }`}
               >
                 {period}
@@ -225,17 +225,17 @@ export default function AnalyticsPage() {
             <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(200, 255, 0,0.16)" />
-                  <XAxis dataKey="name" stroke="#C8FF00/60" />
-                  <YAxis stroke="#C8FF00/60" />
-                  <Tooltip contentStyle={{ backgroundColor: '#0E1116', border: '1px solid rgba(200, 255, 0,0.3)' }} labelStyle={{ color: '#C8FF00' }} />
-                  <Line type="monotone" dataKey="revenue" stroke="#C8FF00" strokeWidth={3} dot={{ r: 3, fill: '#C8FF00' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(225,184,84,0.16)" />
+                  <XAxis dataKey="name" stroke="#E1B854/60" />
+                  <YAxis stroke="#E1B854/60" />
+                  <Tooltip contentStyle={{ backgroundColor: '#0E100F', border: '1px solid rgba(225,184,84,0.3)' }} labelStyle={{ color: '#E1B854' }} />
+                  <Line type="monotone" dataKey="revenue" stroke="#E1B854" strokeWidth={3} dot={{ r: 3, fill: '#E1B854' }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           ) : (
             <div className="flex h-[280px] items-center justify-center">
-              <p className="text-sm text-[#C8FF00]/60">No revenue data for this period yet.</p>
+              <p className="text-sm text-gold/60">No revenue data for this period yet.</p>
             </div>
           )}
         </SectionPanel>
@@ -260,14 +260,14 @@ export default function AnalyticsPage() {
                 <div key={item.stage} className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium text-white">{item.stage}</span>
-                    <span className="text-[#C8FF00]">{item.count} deals</span>
+                    <span className="text-gold">{item.count} deals</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-[#07070A]">
-                    <div className={`h-full rounded-full bg-[#C8FF00] ${widthClass}`} />
+                  <div className="h-2 overflow-hidden rounded-full bg-obsidian">
+                    <div className={`h-full rounded-full bg-gold ${widthClass}`} />
                   </div>
                 </div>
               );
-            }) : <p className="text-sm text-[#C8FF00]/60">No pipeline data is available yet.</p>}
+            }) : <p className="text-sm text-gold/60">No pipeline data is available yet.</p>}
           </div>
         </SectionPanel>
       </div>
@@ -276,17 +276,17 @@ export default function AnalyticsPage() {
         <SectionPanel title="Recent contacts" subtitle="Who is moving through your funnel right now">
           <div className="space-y-3">
             {topContacts.length > 0 ? topContacts.map((contact: any, index: number) => (
-              <div key={`${contact.email ?? 'contact'}-${index}`} className="flex items-center justify-between rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+              <div key={`${contact.email ?? 'contact'}-${index}`} className="flex items-center justify-between rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                 <div>
                   <p className="text-sm font-semibold text-white">{contact.first_name ?? 'New'} {contact.last_name ?? 'contact'}</p>
-                  <p className="mt-1 text-xs text-[#C8FF00]/60">{contact.status ?? 'Active'}</p>
+                  <p className="mt-1 text-xs text-gold/60">{contact.status ?? 'Active'}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-medium text-[#C8FF00]">{contact.email ?? '—'}</p>
+                  <p className="text-sm font-medium text-gold">{contact.email ?? '—'}</p>
                   <p className="mt-1 text-xs text-[#F8F9FA]/50">Priority lead</p>
                 </div>
               </div>
-            )) : <p className="text-sm text-[#C8FF00]/60">No recent contacts have been captured yet.</p>}
+            )) : <p className="text-sm text-gold/60">No recent contacts have been captured yet.</p>}
           </div>
         </SectionPanel>
 
@@ -294,29 +294,29 @@ export default function AnalyticsPage() {
           <div className="space-y-3">
             {revenueData && (revenueData.bySource.transactions > 0 || revenueData.bySource.deals > 0) ? (
               <>
-                <div className="flex items-center justify-between rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                <div className="flex items-center justify-between rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                   <div>
                     <p className="text-sm font-semibold text-white">Payments &amp; subscriptions</p>
                     <p className="mt-1 text-sm text-[#F8F9FA]/60">Completed transactions this period</p>
                   </div>
-                  <div className="flex items-center gap-2 text-[#C8FF00]">
+                  <div className="flex items-center gap-2 text-gold">
                     <Activity className="h-4 w-4" />
                     <span className="text-sm font-semibold">${Number(revenueData.bySource.transactions).toLocaleString()}</span>
                   </div>
                 </div>
-                <div className="flex items-center justify-between rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                <div className="flex items-center justify-between rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                   <div>
                     <p className="text-sm font-semibold text-white">Won deals</p>
                     <p className="mt-1 text-sm text-[#F8F9FA]/60">Closed CRM opportunities this period</p>
                   </div>
-                  <div className="flex items-center gap-2 text-[#C8FF00]">
+                  <div className="flex items-center gap-2 text-gold">
                     <Activity className="h-4 w-4" />
                     <span className="text-sm font-semibold">${Number(revenueData.bySource.deals).toLocaleString()}</span>
                   </div>
                 </div>
               </>
             ) : (
-              <p className="text-sm text-[#C8FF00]/60">No revenue recorded for this period yet.</p>
+              <p className="text-sm text-gold/60">No revenue recorded for this period yet.</p>
             )}
           </div>
         </SectionPanel>

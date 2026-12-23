@@ -110,7 +110,7 @@ export default function MediaLibraryPage() {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+          className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
         >
           <Plus className="h-4 w-4" />
           Add by URL
@@ -125,12 +125,12 @@ export default function MediaLibraryPage() {
           placeholder="Search by name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+          className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
         />
         <select
           value={folderFilter}
           onChange={(e) => setFolderFilter(e.target.value)}
-          className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+          className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
         >
           <option value="">All folders</option>
           {folders.map((f) => (
@@ -147,15 +147,15 @@ export default function MediaLibraryPage() {
           Loading…
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-[1.75rem] border border-white/10 bg-[#0E1116]/90 p-10 text-center">
+        <div className="rounded-[1.75rem] border border-white/10 bg-obsidian-soft/90 p-10 text-center">
           <ImageIcon className="mx-auto h-8 w-8 text-[#F8F9FA]/30" />
           <p className="mt-3 text-sm text-[#F8F9FA]/50">No media yet. Add an asset by URL to get started.</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
-            <div key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0E1116]/90">
-              <div className="flex h-32 items-center justify-center bg-[#11151E]">
+            <div key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-obsidian-soft/90">
+              <div className="flex h-32 items-center justify-center bg-obsidian-panel">
                 {isImage(item) ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={item.file_url} alt={item.alt_text || item.name} className="h-full w-full object-cover" />
@@ -170,27 +170,27 @@ export default function MediaLibraryPage() {
                       type="text"
                       value={editForm.name}
                       onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                      className="w-full rounded-lg border border-white/10 bg-[#11151E] px-2 py-1 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                      className="w-full rounded-lg border border-white/10 bg-obsidian-panel px-2 py-1 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                     />
                     <input
                       type="text"
                       placeholder="Folder"
                       value={editForm.folder}
                       onChange={(e) => setEditForm((f) => ({ ...f, folder: e.target.value }))}
-                      className="w-full rounded-lg border border-white/10 bg-[#11151E] px-2 py-1 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                      className="w-full rounded-lg border border-white/10 bg-obsidian-panel px-2 py-1 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                     />
                     <input
                       type="text"
                       placeholder="Alt text"
                       value={editForm.altText}
                       onChange={(e) => setEditForm((f) => ({ ...f, altText: e.target.value }))}
-                      className="w-full rounded-lg border border-white/10 bg-[#11151E] px-2 py-1 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                      className="w-full rounded-lg border border-white/10 bg-obsidian-panel px-2 py-1 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                     />
                     <div className="flex gap-2">
                       <button
                         type="button"
                         onClick={handleSaveEdit}
-                        className="flex-1 rounded-lg bg-[#C8FF00] py-1 text-xs font-semibold text-black"
+                        className="flex-1 rounded-lg bg-crimson py-1 text-xs font-semibold text-white"
                       >
                         Save
                       </button>
@@ -238,7 +238,7 @@ export default function MediaLibraryPage() {
 
       {showAddModal ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-[1.75rem] border border-white/10 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md rounded-[1.75rem] border border-white/10 bg-obsidian-soft p-6">
             <h2 className="text-lg font-semibold text-white">Add media by URL</h2>
             <form onSubmit={handleAdd} className="mt-4 space-y-3">
               <input
@@ -247,7 +247,7 @@ export default function MediaLibraryPage() {
                 placeholder="Name"
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="url"
@@ -255,27 +255,27 @@ export default function MediaLibraryPage() {
                 placeholder="https://… file URL"
                 value={form.fileUrl}
                 onChange={(e) => setForm((f) => ({ ...f, fileUrl: e.target.value }))}
-                className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="text"
                 placeholder="Folder (default: general)"
                 value={form.folder}
                 onChange={(e) => setForm((f) => ({ ...f, folder: e.target.value }))}
-                className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <input
                 type="text"
                 placeholder="Alt text (optional)"
                 value={form.altText}
                 onChange={(e) => setForm((f) => ({ ...f, altText: e.target.value }))}
-                className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
               <div className="flex gap-3 pt-2">
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+                  className="flex-1 rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                 >
                   {saving ? 'Adding…' : 'Add'}
                 </button>

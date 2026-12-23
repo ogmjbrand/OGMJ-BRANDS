@@ -164,13 +164,13 @@ export function CreateDealModal({
     // Portaled: see components/ui/portal.tsx's doc comment.
     <Portal>
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-[#0E1116] border border-[#C8FF00]/20 rounded-xl p-6 max-w-lg w-full mx-4 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div className="bg-obsidian-soft border border-gold/20 rounded-xl p-6 max-w-lg w-full mx-4 space-y-4 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-white">{isEditing ? 'Edit Deal' : 'Create Deal'}</h2>
           <button
             onClick={onClose}
-            className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] transition"
+            className="p-1 text-gold/50 hover:text-gold transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,7 +188,7 @@ export function CreateDealModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Contact Selection */}
           <div>
-            <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+            <label className="block text-xs font-medium text-gold mb-1">
               Contact *
             </label>
             <select
@@ -196,7 +196,7 @@ export function CreateDealModal({
               value={formData.contactId}
               onChange={handleChange}
               disabled={loadingContacts}
-              className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white focus:outline-hidden focus:border-[#C8FF00] disabled:opacity-50"
+              className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white focus:outline-hidden focus:border-gold disabled:opacity-50"
             >
               <option value="">
                 {loadingContacts ? 'Loading contacts...' : 'Select a contact'}
@@ -211,7 +211,7 @@ export function CreateDealModal({
 
           {/* Title */}
           <div>
-            <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+            <label className="block text-xs font-medium text-gold mb-1">
               Deal Title *
             </label>
             <input
@@ -220,18 +220,18 @@ export function CreateDealModal({
               value={formData.title}
               onChange={handleChange}
               placeholder="Website Development Project"
-              className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+              className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
             />
           </div>
 
           {/* Value and Currency */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Value *
               </label>
               <div className="relative">
-                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-[#C8FF00]/50" />
+                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gold/50" />
                 <input
                   type="number"
                   name="value"
@@ -240,19 +240,19 @@ export function CreateDealModal({
                   placeholder="50000"
                   min="0"
                   step="0.01"
-                  className="w-full pl-10 pr-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]"
+                  className="w-full pl-10 pr-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Currency
               </label>
               <select
                 name="currency"
                 value={formData.currency}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white focus:outline-hidden focus:border-gold"
               >
                 <option value="NGN">NGN (₦)</option>
                 <option value="USD">USD ($)</option>
@@ -265,14 +265,14 @@ export function CreateDealModal({
           {/* Stage and Expected Close Date */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Stage
               </label>
               <select
                 name="stageId"
                 value={formData.stageId}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white focus:outline-hidden focus:border-gold"
               >
                 {stages.length === 0 && <option value="">Loading stages...</option>}
                 {stages.map((stage) => (
@@ -281,7 +281,7 @@ export function CreateDealModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+              <label className="block text-xs font-medium text-gold mb-1">
                 Expected Close Date
               </label>
               <input
@@ -289,14 +289,14 @@ export function CreateDealModal({
                 name="expectedCloseDate"
                 value={formData.expectedCloseDate}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white focus:outline-hidden focus:border-[#C8FF00]"
+                className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white focus:outline-hidden focus:border-gold"
               />
             </div>
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-medium text-[#C8FF00] mb-1">
+            <label className="block text-xs font-medium text-gold mb-1">
               Description
             </label>
             <textarea
@@ -305,7 +305,7 @@ export function CreateDealModal({
               onChange={handleChange}
               placeholder="Deal details and requirements..."
               rows={3}
-              className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00] resize-none"
+              className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold resize-none"
             />
           </div>
 
@@ -314,14 +314,14 @@ export function CreateDealModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2 bg-[#C8FF00]/10 text-[#C8FF00]/70 rounded-lg font-medium hover:bg-[#C8FF00]/20 transition"
+              className="flex-1 px-4 py-2 bg-gold/10 text-gold/70 rounded-lg font-medium hover:bg-gold/20 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (isEditing ? 'Saving...' : 'Creating...') : isEditing ? 'Save Changes' : 'Create Deal'}
             </button>

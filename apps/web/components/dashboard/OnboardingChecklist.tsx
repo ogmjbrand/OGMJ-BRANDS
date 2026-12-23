@@ -58,11 +58,11 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
   const doneCount = completed.size + skipped.size
 
   return (
-    <div className="space-y-4 rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-5 shadow-[0_0_0_1px_rgba(200,255,0,0.06),0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+    <div className="space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-5 shadow-[0_0_0_1px_rgba(225,184,84,0.06),0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white">Getting started</h3>
-          <p className="mt-1 text-sm text-[#C8FF00]/70">{doneCount} of {ONBOARDING_STEPS.length} steps done</p>
+          <p className="mt-1 text-sm text-gold/70">{doneCount} of {ONBOARDING_STEPS.length} steps done</p>
         </div>
         <button
           onClick={() => setDismissed(true)}
@@ -77,7 +77,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
           return (
             <div
               key={step.key}
-              className="flex items-center justify-between gap-3 rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#11151E] p-3"
+              className="flex items-center justify-between gap-3 rounded-[1.1rem] border border-gold/10 bg-obsidian-panel p-3"
             >
               <button
                 onClick={() => toggleStep(step.key, isDone)}
@@ -85,7 +85,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
                 className="flex items-center gap-3 text-left disabled:opacity-60"
               >
                 {isDone ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C8FF00]" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-gold" />
                 ) : (
                   <Circle className="h-5 w-5 shrink-0 text-[#F8F9FA]/30" />
                 )}
@@ -97,7 +97,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
               {!isDone && STEP_LINKS[step.key] && (
                 <Link
                   href={STEP_LINKS[step.key]}
-                  className="shrink-0 rounded-full bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                  className="shrink-0 rounded-full bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20"
                 >
                   Go
                 </Link>
@@ -109,7 +109,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
       {doneCount === ONBOARDING_STEPS.length && (
         <button
           onClick={handleDismiss}
-          className="mt-2 rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+          className="mt-2 rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
         >
           All done — dismiss
         </button>
