@@ -822,7 +822,7 @@ function DivisionsBento({ divisions }: { divisions: Division[] }) {
                   accent={division.accent}
                   className="h-full"
                   image={division.accent === 'feature' ? '/site/hero-woman.jpg' : undefined}
-                  imageAlt={division.accent === 'feature' ? division.title : undefined}
+                  imageAlt=""
                 >
                   <Icon
                     className={cx('mb-6 size-7', division.accent === 'feature' ? 'text-gold' : 'text-content-muted')}
@@ -1022,7 +1022,7 @@ function MarketplaceCluster({ cards }: { cards: MarketplaceCard[] }) {
                   accent={card.size === 'lg' ? 'feature' : 'default'}
                   className="h-full"
                   image={card.size === 'lg' ? '/site/service-designer.jpg' : undefined}
-                  imageAlt={card.size === 'lg' ? card.title : undefined}
+                  imageAlt=""
                 >
                   <Icon className="mb-6 size-7 text-gold" strokeWidth={1.5} />
                   <h3 className="text-xl font-bold text-content">{card.title}</h3>
