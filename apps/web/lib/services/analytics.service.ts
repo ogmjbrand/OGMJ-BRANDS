@@ -23,6 +23,9 @@ export interface RevenueData {
   bySource: { transactions: number; deals: number };
   monthlyBreakdown: Array<{ month: string; amount: number }>;
   period: string;
+  /** Present only when a currency was asked for: rows recorded in another
+   *  currency, left out of the totals because they can't be added as-is. */
+  otherCurrencyCount?: number;
 }
 
 export interface DealPipelineData {
@@ -93,13 +96,15 @@ export async function getDashboardMetrics(
 
 export async function getRevenueData(
   businessId: string,
-  period: string = '30d'
+  period: string = '30d',
+  currency?: string
 ): Promise<APIResponse<RevenueData>> {
   try {
     const queryParams = new URLSearchParams({
       businessId,
       period,
     });
+    if (currency) queryParams.set('currency', currency);
 
     const response = await fetch(`/api/analytics/revenue?${queryParams}`, {
       method: 'GET',
@@ -127,6 +132,9 @@ export async function getRevenueData(
         bySource: revenue.bySource || { transactions: 0, deals: 0 },
         monthlyBreakdown: revenue.monthlyBreakdown || [],
         period: result.data?.period || period,
+        ...(typeof revenue.otherCurrencyCount === 'number'
+          ? { otherCurrencyCount: revenue.otherCurrencyCount }
+          : {}),
       },
       timestamp: new Date().toISOString(),
     };

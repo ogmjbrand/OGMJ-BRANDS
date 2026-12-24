@@ -36,6 +36,7 @@ interface TopDeal {
   id: string;
   title: string;
   value: number;
+  currency: string;
   status: string;
   stageName: string | null;
 }
@@ -43,8 +44,13 @@ interface TopDeal {
 interface DashboardMetrics {
   totalContacts: number;
   openDeals: number;
-  pipelineValue: number;
-  revenue12m: number;
+  /** null when deals couldn't be loaded, so the tile says so instead of 0. */
+  pipelineValue: number | null;
+  /** Open deals in another currency, left out of pipelineValue. */
+  otherCurrencyDeals: number;
+  /** null when revenue couldn't be loaded, so the tile says so instead of 0. */
+  revenue12m: number | null;
+  otherCurrencyRevenue: number;
   winRate: number;
   closedDeals: number;
   revenueData: Array<{ month: string; amount: number }>;
@@ -101,6 +107,23 @@ function describeActivity(activity: ActivityEntry): string {
   return `${actorName} ${activity.action.replace(/_/g, ' ')}${entity}`;
 }
 
+// listDeals returns one page at a time. Read every page so the totals cover
+// all deals, not just the newest 100. The cap only guards against a runaway
+// loop; at 100 per page it allows 5,000 deals.
+const DEALS_PAGE_SIZE = 100;
+const DEALS_MAX_PAGES = 50;
+
+async function loadAllDeals(businessId: string): Promise<{ deals: any[]; complete: boolean } | null> {
+  const deals: any[] = [];
+  for (let page = 1; page <= DEALS_MAX_PAGES; page++) {
+    const result = await listDeals(businessId, { page, pageSize: DEALS_PAGE_SIZE });
+    if (!result.success || !result.data) return null;
+    deals.push(...result.data.items);
+    if (!result.data.hasNextPage) return { deals, complete: true };
+  }
+  return { deals, complete: false };
+}
+
 const WEBSITE_STATUS_STYLE: Record<Website['status'], string> = {
   published: 'border-emerald/30 bg-emerald-deep text-emerald-bright',
   draft: 'border-gold/30 bg-gold/10 text-gold',
@@ -133,15 +156,16 @@ export default function DashboardPage() {
       if (!currentBusiness) return;
 
       const businessId = currentBusiness.id;
+      const businessCurrency = currentBusiness.currency || 'NGN';
       try {
         setLoading(true);
         setError(null);
 
         const [contactsResult, dealsResult, stagesResult, revenueResult, websitesResult, activityResult] = await Promise.all([
           listContacts(businessId, { pageSize: 1 }),
-          listDeals(businessId, { pageSize: 100 }),
+          loadAllDeals(businessId),
           listPipelineStages(businessId),
-          getRevenueData(businessId, '1y'),
+          getRevenueData(businessId, '1y', businessCurrency),
           getWebsites(businessId),
           listActivity(businessId, 5),
         ]);
@@ -149,7 +173,12 @@ export default function DashboardPage() {
         // Contact count comes from the query's exact count, not the size of
         // one page, so it stays right past the first page of contacts.
         const totalContacts = contactsResult.success && contactsResult.data ? contactsResult.data.total : 0;
-        const dealsList: any[] = dealsResult.success && dealsResult.data ? dealsResult.data.items : [];
+        const dealsList: any[] = dealsResult ? dealsResult.deals : [];
+        if (dealsResult && !dealsResult.complete) {
+          console.warn(`Dashboard: more than ${DEALS_PAGE_SIZE * DEALS_MAX_PAGES} deals; totals cover the newest only.`);
+        }
+        // A deal with no currency recorded counts as the business's own.
+        const inBusinessCurrency = (d: any) => !d.currency || d.currency === businessCurrency;
 
         const openDealsList = dealsList.filter((d) => d.status !== 'won' && d.status !== 'lost');
         const wonDeals = dealsList.filter((d) => d.status === 'won').length;
@@ -157,12 +186,20 @@ export default function DashboardPage() {
         const closedDeals = wonDeals + lostDeals;
         // Win rate counts closed deals only; an open deal is neither a win nor a loss yet.
         const winRate = closedDeals > 0 ? Math.round((wonDeals / closedDeals) * 100) : 0;
-        const pipelineValue = openDealsList.reduce((sum, d) => sum + (d.value || 0), 0);
+        // Money is only added up within one currency; deals in another
+        // currency are counted separately and named under the tile.
+        const pipelineValue = dealsResult
+          ? openDealsList.filter(inBusinessCurrency).reduce((sum, d) => sum + (d.value || 0), 0)
+          : null;
+        const otherCurrencyDeals = openDealsList.filter((d) => !inBusinessCurrency(d)).length;
 
         // Revenue: completed transactions + won deals over the last 12 months,
-        // from the same endpoint the Analytics page uses. Zero means none recorded.
-        const revenue12m = revenueResult.success && revenueResult.data ? revenueResult.data.total : 0;
-        const revenueData = revenueResult.success && revenueResult.data ? revenueResult.data.monthlyBreakdown : [];
+        // in the business currency, from the same endpoint the Analytics page
+        // uses. null means it failed to load; 0 means none recorded.
+        const revenueOk = revenueResult.success && revenueResult.data;
+        const revenue12m = revenueOk ? revenueResult.data!.total : null;
+        const revenueData = revenueOk ? revenueResult.data!.monthlyBreakdown : [];
+        const otherCurrencyRevenue = revenueOk ? revenueResult.data!.otherCurrencyCount ?? 0 : 0;
 
         const stages = stagesResult.success && stagesResult.data ? stagesResult.data.stages : [];
         const stageName = new Map<string, string>(stages.map((stage) => [stage.id, stage.name] as [string, string]));
@@ -171,13 +208,17 @@ export default function DashboardPage() {
           value: openDealsList.filter((d) => d.stage_id === stage.id).length,
         }));
 
+        // Deals in the business currency first, then by value. Each deal keeps
+        // its own currency, so a USD deal is never shown as naira.
         const topDeals: TopDeal[] = [...openDealsList]
-          .sort((a, b) => (b.value || 0) - (a.value || 0))
+          .sort((a, b) =>
+            Number(inBusinessCurrency(b)) - Number(inBusinessCurrency(a)) || (b.value || 0) - (a.value || 0))
           .slice(0, 5)
           .map((deal) => ({
             id: deal.id,
             title: deal.title,
             value: deal.value || 0,
+            currency: deal.currency || businessCurrency,
             status: deal.status,
             stageName: (deal.stage_id && stageName.get(deal.stage_id)) || deal.stage || null,
           }));
@@ -196,7 +237,9 @@ export default function DashboardPage() {
           totalContacts,
           openDeals: openDealsList.length,
           pipelineValue,
+          otherCurrencyDeals,
           revenue12m,
+          otherCurrencyRevenue,
           winRate,
           closedDeals,
           revenueData,
@@ -284,15 +327,27 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           title="Revenue, last 12 months"
-          value={formatMoney(metrics.revenue12m, currency)}
-          description="Paid transactions and won deals"
+          value={metrics.revenue12m === null ? '—' : formatMoney(metrics.revenue12m, currency)}
+          description={
+            metrics.revenue12m === null
+              ? "Couldn't load revenue right now"
+              : metrics.otherCurrencyRevenue > 0
+                ? `Completed payments and won deals in ${currency}; ${metrics.otherCurrencyRevenue} in other currencies not included`
+                : 'Completed payments and won deals'
+          }
           icon={Wallet}
           accent="gold"
         />
         <MetricCard
           title="Open pipeline"
-          value={formatMoney(metrics.pipelineValue, currency)}
-          description={`${metrics.openDeals} open ${metrics.openDeals === 1 ? 'deal' : 'deals'}`}
+          value={metrics.pipelineValue === null ? '—' : formatMoney(metrics.pipelineValue, currency)}
+          description={
+            metrics.pipelineValue === null
+              ? "Couldn't load deals right now"
+              : metrics.otherCurrencyDeals > 0
+                ? `${metrics.openDeals} open; ${metrics.otherCurrencyDeals} in other currencies not included`
+                : `${metrics.openDeals} open ${metrics.openDeals === 1 ? 'deal' : 'deals'}`
+          }
           icon={Briefcase}
           accent="crimson"
         />
@@ -306,7 +361,11 @@ export default function DashboardPage() {
         <MetricCard
           title="Win rate"
           value={metrics.closedDeals > 0 ? `${metrics.winRate}%` : '—'}
-          description={metrics.closedDeals > 0 ? `Of ${metrics.closedDeals} closed deals` : 'Shows once a deal is won or lost'}
+          description={
+            metrics.pipelineValue === null
+              ? "Couldn't load deals right now"
+              : metrics.closedDeals > 0 ? `Of ${metrics.closedDeals} closed deals` : 'Shows once a deal is won or lost'
+          }
           icon={Trophy}
           accent="emerald"
         />
@@ -315,8 +374,10 @@ export default function DashboardPage() {
       {/* Analytics + brand projects */}
       <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
         <SectionPanel title="Revenue" subtitle="Last 12 months, by month" actionLabel="Open analytics" actionHref="/dashboard/analytics">
-          {metrics.revenueData.length === 0 || metrics.revenue12m === 0 ? (
-            <EmptyState text="No revenue recorded yet. Paid invoices and won deals show here." href="/dashboard/invoices" cta="Create an invoice" />
+          {metrics.revenue12m === null ? (
+            <EmptyState text="Revenue couldn't be loaded right now. Try refreshing the page." />
+          ) : metrics.revenueData.length === 0 || metrics.revenue12m === 0 ? (
+            <EmptyState text="No revenue recorded yet. Completed payments and won deals show here." href="/dashboard/crm/deals" cta="Open deals" />
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <AreaChart data={metrics.revenueData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
@@ -384,7 +445,9 @@ export default function DashboardPage() {
         </SectionPanel>
 
         <SectionPanel title="Pipeline by stage" subtitle="Open deals in each stage" actionLabel="Open deals" actionHref="/dashboard/crm/deals">
-          {metrics.pipelineData.length === 0 || metrics.openDeals === 0 ? (
+          {metrics.pipelineValue === null ? (
+            <EmptyState text="Deals couldn't be loaded right now. Try refreshing the page." />
+          ) : metrics.pipelineData.length === 0 || metrics.openDeals === 0 ? (
             <EmptyState text="No open deals yet." href="/dashboard/crm/deals" cta="Add a deal" />
           ) : (
             <ResponsiveContainer width="100%" height={260}>
@@ -407,7 +470,9 @@ export default function DashboardPage() {
       {/* Top deals + activity */}
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionPanel title="Top open deals" subtitle="Highest value first" actionLabel="Open CRM" actionHref="/dashboard/crm/deals">
-          {metrics.topDeals.length === 0 ? (
+          {metrics.pipelineValue === null ? (
+            <EmptyState text="Deals couldn't be loaded right now. Try refreshing the page." />
+          ) : metrics.topDeals.length === 0 ? (
             <EmptyState text="No open deals yet." href="/dashboard/crm/deals" cta="Add a deal" />
           ) : (
             <ul className="space-y-3">
@@ -417,7 +482,7 @@ export default function DashboardPage() {
                     <p className="truncate text-sm font-semibold text-white">{deal.title}</p>
                     <p className="text-xs text-stone-500">{deal.stageName ?? deal.status.replace(/_/g, ' ')}</p>
                   </div>
-                  <p className="shrink-0 font-brand text-sm font-semibold text-gold">{formatMoney(deal.value, currency)}</p>
+                  <p className="shrink-0 font-brand text-sm font-semibold text-gold">{formatMoney(deal.value, deal.currency)}</p>
                 </li>
               ))}
             </ul>
