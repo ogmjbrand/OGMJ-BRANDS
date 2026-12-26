@@ -46,7 +46,14 @@ function DashboardLayoutContent({
   }
 
   return (
-    <div className="min-h-screen bg-ink-950 bg-[radial-gradient(50%_35%_at_85%_0%,rgba(149,27,26,0.14),transparent_70%)]">
+    <div className="relative min-h-screen bg-ink-950">
+      {/* Crimson and gold glow behind the glass panels; with nothing behind
+          it, frosted glass reads as flat grey. */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-crimson/25 blur-[120px]" />
+        <div className="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] rounded-full bg-gold/12 blur-[130px]" />
+        <div className="absolute left-[55%] top-1/3 h-72 w-72 rounded-full bg-crimson-800/25 blur-[110px]" />
+      </div>
       {/* Overlay for mobile drawer -- portaled to document.body: PageTransition's
           motion.div (animated via CSS transform) is this layout's ancestor on
           every /dashboard/* route, and a transformed ancestor becomes the
@@ -72,7 +79,7 @@ function DashboardLayoutContent({
         />
       </Portal>
 
-      <div className="lg:ml-72">
+      <div className="relative lg:ml-72">
         <DashboardTopBar
           onOpenMenu={() => setSidebarOpen(true)}
           businessName={currentBusiness?.name}

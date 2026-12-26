@@ -407,14 +407,14 @@ function BentoCard({
   return (
     <div
       className={cx(
-        'group relative rounded-[1.75rem] bg-white/3 p-1.5 ring-1 ring-white/10 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:ring-gold/30',
+        'glass-subtle group relative rounded-[1.75rem] p-1.5 ring-1 ring-white/10 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:ring-gold/30',
         className,
       )}
     >
       <div
         className={cx(
           'relative flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
-          accent === 'feature' ? 'bg-linear-to-br from-crimson-900/60 via-obsidian-soft to-gold-950/80' : 'bg-obsidian-soft/60',
+          accent === 'feature' ? 'glass-panel bg-linear-to-br from-crimson-900/45 via-white/3 to-gold-950/60' : 'glass-panel',
         )}
       >
         {children}
@@ -467,7 +467,7 @@ function TopNav({ navItems, primaryCta }: { navItems: NavItem[]; primaryCta: Nav
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
-        className="flex h-14 w-full max-w-[1400px] items-center justify-between rounded-full border border-gold/15 bg-ink-950/75 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:px-6"
+        className="flex h-14 w-full max-w-[1400px] items-center justify-between glass-bar rounded-full border px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] sm:px-6"
         aria-label="Primary navigation"
       >
         <Wordmark size="sm" priority />

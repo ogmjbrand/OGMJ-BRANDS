@@ -128,7 +128,7 @@ export default function DashboardSidebar({ pathname, open, onClose, userEmail }:
     <aside
       aria-label="Dashboard navigation"
       className={cx(
-        'fixed left-0 top-0 z-50 flex h-screen w-72 transform flex-col border-r border-gold/10 bg-ink-900 transition-transform duration-200 ease-out lg:translate-x-0',
+        'fixed left-0 top-0 z-50 flex h-screen w-72 transform flex-col glass-bar border-r transition-transform duration-200 ease-out lg:translate-x-0',
         open ? 'translate-x-0' : '-translate-x-full',
       )}
     >

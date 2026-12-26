@@ -20,7 +20,7 @@ export default function MarketingHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gold/10 bg-ink-950/90 backdrop-blur-xl">
+    <header className="glass-bar sticky top-0 z-30 border-b">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
         <Wordmark size="md" tagline={SITE.tagline} priority />
 
