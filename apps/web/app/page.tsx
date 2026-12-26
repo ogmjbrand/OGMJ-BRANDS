@@ -4,11 +4,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DM_Sans } from 'next/font/google'
 import {
   AnimatePresence,
+  animate,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -395,19 +397,59 @@ function Reveal({
   )
 }
 
+function CountUp({ value, duration = 1.4 }: { value: string; duration?: number }) {
+  const prefersReduced = useReducedMotion()
+  const ref = useRef<HTMLSpanElement>(null)
+  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const match = value.match(/^(\D*)([\d,]*\.?\d+)(\D*)$/)
+  const [display, setDisplay] = useState(match ? `${match[1]}0${match[3]}` : value)
+
+  useEffect(() => {
+    if (!match || prefersReduced || !isInView) return
+    const [, prefix, numStr, suffix] = match
+    const hasComma = numStr.includes(',')
+    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0
+    const target = parseFloat(numStr.replace(/,/g, ''))
+
+    const controls = animate(0, target, {
+      duration,
+      ease: EASE,
+      onUpdate: (latest) => {
+        const rounded = decimals ? latest.toFixed(decimals) : Math.round(latest).toString()
+        const formatted = hasComma ? Number(rounded).toLocaleString() : rounded
+        setDisplay(`${prefix}${formatted}${suffix}`)
+      },
+    })
+
+    return () => controls.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInView, prefersReduced, duration, value])
+
+  if (!match || prefersReduced) {
+    return <span>{value}</span>
+  }
+
+  return <span ref={ref}>{display}</span>
+}
+
 function BentoCard({
   children,
   className,
   accent = 'default',
+  image,
+  imageAlt,
 }: {
   children: React.ReactNode
   className?: string
-  accent?: 'default' | 'feature'
+  accent?: 'default' | 'feature' | 'glass'
+  image?: string
+  imageAlt?: string
 }) {
   return (
     <div
       className={cx(
         'glass-subtle group relative rounded-[1.75rem] p-1.5 ring-1 ring-white/10 transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:ring-gold/30',
+        accent === 'glass' && 'animate-glass-pulse',
         className,
       )}
     >
@@ -417,7 +459,19 @@ function BentoCard({
           accent === 'feature' ? 'glass-panel bg-linear-to-br from-crimson-900/45 via-white/3 to-gold-950/60' : 'glass-panel',
         )}
       >
-        {children}
+        {image && (
+          <>
+            <Image
+              src={image}
+              alt={imageAlt ?? ''}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover opacity-45 transition-opacity duration-700 group-hover:opacity-60"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-obsidian-soft via-obsidian-soft/55 to-obsidian-soft/10" />
+          </>
+        )}
+        <div className="relative">{children}</div>
       </div>
     </div>
   )
@@ -570,7 +624,7 @@ function PulsePanel({
 }) {
   return (
     <div className="relative">
-      <BentoCard accent="feature" className="shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+      <BentoCard accent="glass" className="shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-content-muted">Business OS Pulse</p>
@@ -622,15 +676,24 @@ function PulsePanel({
         </div>
       </BentoCard>
 
-      <div className="mt-4 grid grid-cols-2 gap-4">
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={staggerChildren}
+        className="mt-4 grid grid-cols-2 gap-4"
+      >
         {metrics.map((metric) => (
-          <BentoCard key={metric.label}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-content-muted">{metric.label}</p>
-            <p className="mt-2 font-brand text-2xl font-semibold text-gold">{metric.value}</p>
-            <p className="mt-1 text-xs leading-5 text-content-muted">{metric.detail}</p>
-          </BentoCard>
+          <motion.div key={metric.label} variants={fadeInUp}>
+            <BentoCard accent="glass">
+              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-content-muted">{metric.label}</p>
+              <p className="mt-2 font-brand text-2xl font-semibold text-gold">
+                <CountUp value={metric.value} />
+              </p>
+              <p className="mt-1 text-xs leading-5 text-content-muted">{metric.detail}</p>
+            </BentoCard>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -680,10 +743,10 @@ function Hero({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-[0.22]"
+          className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/85 to-obsidian/40" />
-        <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/60" />
+        <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/60 to-obsidian/15" />
+        <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/50" />
         {!prefersReduced && webglSupported === true && (
           <div className="absolute inset-0 opacity-70 mix-blend-screen">
             <SceneErrorBoundary>
@@ -761,7 +824,7 @@ function StatBand({ stats }: { stats: StatItem[] }) {
             className="px-4 py-2 text-center first:pl-0 md:text-left md:first:pl-4"
           >
             <p className="font-brand text-3xl font-semibold text-gold md:text-4xl">
-              {stat.value}
+              <CountUp value={stat.value} />
             </p>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-content-muted">{stat.label}</p>
           </motion.div>
@@ -801,7 +864,12 @@ function DivisionsBento({ divisions }: { divisions: Division[] }) {
 
             return (
               <motion.div key={division.title} variants={fadeInUp} className={division.span}>
-                <BentoCard accent={division.accent} className="h-full">
+                <BentoCard
+                  accent={division.accent}
+                  className="h-full"
+                  image={division.accent === 'feature' ? '/site/hero-woman.jpg' : undefined}
+                  imageAlt=""
+                >
                   <Icon
                     className={cx('mb-6 size-7', division.accent === 'feature' ? 'text-gold' : 'text-content-muted')}
                     strokeWidth={1.5}
@@ -828,8 +896,19 @@ function CommandCenterSplit({
   modules: ModulePoint[]
 }) {
   return (
-    <section id="command-center" className="border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
-      <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
+    <section
+      id="command-center"
+      className="relative overflow-hidden border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32"
+    >
+      <Image
+        src="/site/documents-certs.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-50"
+      />
+      <div className="absolute inset-0 bg-linear-to-r from-obsidian-soft via-obsidian-soft/55 to-obsidian-soft/10" />
+      <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
         <Reveal>
           <Eyebrow>Command Center</Eyebrow>
           <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight text-content md:text-4xl">
@@ -842,7 +921,7 @@ function CommandCenterSplit({
         </Reveal>
 
         <Reveal delay={0.1}>
-          <BentoCard>
+          <BentoCard accent="glass">
             <div className="mb-6 flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-content-muted">Automation coverage</p>
               <span className="flex items-center gap-1.5 rounded-full bg-emerald/10 px-2.5 py-1 text-[11px] font-bold text-emerald-bright">
@@ -902,10 +981,18 @@ function BuilderSplit({ checklist, funnel }: { checklist: string[]; funnel: Funn
   const prefersReduced = useReducedMotion()
 
   return (
-    <section className="border-t border-white/5 px-4 py-24 md:px-10 lg:py-32">
-      <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
+    <section className="relative overflow-hidden border-t border-white/5 px-4 py-24 md:px-10 lg:py-32">
+      <Image
+        src="/site/pricing.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover opacity-50"
+      />
+      <div className="absolute inset-0 bg-linear-to-l from-obsidian via-obsidian/55 to-obsidian/15" />
+      <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
         <Reveal className="order-2 lg:order-1">
-          <BentoCard>
+          <BentoCard accent="glass">
             <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-content-muted">Visit to customer</p>
 
             <div className="h-32 w-full">
@@ -977,7 +1064,12 @@ function MarketplaceCluster({ cards }: { cards: MarketplaceCard[] }) {
                 delay={index * 0.08}
                 className={card.size === 'lg' ? 'lg:col-span-2 lg:row-span-2' : ''}
               >
-                <BentoCard accent={card.size === 'lg' ? 'feature' : 'default'} className="h-full">
+                <BentoCard
+                  accent={card.size === 'lg' ? 'feature' : 'default'}
+                  className="h-full"
+                  image={card.size === 'lg' ? '/site/service-designer.jpg' : undefined}
+                  imageAlt=""
+                >
                   <Icon className="mb-6 size-7 text-gold" strokeWidth={1.5} />
                   <h3 className="text-xl font-bold text-content">{card.title}</h3>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-content-muted">{card.description}</p>

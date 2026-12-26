@@ -142,6 +142,23 @@ select {
   animation: fade-rise .8s ease-out .5s both;
 }
 
+@keyframes glass-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 255, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 36px 4px rgba(200, 255, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-glass-pulse {
+    animation: glass-pulse 5s ease-in-out infinite;
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
