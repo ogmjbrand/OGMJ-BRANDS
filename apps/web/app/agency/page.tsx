@@ -248,7 +248,7 @@ export default function AgencyPage() {
 
         {/* Pathway back to the platform */}
         <section className="border-t border-white/5 px-4 py-20 md:px-10">
-          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 rounded-[2rem] border border-emerald/20 bg-emerald/5 p-8 sm:flex-row sm:items-center">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 glass-panel rounded-[2rem] p-8 sm:flex-row sm:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Prefer to do it yourself?</p>
               <p className="mt-2 text-2xl font-bold">Explore the OGMJ Business OS</p>
