@@ -179,7 +179,7 @@ const content: PageContent = {
   stats: [
     { label: 'Business modules', value: '10+' },
     { label: 'Service categories', value: '9' },
-    { label: 'Payment rails', value: 'Paystack + Flutterwave' },
+    { label: 'Payment rails', value: 'Secure checkout, built in' },
     { label: 'Operating regions', value: 'Global' },
   ],
   divisions: [
@@ -284,7 +284,7 @@ const content: PageContent = {
   checklist: [
     'Hero copy generated',
     'Offer stack configured',
-    'Paystack checkout attached',
+    'Secure checkout attached',
     'WhatsApp nurture sequence live',
   ],
   funnel: [
@@ -313,7 +313,7 @@ const content: PageContent = {
     },
   ],
   statementFacts: [
-    { label: 'Paystack and Flutterwave native', icon: CreditCard },
+    { label: 'Secure payments, native to every storefront', icon: CreditCard },
     { label: 'WhatsApp-first client conversations', icon: MessageSquare },
     { label: 'Built for emerging-market founders first', icon: Globe2 },
   ],

@@ -320,7 +320,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'What payment methods do you accept?',
-    a: 'We accept all major credit cards via Paystack and Flutterwave, plus wire transfer for Enterprise contracts over $10,000.',
+    a: 'We accept all major credit cards, plus wire transfer for Enterprise contracts over $10,000.',
   },
   {
     q: 'Do you offer refunds?',
