@@ -74,7 +74,7 @@ export default function AdminPayoutsPage() {
 
   if (!status?.isCurrentUserAdmin) {
     return (
-      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-8 text-center">
+      <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-8 text-center">
         {status?.hasAnyAdmin ? (
           <>
             <ShieldAlert className="mx-auto h-8 w-8 text-red-400" />
@@ -85,7 +85,7 @@ export default function AdminPayoutsPage() {
           </>
         ) : (
           <>
-            <ShieldCheck className="mx-auto h-8 w-8 text-[#C8FF00]" />
+            <ShieldCheck className="mx-auto h-8 w-8 text-gold" />
             <h1 className="text-lg font-semibold text-white">No platform admin yet</h1>
             <p className="text-sm text-[#F8F9FA]/60">
               Nobody has claimed admin access on this platform. Claim it now to review and approve payout requests.
@@ -94,7 +94,7 @@ export default function AdminPayoutsPage() {
               type="button"
               onClick={handleClaim}
               disabled={claiming}
-              className="w-full rounded-2xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="w-full rounded-2xl bg-crimson py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {claiming ? 'Claiming…' : 'Claim admin access'}
             </button>
@@ -123,7 +123,7 @@ export default function AdminPayoutsPage() {
         ) : (
           <div className="space-y-2">
             {pending.map((payout) => (
-              <div key={payout.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={payout.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div>
                   <p className="text-sm font-medium text-white">{formatMoney(payout.amount, payout.currency)}</p>
                   <p className="text-xs text-[#F8F9FA]/50">
@@ -137,7 +137,7 @@ export default function AdminPayoutsPage() {
                       type="button"
                       onClick={() => handleAction(payout.id, 'processing')}
                       disabled={actioningId === payout.id}
-                      className="rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                      className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                     >
                       Mark processing
                     </button>
@@ -146,7 +146,7 @@ export default function AdminPayoutsPage() {
                     type="button"
                     onClick={() => handleAction(payout.id, 'paid')}
                     disabled={actioningId === payout.id}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-1.5 text-xs font-medium text-[#10B981] transition hover:bg-[#10B981]/20 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-emerald/30 bg-emerald/10 px-3 py-1.5 text-xs font-medium text-emerald transition hover:bg-emerald/20 disabled:opacity-60"
                   >
                     <Check className="h-3.5 w-3.5" />
                     Mark paid
@@ -173,9 +173,9 @@ export default function AdminPayoutsPage() {
         ) : (
           <div className="space-y-2">
             {resolved.map((payout) => (
-              <div key={payout.id} className="flex items-center justify-between rounded-xl bg-[#11151E] px-4 py-3 text-sm">
+              <div key={payout.id} className="flex items-center justify-between rounded-xl bg-obsidian-panel px-4 py-3 text-sm">
                 <span className="text-white">{formatMoney(payout.amount, payout.currency)}</span>
-                <span className={payout.status === 'paid' ? 'text-[#10B981]' : 'text-red-400'}>{payout.status}</span>
+                <span className={payout.status === 'paid' ? 'text-emerald' : 'text-red-400'}>{payout.status}</span>
                 <span className="text-xs text-[#F8F9FA]/40">
                   {payout.processed_at ? new Date(payout.processed_at).toLocaleDateString() : ''}
                 </span>

@@ -67,7 +67,7 @@ export function NotesPanel({ businessId, title, target, onClose }: NotesPanelPro
     <Portal>
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
         <div
-          className="w-full max-w-md max-h-[80vh] flex flex-col rounded-2xl border border-white/10 bg-[#0E1116] p-5 shadow-2xl"
+          className="w-full max-w-md max-h-[80vh] flex flex-col rounded-2xl border border-white/10 bg-obsidian-soft p-5 shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="mb-3 flex items-center justify-between">
@@ -83,12 +83,12 @@ export function NotesPanel({ businessId, title, target, onClose }: NotesPanelPro
               placeholder="Add a note…"
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <button
               type="submit"
               disabled={saving || !content.trim()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#C8FF00] px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-crimson px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               {saving ? 'Saving…' : 'Add note'}
             </button>
@@ -102,7 +102,7 @@ export function NotesPanel({ businessId, title, target, onClose }: NotesPanelPro
               <p className="text-sm text-[#F8F9FA]/50">No notes yet.</p>
             ) : (
               notes.map((note) => (
-                <div key={note.id} className="rounded-xl bg-[#11151E] px-3 py-2">
+                <div key={note.id} className="rounded-xl bg-obsidian-panel px-3 py-2">
                   <p className="whitespace-pre-wrap text-sm text-white">{note.content}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <p className="text-[10px] uppercase tracking-[0.2em] text-[#F8F9FA]/40">
@@ -114,7 +114,7 @@ export function NotesPanel({ businessId, title, target, onClose }: NotesPanelPro
                         onClick={() => handleTogglePin(note)}
                         title={note.pinned ? 'Unpin' : 'Pin'}
                         className={`flex h-6 w-6 items-center justify-center rounded-lg border border-white/10 transition hover:bg-white/10 ${
-                          note.pinned ? 'text-[#C8FF00]' : 'text-[#F8F9FA]/50'
+                          note.pinned ? 'text-gold' : 'text-[#F8F9FA]/50'
                         }`}
                       >
                         {note.pinned ? <PinOff className="h-3 w-3" /> : <Pin className="h-3 w-3" />}

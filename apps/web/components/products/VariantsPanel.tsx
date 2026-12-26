@@ -104,10 +104,10 @@ export function VariantsPanel({
   return (
     <Portal>
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-        <div className="w-full max-w-lg space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6 max-h-[90vh] overflow-y-auto">
+        <div className="w-full max-w-lg space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6 max-h-[90vh] overflow-y-auto">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#C8FF00]" />
+              <Layers className="w-5 h-5 text-gold" />
               Variants — {productName}
             </h2>
             <button onClick={onClose} className="text-[#F8F9FA]/40 hover:text-[#F8F9FA]/70 transition">
@@ -123,19 +123,19 @@ export function VariantsPanel({
           )}
 
           {loading ? (
-            <p className="text-sm text-[#C8FF00]/60">Loading variants…</p>
+            <p className="text-sm text-gold/60">Loading variants…</p>
           ) : variants.length === 0 ? (
-            <p className="text-sm text-[#C8FF00]/40">No variants yet — add sizes, colors, or other options below.</p>
+            <p className="text-sm text-gold/40">No variants yet — add sizes, colors, or other options below.</p>
           ) : (
             <div className="space-y-2">
               {variants.map((v) => (
-                <div key={v.id} className="flex items-center justify-between gap-2 rounded-lg border border-[#C8FF00]/10 bg-[#07070A] p-3">
+                <div key={v.id} className="flex items-center justify-between gap-2 rounded-lg border border-gold/10 bg-obsidian p-3">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-white flex items-center gap-1.5">
                       {v.name}
-                      {v.is_default && <Star className="w-3 h-3 text-[#C8FF00] fill-[#C8FF00]" />}
+                      {v.is_default && <Star className="w-3 h-3 text-gold fill-gold" />}
                     </p>
-                    <p className="text-xs text-[#C8FF00]/50">
+                    <p className="text-xs text-gold/50">
                       {v.sku ? `SKU: ${v.sku} · ` : ''}
                       {v.price != null ? `$${Number(v.price).toFixed(2)} · ` : ''}
                       {v.stock_quantity} in stock
@@ -151,7 +151,7 @@ export function VariantsPanel({
                       <button
                         onClick={() => handleSetDefault(v.id)}
                         disabled={actioningId === v.id}
-                        className="text-[10px] font-medium text-[#C8FF00]/70 hover:text-[#C8FF00] transition disabled:opacity-50"
+                        className="text-[10px] font-medium text-gold/70 hover:text-gold transition disabled:opacity-50"
                       >
                         Set default
                       </button>
@@ -169,7 +169,7 @@ export function VariantsPanel({
             </div>
           )}
 
-          <form onSubmit={handleCreate} className="space-y-2 border-t border-[#C8FF00]/10 pt-4">
+          <form onSubmit={handleCreate} className="space-y-2 border-t border-gold/10 pt-4">
             <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
@@ -177,14 +177,14 @@ export function VariantsPanel({
                 placeholder="Variant name (e.g. Large / Red)"
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                className="col-span-2 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="col-span-2 rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
               <input
                 type="text"
                 placeholder="SKU (optional)"
                 value={form.sku}
                 onChange={(e) => setForm((f) => ({ ...f, sku: e.target.value }))}
-                className="rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
               <input
                 type="number"
@@ -193,21 +193,21 @@ export function VariantsPanel({
                 placeholder="Price (optional)"
                 value={form.price}
                 onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
-                className="rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
               <input
                 type="text"
                 placeholder="Option name (e.g. Size)"
                 value={form.optionKey}
                 onChange={(e) => setForm((f) => ({ ...f, optionKey: e.target.value }))}
-                className="rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
               <input
                 type="text"
                 placeholder="Option value (e.g. Large)"
                 value={form.optionValue}
                 onChange={(e) => setForm((f) => ({ ...f, optionValue: e.target.value }))}
-                className="rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
               <input
                 type="number"
@@ -215,13 +215,13 @@ export function VariantsPanel({
                 placeholder="Stock quantity"
                 value={form.stock_quantity}
                 onChange={(e) => setForm((f) => ({ ...f, stock_quantity: e.target.value }))}
-                className="col-span-2 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                className="col-span-2 rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
               />
             </div>
             <button
               type="submit"
               disabled={saving}
-              className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-1.5 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               {saving ? 'Adding…' : 'Add variant'}

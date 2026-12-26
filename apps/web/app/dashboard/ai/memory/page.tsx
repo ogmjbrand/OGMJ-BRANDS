@@ -97,7 +97,7 @@ export default function AiMemoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/dashboard/ai" className="inline-flex items-center gap-1.5 text-sm text-[#C8FF00] hover:underline">
+        <Link href="/dashboard/ai" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
           <ArrowLeft className="h-3.5 w-3.5" /> Back to AI
         </Link>
         <div className="mt-2 flex items-start justify-between gap-3">
@@ -111,7 +111,7 @@ export default function AiMemoryPage() {
           <button
             type="button"
             onClick={() => startEdit()}
-            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plus className="h-4 w-4" />
             New memory
@@ -128,9 +128,9 @@ export default function AiMemoryPage() {
         ) : (
           <div className="space-y-2">
             {entries.map((entry) => (
-              <div key={entry.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#11151E] px-4 py-3">
+              <div key={entry.id} className="flex items-center justify-between gap-3 rounded-xl bg-obsidian-panel px-4 py-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#C8FF00]/10 text-[#C8FF00]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                     <BrainCircuit className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -168,7 +168,7 @@ export default function AiMemoryPage() {
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setEditing(null)}>
             <div
-              className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0E1116] p-5 shadow-2xl"
+              className="w-full max-w-lg rounded-2xl border border-white/10 bg-obsidian-soft p-5 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-3 flex items-center justify-between">
@@ -185,7 +185,7 @@ export default function AiMemoryPage() {
                     placeholder="Category (e.g. brand_voice)"
                     value={form.category}
                     onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                    className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                   />
                   <input
                     type="text"
@@ -193,7 +193,7 @@ export default function AiMemoryPage() {
                     placeholder="Key (e.g. tone)"
                     value={form.key}
                     onChange={(e) => setForm((f) => ({ ...f, key: e.target.value }))}
-                    className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                   />
                 </div>
                 <textarea
@@ -202,14 +202,14 @@ export default function AiMemoryPage() {
                   placeholder="Value"
                   value={form.value}
                   onChange={(e) => setForm((f) => ({ ...f, value: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <input
                   type="text"
                   placeholder="Short summary (optional)"
                   value={form.summary}
                   onChange={(e) => setForm((f) => ({ ...f, summary: e.target.value }))}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
                 <div>
                   <label className="mb-1 block text-xs text-[#F8F9FA]/50">Priority</label>
@@ -217,13 +217,13 @@ export default function AiMemoryPage() {
                     type="number"
                     value={form.priority}
                     onChange={(e) => setForm((f) => ({ ...f, priority: Number(e.target.value) || 0 }))}
-                    className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                 >
                   {saving ? 'Saving…' : 'Save memory'}
                 </button>

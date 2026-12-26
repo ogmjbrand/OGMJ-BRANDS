@@ -421,7 +421,7 @@ export default function BuilderPage() {
       case 'archived':
         return 'bg-gray-500/20 text-gray-400';
       default:
-        return 'bg-[#C8FF00]/20 text-[#C8FF00]';
+        return 'bg-gold/20 text-gold';
     }
   };
 
@@ -429,8 +429,8 @@ export default function BuilderPage() {
     return (
       <div className="flex items-center justify-center p-12">
         <div className="text-center space-y-4">
-          <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-          <p className="text-[#C8FF00]/70">Loading websites...</p>
+          <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+          <p className="text-gold/70">Loading websites...</p>
         </div>
       </div>
     );
@@ -444,7 +444,7 @@ export default function BuilderPage() {
           <p className="text-red-400">{error}</p>
           <button
             onClick={loadWebsites}
-            className="px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+            className="px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
           >
             Try Again
           </button>
@@ -459,7 +459,7 @@ export default function BuilderPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">Website Builder</h1>
-          <p className="text-[#C8FF00]/70 mt-2">Create and manage your websites</p>
+          <p className="text-gold/70 mt-2">Create and manage your websites</p>
         </div>
         <Dialog open={isCreateWebsiteOpen} onOpenChange={(open: boolean) => {
           setIsCreateWebsiteOpen(open);
@@ -474,7 +474,7 @@ export default function BuilderPage() {
           }
         }}>
           <DialogTrigger asChild>
-            <Button className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition" size="sm">
+            <Button className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition" size="sm">
               <Plus className="w-5 h-5" />
               New Website
             </Button>
@@ -491,14 +491,14 @@ export default function BuilderPage() {
                   onClick={() => setCreationMode('ai')}
                   className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
                     creationMode === 'ai'
-                      ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10'
-                      : 'border-[#C8FF00]/10 bg-[#07070A] hover:border-[#C8FF00]/30'
+                      ? 'border-gold/60 bg-gold/10'
+                      : 'border-gold/10 bg-obsidian hover:border-gold/30'
                   }`}
                 >
-                  <Sparkles className={`mt-0.5 h-5 w-5 shrink-0 ${creationMode === 'ai' ? 'text-[#C8FF00]' : 'text-[#C8FF00]/50'}`} />
+                  <Sparkles className={`mt-0.5 h-5 w-5 shrink-0 ${creationMode === 'ai' ? 'text-gold' : 'text-gold/50'}`} />
                   <div>
                     <p className="text-sm font-semibold text-white">Describe your business</p>
-                    <p className="mt-1 text-xs text-[#C8FF00]/60">AI generates a complete homepage you can refine, then publish.</p>
+                    <p className="mt-1 text-xs text-gold/60">AI generates a complete homepage you can refine, then publish.</p>
                   </div>
                 </button>
                 <button
@@ -506,14 +506,14 @@ export default function BuilderPage() {
                   onClick={() => setCreationMode('blank')}
                   className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
                     creationMode === 'blank'
-                      ? 'border-[#C8FF00]/60 bg-[#C8FF00]/10'
-                      : 'border-[#C8FF00]/10 bg-[#07070A] hover:border-[#C8FF00]/30'
+                      ? 'border-gold/60 bg-gold/10'
+                      : 'border-gold/10 bg-obsidian hover:border-gold/30'
                   }`}
                 >
-                  <LayoutTemplate className={`mt-0.5 h-5 w-5 shrink-0 ${creationMode === 'blank' ? 'text-[#C8FF00]' : 'text-[#C8FF00]/50'}`} />
+                  <LayoutTemplate className={`mt-0.5 h-5 w-5 shrink-0 ${creationMode === 'blank' ? 'text-gold' : 'text-gold/50'}`} />
                   <div>
                     <p className="text-sm font-semibold text-white">Start blank</p>
-                    <p className="mt-1 text-xs text-[#C8FF00]/60">An empty website you build yourself in the visual editor.</p>
+                    <p className="mt-1 text-xs text-gold/60">An empty website you build yourself in the visual editor.</p>
                   </div>
                 </button>
               </div>
@@ -529,24 +529,24 @@ export default function BuilderPage() {
                     {websiteActionError}
                   </div>
                 )}
-                <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                <label className="space-y-2 text-sm text-gold/70">
                   Website Name
                   <input
                     type="text"
                     value={newWebsiteName}
                     onChange={(e) => setNewWebsiteName(e.target.value)}
-                    className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                     placeholder="Brand site, storefront, landing page"
                     required
                   />
                 </label>
-                <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                <label className="space-y-2 text-sm text-gold/70">
                   {!editWebsiteId && creationMode === 'ai' ? 'Describe your business' : 'Description'}
                   <textarea
                     value={newWebsiteDescription}
                     onChange={(e) => setNewWebsiteDescription(e.target.value)}
                     rows={4}
-                    className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                     placeholder={
                       !editWebsiteId && creationMode === 'ai'
                         ? 'What does this business do, who is it for, and what should the website include?'
@@ -556,13 +556,13 @@ export default function BuilderPage() {
                   />
                 </label>
                 {!editWebsiteId && creationMode === 'ai' && (
-                  <label className="space-y-2 text-sm text-[#C8FF00]/70">
+                  <label className="space-y-2 text-sm text-gold/70">
                     Specific requirements (optional)
                     <textarea
                       value={aiRequirements}
                       onChange={(e) => setAiRequirements(e.target.value)}
                       rows={2}
-                      className="w-full rounded-3xl border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden focus:border-[#C8FF00]"
+                      className="w-full rounded-3xl border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden focus:border-gold"
                       placeholder="e.g. include a pricing section, mention we're open 24/7"
                     />
                   </label>
@@ -597,29 +597,29 @@ export default function BuilderPage() {
       <div className="space-y-6">
         {websites.length === 0 ? (
           <div className="col-span-full text-center py-12">
-            <Globe className="w-16 h-16 text-[#C8FF00]/20 mx-auto mb-4" />
-            <p className="text-[#C8FF00]/50">No websites created yet</p>
-            <p className="text-sm text-[#C8FF00]/30 mt-2">Create your first website to get started</p>
+            <Globe className="w-16 h-16 text-gold/20 mx-auto mb-4" />
+            <p className="text-gold/50">No websites created yet</p>
+            <p className="text-sm text-gold/30 mt-2">Create your first website to get started</p>
           </div>
         ) : (
           websites.map((website) => (
             <div
               key={website.id}
-              className="bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl overflow-hidden"
+              className="bg-obsidian-soft border border-gold/10 rounded-xl overflow-hidden"
             >
               {/* Website Header */}
-              <div className="p-6 border-b border-[#C8FF00]/10">
+              <div className="p-6 border-b border-gold/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-linear-to-br from-[#C8FF00]/20 to-[#07070A] rounded-lg flex items-center justify-center">
-                      <Globe className="w-6 h-6 text-[#C8FF00]" />
+                    <div className="w-12 h-12 bg-linear-to-br from-gold/20 to-obsidian rounded-lg flex items-center justify-center">
+                      <Globe className="w-6 h-6 text-gold" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-white">{website.name}</h3>
-                      <p className="text-sm text-[#C8FF00]/70">
+                      <p className="text-sm text-gold/70">
                         Free .ogmj.co subdomain
                       </p>
-                      <p className="text-xs text-[#C8FF00]/50 mt-2">
+                      <p className="text-xs text-gold/50 mt-2">
                         {website.pages} page{website.pages === 1 ? '' : 's'} • Last updated {new Date(website.lastModified || website.updatedAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -635,14 +635,14 @@ export default function BuilderPage() {
                     <button
                       title="Edit website"
                       onClick={() => handleEditWebsite(website)}
-                      className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                      className="p-2 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                     >
                       <Edit className="w-4 h-4" />
                     </button>
                     <button
                       title="Duplicate website"
                       onClick={() => handleDuplicateWebsite(website.id)}
-                      className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                      className="p-2 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                     >
                       <Copy className="w-4 h-4" />
                     </button>
@@ -656,7 +656,7 @@ export default function BuilderPage() {
                     <button
                       title="Show pages"
                       onClick={() => toggleWebsiteExpansion(website.id)}
-                      className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                      className="p-2 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                     >
                       <FileText className="w-4 h-4" />
                     </button>
@@ -666,12 +666,12 @@ export default function BuilderPage() {
 
               {/* Pages Section */}
               {expandedWebsites.has(website.id) && (
-                <div className="p-6 border-t border-[#C8FF00]/10">
+                <div className="p-6 border-t border-gold/10">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="text-lg font-semibold text-white">Pages</h4>
                     <button
                       onClick={() => setCreatingPage(website.id)}
-                      className="flex items-center gap-2 px-3 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg text-sm font-medium hover:bg-[#C8FF00]/90 transition"
+                      className="flex items-center gap-2 px-3 py-2 bg-crimson text-white rounded-lg text-sm font-medium hover:bg-crimson-500 transition"
                     >
                       <Plus className="w-4 h-4" />
                       Add Page
@@ -680,21 +680,21 @@ export default function BuilderPage() {
 
                   {/* Create Page Form */}
                   {creatingPage === website.id && (
-                    <div className="mb-4 p-4 bg-[#C8FF00]/5 border border-[#C8FF00]/20 rounded-lg">
+                    <div className="mb-4 p-4 bg-gold/5 border border-gold/20 rounded-lg">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <input
                           type="text"
                           placeholder="Page Title"
                           value={newPageTitle}
                           onChange={(e) => setNewPageTitle(e.target.value)}
-                          className="px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white placeholder-[#C8FF00]/50 focus:border-[#C8FF00] focus:outline-hidden"
+                          className="px-3 py-2 bg-obsidian border border-gold/20 rounded-sm text-white placeholder-gold/50 focus:border-gold focus:outline-hidden"
                         />
                         <input
                           type="text"
                           placeholder="Page Slug (e.g., about)"
                           value={newPageSlug}
                           onChange={(e) => setNewPageSlug(e.target.value)}
-                          className="px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white placeholder-[#C8FF00]/50 focus:border-[#C8FF00] focus:outline-hidden"
+                          className="px-3 py-2 bg-obsidian border border-gold/20 rounded-sm text-white placeholder-gold/50 focus:border-gold focus:outline-hidden"
                         />
                       </div>
                       {pageActionError && (
@@ -705,7 +705,7 @@ export default function BuilderPage() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleSavePage(website.id)}
-                          className="px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-sm text-sm font-medium hover:bg-[#C8FF00]/90 transition"
+                          className="px-4 py-2 bg-crimson text-white rounded-sm text-sm font-medium hover:bg-crimson-500 transition"
                         >
                           {editPageId ? 'Save Page' : 'Create Page'}
                         </button>
@@ -714,7 +714,7 @@ export default function BuilderPage() {
                             setCreatingPage(null);
                             handleCancelPageEdit();
                           }}
-                          className="px-4 py-2 bg-[#C8FF00]/10 text-[#C8FF00]/70 rounded-sm text-sm font-medium hover:bg-[#C8FF00]/20 transition"
+                          className="px-4 py-2 bg-gold/10 text-gold/70 rounded-sm text-sm font-medium hover:bg-gold/20 transition"
                         >
                           Cancel
                         </button>
@@ -725,18 +725,18 @@ export default function BuilderPage() {
                   {/* Pages List */}
                   <div className="space-y-2">
                     {(pages[website.id] || []).length === 0 ? (
-                      <p className="text-[#C8FF00]/50 text-center py-4">No pages created yet</p>
+                      <p className="text-gold/50 text-center py-4">No pages created yet</p>
                     ) : (
                       (pages[website.id] || []).map((page) => (
                         <div
                           key={page.id}
-                          className="flex items-center justify-between p-3 bg-[#07070A] border border-[#C8FF00]/10 rounded-lg hover:border-[#C8FF00]/20 transition"
+                          className="flex items-center justify-between p-3 bg-obsidian border border-gold/10 rounded-lg hover:border-gold/20 transition"
                         >
                           <div className="flex items-center gap-3">
-                            <FileText className="w-4 h-4 text-[#C8FF00]/50" />
+                            <FileText className="w-4 h-4 text-gold/50" />
                             <div>
                               <p className="font-medium text-white">{page.title}</p>
-                              <p className="text-xs text-[#C8FF00]/50">/{page.slug}</p>
+                              <p className="text-xs text-gold/50">/{page.slug}</p>
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -750,7 +750,7 @@ export default function BuilderPage() {
                             <div className="flex gap-1">
                               <Link
                                 href={`/dashboard/builder/${website.id}/${page.id}`}
-                                className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                                className="p-1 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                                 title="Open in Visual Editor"
                               >
                                 <Wand2 className="w-3 h-3" />
@@ -758,21 +758,21 @@ export default function BuilderPage() {
                               <button
                                 onClick={() => handlePublishPage(page.id, website.id)}
                                 disabled={page.status === 'published'}
-                                className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition"
+                                className="p-1 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed transition"
                                 title="Publish Page"
                               >
                                 <ExternalLink className="w-3 h-3" />
                               </button>
                               <button
                                 onClick={() => handleEditPage(page, website.id)}
-                                className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                                className="p-1 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                                 title="Edit Page"
                               >
                                 <Edit className="w-3 h-3" />
                               </button>
                               <button
                                 onClick={() => handleDuplicatePage(page.id, website.id)}
-                                className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm transition"
+                                className="p-1 text-gold/50 hover:text-gold hover:bg-gold/10 rounded-sm transition"
                                 title="Duplicate Page"
                               >
                                 <Copy className="w-3 h-3" />
@@ -797,15 +797,15 @@ export default function BuilderPage() {
         )}
 
         {/* Create New Website Card */}
-        <div className="border-2 border-dashed border-[#C8FF00]/20 rounded-xl p-8 flex flex-col items-center justify-center text-center hover:border-[#C8FF00]/40 transition cursor-pointer group">
+        <div className="border-2 border-dashed border-gold/20 rounded-xl p-8 flex flex-col items-center justify-center text-center hover:border-gold/40 transition cursor-pointer group">
           <Dialog open={isCreateWebsiteOpen} onOpenChange={setIsCreateWebsiteOpen}>
             <DialogTrigger asChild>
               <button className="w-full h-full p-8 flex flex-col items-center justify-center gap-3 text-white">
-                <Plus className="w-12 h-12 text-[#C8FF00]/50 group-hover:text-[#C8FF00] transition" />
-                <p className="font-semibold text-white group-hover:text-[#C8FF00] transition">
+                <Plus className="w-12 h-12 text-gold/50 group-hover:text-gold transition" />
+                <p className="font-semibold text-white group-hover:text-gold transition">
                   Create New Website
                 </p>
-                <p className="text-sm text-[#C8FF00]/50 mt-1">
+                <p className="text-sm text-gold/50 mt-1">
                   Start with a blank site or template
                 </p>
               </button>
@@ -818,33 +818,33 @@ export default function BuilderPage() {
       <div className="space-y-4">
         <h2 className="text-xl font-semibold text-white">Templates</h2>
         {templatesLoading ? (
-          <p className="text-[#C8FF00]/50 text-sm">Loading templates...</p>
+          <p className="text-gold/50 text-sm">Loading templates...</p>
         ) : templates.length === 0 ? (
-          <p className="text-[#C8FF00]/50 text-sm">No templates available yet.</p>
+          <p className="text-gold/50 text-sm">No templates available yet.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {templates.map((template) => (
               <div
                 key={template.id}
-                className="p-6 bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl hover:border-[#C8FF00]/30 transition group"
+                className="p-6 bg-obsidian-soft border border-gold/10 rounded-xl hover:border-gold/30 transition group"
               >
-                <div className="h-32 bg-linear-to-br from-[#C8FF00]/10 to-[#07070A] rounded-sm mb-4 flex items-center justify-center overflow-hidden">
+                <div className="h-32 bg-linear-to-br from-gold/10 to-obsidian rounded-sm mb-4 flex items-center justify-center overflow-hidden">
                   {template.previewImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={template.previewImage} alt={template.name} className="h-full w-full object-cover" />
                   ) : (
-                    <Globe className="w-12 h-12 text-[#C8FF00]/20 group-hover:text-[#C8FF00]/40 transition" />
+                    <Globe className="w-12 h-12 text-gold/20 group-hover:text-gold/40 transition" />
                   )}
                 </div>
-                <p className="font-semibold text-white group-hover:text-[#C8FF00] transition">
+                <p className="font-semibold text-white group-hover:text-gold transition">
                   {template.name}
                 </p>
                 {template.category && (
-                  <p className="text-xs text-[#C8FF00]/50 mt-1 capitalize">{template.category}</p>
+                  <p className="text-xs text-gold/50 mt-1 capitalize">{template.category}</p>
                 )}
                 <button
                   onClick={() => handleUseTemplate(template)}
-                  className="mt-3 w-full px-3 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-sm text-sm font-medium hover:bg-[#C8FF00]/30 transition"
+                  className="mt-3 w-full px-3 py-2 bg-gold/20 text-gold rounded-sm text-sm font-medium hover:bg-gold/30 transition"
                 >
                   Use Template
                 </button>

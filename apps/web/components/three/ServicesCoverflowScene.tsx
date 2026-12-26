@@ -5,7 +5,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 
-const GOLD = '#C8FF00'
+const GOLD = '#E1B854'
 
 export interface CoverflowPhoto {
   src: string

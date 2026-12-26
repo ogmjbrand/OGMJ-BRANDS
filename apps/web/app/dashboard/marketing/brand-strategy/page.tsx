@@ -108,7 +108,7 @@ export default function BrandStrategyPage() {
                   onChange={(e) => setForm((f) => ({ ...f, [field.key]: e.target.value }))}
                   placeholder={field.placeholder}
                   rows={2}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
               ) : (
                 <input
@@ -116,7 +116,7 @@ export default function BrandStrategyPage() {
                   value={form[field.key] || ''}
                   onChange={(e) => setForm((f) => ({ ...f, [field.key]: e.target.value }))}
                   placeholder={field.placeholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                  className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
                 />
               )}
             </div>
@@ -124,7 +124,7 @@ export default function BrandStrategyPage() {
           <button
             type="submit"
             disabled={generating}
-            className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Sparkles className={`h-4 w-4 ${generating ? 'animate-pulse' : ''}`} />
             {generating ? 'Generating…' : strategy ? 'Regenerate strategy' : 'Generate strategy'}
@@ -144,8 +144,8 @@ export default function BrandStrategyPage() {
             <SectionPanel title="Customer Personas">
               <div className="grid gap-3 sm:grid-cols-2">
                 {generated.personas.map((p, i) => (
-                  <div key={i} className="rounded-xl bg-[#11151E] px-4 py-3">
-                    <p className="text-sm font-semibold text-[#C8FF00]">{p.name}</p>
+                  <div key={i} className="rounded-xl bg-obsidian-panel px-4 py-3">
+                    <p className="text-sm font-semibold text-gold">{p.name}</p>
                     <p className="mt-1 text-sm text-[#F8F9FA]/70">{p.summary}</p>
                   </div>
                 ))}
@@ -157,7 +157,7 @@ export default function BrandStrategyPage() {
             <SectionPanel title="SWOT Analysis">
               <div className="grid gap-3 sm:grid-cols-2">
                 {(['strengths', 'weaknesses', 'opportunities', 'threats'] as const).map((key) => (
-                  <div key={key} className="rounded-xl bg-[#11151E] px-4 py-3">
+                  <div key={key} className="rounded-xl bg-obsidian-panel px-4 py-3">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F8F9FA]/50">{key}</p>
                     <ul className="mt-2 space-y-1 text-sm text-[#F8F9FA]/70">
                       {(generated.swot?.[key] || []).map((item, i) => (
@@ -184,7 +184,7 @@ export default function BrandStrategyPage() {
             <SectionPanel title="Content Pillars">
               <div className="flex flex-wrap gap-2">
                 {generated.contentPillars.map((pillar, i) => (
-                  <span key={i} className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-3 py-1.5 text-xs text-[#C8FF00]">
+                  <span key={i} className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1.5 text-xs text-gold">
                     {pillar}
                   </span>
                 ))}
@@ -196,8 +196,8 @@ export default function BrandStrategyPage() {
             <SectionPanel title="12-Month Roadmap">
               <div className="space-y-2">
                 {generated.roadmap.map((item, i) => (
-                  <div key={i} className="flex gap-3 rounded-xl bg-[#11151E] px-4 py-2.5 text-sm">
-                    <span className="w-24 shrink-0 font-medium text-[#C8FF00]">{item.month}</span>
+                  <div key={i} className="flex gap-3 rounded-xl bg-obsidian-panel px-4 py-2.5 text-sm">
+                    <span className="w-24 shrink-0 font-medium text-gold">{item.month}</span>
                     <span className="text-[#F8F9FA]/70">{item.focus}</span>
                   </div>
                 ))}
@@ -209,7 +209,7 @@ export default function BrandStrategyPage() {
             <SectionPanel title="KPIs to track">
               <div className="flex flex-wrap gap-2">
                 {generated.kpis.map((kpi, i) => (
-                  <span key={i} className="rounded-full border border-white/10 bg-[#11151E] px-3 py-1.5 text-xs text-[#F8F9FA]/70">
+                  <span key={i} className="rounded-full border border-white/10 bg-obsidian-panel px-3 py-1.5 text-xs text-[#F8F9FA]/70">
                     {kpi}
                   </span>
                 ))}

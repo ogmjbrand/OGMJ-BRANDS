@@ -131,11 +131,11 @@ export default function ContactsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">Contacts</h1>
-          <p className="text-[#C8FF00]/70 mt-2">Manage your CRM contacts</p>
+          <p className="text-gold/70 mt-2">Manage your CRM contacts</p>
         </div>
         <button 
           onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition">
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition">
           <Plus className="w-5 h-5" />
           Add Contact
         </button>
@@ -143,13 +143,13 @@ export default function ContactsPage() {
 
       {/* Search Bar */}
       <div className="relative">
-        <Search className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+        <Search className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search contacts..."
-          className="w-full pl-10 pr-4 py-2.5 bg-[#0E1116] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]/60 transition"
+          className="w-full pl-10 pr-4 py-2.5 bg-obsidian-soft border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold/60 transition"
         />
       </div>
 
@@ -162,20 +162,20 @@ export default function ContactsPage() {
       )}
 
       {/* Contacts Table */}
-      <div className="bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl overflow-hidden">
+      <div className="bg-obsidian-soft border border-gold/10 rounded-xl overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center p-12">
             <div className="text-center space-y-4">
-              <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-              <p className="text-[#C8FF00]/70">Loading contacts...</p>
+              <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+              <p className="text-gold/70">Loading contacts...</p>
             </div>
           </div>
         ) : contacts.length === 0 ? (
           <div className="p-12 text-center">
-            <p className="text-[#C8FF00]/70 mb-4">No contacts yet</p>
+            <p className="text-gold/70 mb-4">No contacts yet</p>
             <button
               onClick={() => setShowModal(true)}
-              className="px-4 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/30 transition"
+              className="px-4 py-2 bg-gold/20 text-gold rounded-lg font-medium hover:bg-gold/30 transition"
             >
               Add your first contact
             </button>
@@ -184,7 +184,7 @@ export default function ContactsPage() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#C8FF00]/10 bg-[#07070A]">
+                <tr className="border-b border-gold/10 bg-obsidian">
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Name</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Email</th>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-white">Phone</th>
@@ -196,23 +196,23 @@ export default function ContactsPage() {
               </thead>
               <tbody>
                 {contacts.map((contact) => (
-                  <tr key={contact.id} className="border-b border-[#C8FF00]/10 hover:bg-[#07070A]/50 transition">
+                  <tr key={contact.id} className="border-b border-gold/10 hover:bg-obsidian/50 transition">
                     <td className="px-6 py-4">
                       <div>
                         <p className="font-medium text-white">
                           {contact.first_name} {contact.last_name}
                         </p>
-                        <p className="text-sm text-[#C8FF00]/50">{contact.job_title}</p>
+                        <p className="text-sm text-gold/50">{contact.job_title}</p>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-[#C8FF00]/70">{contact.email}</td>
-                    <td className="px-6 py-4 text-sm text-[#C8FF00]/70">{contact.phone || '—'}</td>
+                    <td className="px-6 py-4 text-sm text-gold/70">{contact.email}</td>
+                    <td className="px-6 py-4 text-sm text-gold/70">{contact.phone || '—'}</td>
                     <td className="px-6 py-4">
                       <span className={`text-xs font-semibold px-2 py-1 rounded-sm ${getStatusColor(contact.status)}`}>
                         {contact.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-[#C8FF00]/70">{contact.lead_score || 0}</td>
+                    <td className="px-6 py-4 text-sm text-gold/70">{contact.lead_score || 0}</td>
                     <td className="px-6 py-4">
                       <TagPicker
                         availableTags={tags}
@@ -225,7 +225,7 @@ export default function ContactsPage() {
                     <td className="px-6 py-4 text-right relative">
                       <button
                         onClick={() => setOpenMenuId(openMenuId === contact.id ? null : contact.id)}
-                        className="p-2 text-[#C8FF00]/50 hover:text-[#C8FF00] rounded-lg hover:bg-[#C8FF00]/10 transition"
+                        className="p-2 text-gold/50 hover:text-gold rounded-lg hover:bg-gold/10 transition"
                       >
                         <MoreHorizontal className="w-5 h-5" />
                       </button>
@@ -235,13 +235,13 @@ export default function ContactsPage() {
                           <Portal>
                             <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
                           </Portal>
-                          <div className="absolute right-6 top-12 z-20 w-36 rounded-lg border border-[#C8FF00]/20 bg-[#0E1116] py-1 shadow-xl text-left">
+                          <div className="absolute right-6 top-12 z-20 w-36 rounded-lg border border-gold/20 bg-obsidian-soft py-1 shadow-xl text-left">
                             <button
                               onClick={() => {
                                 setOpenMenuId(null);
                                 setEditingContact(contact);
                               }}
-                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-gold/10 transition"
                             >
                               Edit
                             </button>
@@ -250,7 +250,7 @@ export default function ContactsPage() {
                                 setOpenMenuId(null);
                                 setNotesContact(contact);
                               }}
-                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-[#C8FF00]/10 transition"
+                              className="w-full px-4 py-2 text-left text-sm text-white hover:bg-gold/10 transition"
                             >
                               Notes
                             </button>
@@ -307,7 +307,7 @@ function getStatusColor(status: string): string {
     inactive: 'bg-gray-500/20 text-gray-400',
     archived: 'bg-red-500/20 text-red-400',
   };
-  return colors[status] || 'bg-[#C8FF00]/20 text-[#C8FF00]';
+  return colors[status] || 'bg-gold/20 text-gold';
 }
 
 

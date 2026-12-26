@@ -30,7 +30,7 @@ function getStatusColor(status: string) {
     case 'closed':
       return 'bg-gray-500/20 text-gray-400';
     default:
-      return 'bg-[#C8FF00]/20 text-[#C8FF00]';
+      return 'bg-gold/20 text-gold';
   }
 }
 
@@ -45,7 +45,7 @@ function getPriorityColor(priority: string) {
     case 'low':
       return 'bg-green-500/20 text-green-400';
     default:
-      return 'bg-[#C8FF00]/20 text-[#C8FF00]';
+      return 'bg-gold/20 text-gold';
   }
 }
 
@@ -137,8 +137,8 @@ export default function SupportTicketDetailPage() {
     return (
       <div className="flex items-center justify-center p-12">
         <div className="space-y-4 text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#C8FF00]/20 border-t-[#C8FF00]" />
-          <p className="text-[#C8FF00]/70">Loading ticket...</p>
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-gold/20 border-t-gold" />
+          <p className="text-gold/70">Loading ticket...</p>
         </div>
       </div>
     );
@@ -150,7 +150,7 @@ export default function SupportTicketDetailPage() {
         <div className="space-y-4 text-center">
           <AlertCircle className="mx-auto h-12 w-12 text-red-400" />
           <p className="text-red-400">{error || 'Ticket not found'}</p>
-          <button onClick={() => router.push('/dashboard/support')} className="rounded-lg bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90">
+          <button onClick={() => router.push('/dashboard/support')} className="rounded-lg bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500">
             Back to tickets
           </button>
         </div>
@@ -160,14 +160,14 @@ export default function SupportTicketDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Link href="/dashboard/support" className="inline-flex items-center gap-2 text-sm text-[#C8FF00]/70 transition hover:text-[#C8FF00]">
+      <Link href="/dashboard/support" className="inline-flex items-center gap-2 text-sm text-gold/70 transition hover:text-gold">
         <ArrowLeft className="h-4 w-4" /> Back to tickets
       </Link>
 
-      <div className="rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6">
+      <div className="rounded-[1.6rem] border border-gold/10 bg-obsidian-soft p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-sm text-[#C8FF00]/70">{ticket.ticketNumber}</p>
+            <p className="font-mono text-sm text-gold/70">{ticket.ticketNumber}</p>
             <h1 className="mt-1 text-2xl font-semibold text-white">{ticket.subject}</h1>
             {ticket.description && <p className="mt-3 whitespace-pre-wrap text-sm text-[#F8F9FA]/70">{ticket.description}</p>}
             <p className="mt-3 text-xs text-[#F8F9FA]/50">Opened {new Date(ticket.createdAt).toLocaleString()}</p>
@@ -180,7 +180,7 @@ export default function SupportTicketDetailPage() {
               className={`rounded-full border-none px-3 py-1.5 text-xs font-medium capitalize outline-hidden disabled:opacity-60 ${getStatusColor(ticket.status)}`}
             >
               {STATUS_OPTIONS.map((s) => (
-                <option key={s} value={s} className="bg-[#0E1116] text-white">{s.replace('_', ' ')}</option>
+                <option key={s} value={s} className="bg-obsidian-soft text-white">{s.replace('_', ' ')}</option>
               ))}
             </select>
             <select
@@ -190,14 +190,14 @@ export default function SupportTicketDetailPage() {
               className={`rounded-full border-none px-3 py-1.5 text-xs font-medium capitalize outline-hidden disabled:opacity-60 ${getPriorityColor(ticket.priority)}`}
             >
               {PRIORITY_OPTIONS.map((p) => (
-                <option key={p} value={p} className="bg-[#0E1116] text-white">{p}</option>
+                <option key={p} value={p} className="bg-obsidian-soft text-white">{p}</option>
               ))}
             </select>
           </div>
         </div>
       </div>
 
-      <div className="rounded-[1.6rem] border border-[#C8FF00]/10 bg-[#0E1116] p-6">
+      <div className="rounded-[1.6rem] border border-gold/10 bg-obsidian-soft p-6">
         <h2 className="text-lg font-semibold text-white">Conversation</h2>
         <div className="mt-4 space-y-4">
           {replies.length === 0 ? (
@@ -209,7 +209,7 @@ export default function SupportTicketDetailPage() {
                 <div key={reply.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                   <div
                     className={`max-w-[80%] whitespace-pre-wrap rounded-[1.1rem] px-4 py-3 text-sm leading-6 ${
-                      isMine ? 'bg-[#C8FF00]/15 text-white' : 'border border-[#C8FF00]/10 bg-[#11151E] text-[#F8F9FA]/85'
+                      isMine ? 'bg-gold/15 text-white' : 'border border-gold/10 bg-obsidian-panel text-[#F8F9FA]/85'
                     }`}
                   >
                     <p>{reply.body}</p>
@@ -228,12 +228,12 @@ export default function SupportTicketDetailPage() {
             onChange={(e) => setReplyText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSendReply()}
             placeholder="Write a reply..."
-            className="flex-1 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-4 py-2 text-white outline-hidden placeholder:text-[#F8F9FA]/40 focus:border-[#C8FF00]"
+            className="flex-1 rounded-full border border-gold/10 bg-obsidian px-4 py-2 text-white outline-hidden placeholder:text-[#F8F9FA]/40 focus:border-gold"
           />
           <button
             onClick={handleSendReply}
             disabled={sendingReply || !replyText.trim()}
-            className="rounded-full bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full bg-crimson px-4 py-2 font-semibold text-white transition hover:bg-crimson-500 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Send className="h-4 w-4" />
           </button>

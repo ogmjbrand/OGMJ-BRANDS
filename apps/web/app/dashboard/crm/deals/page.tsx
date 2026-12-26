@@ -152,7 +152,7 @@ export default function DealsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">Deals Pipeline</h1>
-          <p className="text-[#C8FF00]/70 mt-2">Track your sales pipeline</p>
+          <p className="text-gold/70 mt-2">Track your sales pipeline</p>
         </div>
         <button
           onClick={() => {
@@ -160,7 +160,7 @@ export default function DealsPage() {
             setCreateStageId(undefined);
             setShowCreateModal(true);
           }}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition">
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition">
           <Plus className="w-5 h-5" />
           New Deal
         </button>
@@ -177,8 +177,8 @@ export default function DealsPage() {
       {loading ? (
         <div className="flex items-center justify-center p-12">
           <div className="text-center space-y-4">
-            <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-            <p className="text-[#C8FF00]/70">Loading deals...</p>
+            <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+            <p className="text-gold/70">Loading deals...</p>
           </div>
         </div>
       ) : (
@@ -186,12 +186,12 @@ export default function DealsPage() {
           {stages.map((stage) => (
             <div
               key={stage.id}
-              className="min-w-[300px] bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl p-4 space-y-4"
+              className="min-w-[300px] bg-obsidian-soft border border-gold/10 rounded-xl p-4 space-y-4"
             >
               {/* Stage Header */}
               <div>
                 <h3 className="font-semibold text-white">{stage.name}</h3>
-                <p className="text-xs text-[#C8FF00]/50 mt-1">
+                <p className="text-xs text-gold/50 mt-1">
                   {(dealsByStage[stage.id] || []).length} deals
                 </p>
               </div>
@@ -199,23 +199,23 @@ export default function DealsPage() {
               {/* Deals List */}
               <div className="space-y-3">
                 {(dealsByStage[stage.id] || []).length === 0 ? (
-                  <div className="p-8 text-center text-[#C8FF00]/50 text-sm">
+                  <div className="p-8 text-center text-gold/50 text-sm">
                     No deals
                   </div>
                 ) : (
                   dealsByStage[stage.id].map((deal) => (
                     <div
                       key={deal.id}
-                      className="relative p-3 bg-[#07070A] rounded-lg border border-[#C8FF00]/10 hover:border-[#C8FF00]/30 transition group"
+                      className="relative p-3 bg-obsidian rounded-lg border border-gold/10 hover:border-gold/30 transition group"
                     >
                       <div className="flex items-start justify-between mb-2">
-                        <h4 className="font-medium text-white text-sm group-hover:text-[#C8FF00] transition">
+                        <h4 className="font-medium text-white text-sm group-hover:text-gold transition">
                           {deal.title}
                         </h4>
                         <button
                           title="More options"
                           onClick={() => setOpenMenuId(openMenuId === deal.id ? null : deal.id)}
-                          className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] transition"
+                          className="p-1 text-gold/50 hover:text-gold transition"
                         >
                           <MoreHorizontal className="w-4 h-4" />
                         </button>
@@ -225,13 +225,13 @@ export default function DealsPage() {
                             <Portal>
                               <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
                             </Portal>
-                            <div className="absolute right-0 top-8 z-20 w-32 rounded-lg border border-[#C8FF00]/20 bg-[#0E1116] py-1 shadow-xl text-left">
+                            <div className="absolute right-0 top-8 z-20 w-32 rounded-lg border border-gold/20 bg-obsidian-soft py-1 shadow-xl text-left">
                               <button
                                 onClick={() => {
                                   setOpenMenuId(null);
                                   setEditingDeal(deal);
                                 }}
-                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
+                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-gold/10 transition"
                               >
                                 Edit
                               </button>
@@ -240,7 +240,7 @@ export default function DealsPage() {
                                   setOpenMenuId(null);
                                   setNotesDeal(deal);
                                 }}
-                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-[#C8FF00]/10 transition"
+                                className="w-full px-3 py-2 text-left text-xs text-white hover:bg-gold/10 transition"
                               >
                                 Notes
                               </button>
@@ -254,7 +254,7 @@ export default function DealsPage() {
                           </>
                         )}
                       </div>
-                      <p className="text-sm text-[#C8FF00] font-semibold">
+                      <p className="text-sm text-gold font-semibold">
                         {deal.value} {deal.currency}
                       </p>
                       <div className="mt-2">
@@ -267,7 +267,7 @@ export default function DealsPage() {
                         />
                       </div>
                       <div className="flex items-center justify-between mt-2">
-                        <span className="text-xs text-[#C8FF00]/50">
+                        <span className="text-xs text-gold/50">
                           {deal.probability}% prob
                         </span>
                         <span
@@ -276,7 +276,7 @@ export default function DealsPage() {
                               ? 'bg-green-500/20 text-green-400'
                               : deal.status === 'lost'
                               ? 'bg-red-500/20 text-red-400'
-                              : 'bg-[#C8FF00]/20 text-[#C8FF00]'
+                              : 'bg-gold/20 text-gold'
                           }`}
                         >
                           {deal.status}
@@ -290,7 +290,7 @@ export default function DealsPage() {
               {/* Add Deal Button */}
               <button
                 onClick={() => openCreateModalForStage(stage.id)}
-                className="w-full p-3 border-2 border-dashed border-[#C8FF00]/20 rounded-lg text-[#C8FF00]/50 hover:text-[#C8FF00] hover:border-[#C8FF00]/50 transition text-sm"
+                className="w-full p-3 border-2 border-dashed border-gold/20 rounded-lg text-gold/50 hover:text-gold hover:border-gold/50 transition text-sm"
               >
                 + Add Deal
               </button>

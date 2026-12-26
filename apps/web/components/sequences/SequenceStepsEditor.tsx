@@ -97,40 +97,40 @@ export function SequenceStepsEditor({ sequenceId, sequenceName, onClose }: Seque
   return (
     <Portal>
       <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-        <div className="bg-[#0E1116] border border-[#C8FF00]/20 rounded-lg w-full max-w-2xl max-h-[85vh] overflow-y-auto">
-          <div className="flex items-center justify-between p-6 border-b border-[#C8FF00]/10">
+        <div className="bg-obsidian-soft border border-gold/20 rounded-lg w-full max-w-2xl max-h-[85vh] overflow-y-auto">
+          <div className="flex items-center justify-between p-6 border-b border-gold/10">
             <div>
               <h2 className="text-xl font-bold text-white">Edit sequence steps</h2>
-              <p className="text-sm text-[#C8FF00]/50">{sequenceName}</p>
+              <p className="text-sm text-gold/50">{sequenceName}</p>
             </div>
-            <button onClick={onClose} className="text-[#C8FF00]/50 hover:text-[#C8FF00]">
+            <button onClick={onClose} className="text-gold/50 hover:text-gold">
               <X className="w-5 h-5" />
             </button>
           </div>
 
           <div className="p-6 space-y-3">
-            {loading && <p className="text-sm text-[#C8FF00]/50">Loading steps…</p>}
+            {loading && <p className="text-sm text-gold/50">Loading steps…</p>}
             {error && <p className="text-sm text-red-400">{error}</p>}
 
             {!loading && steps.length === 0 && editingStepId === null && (
-              <p className="text-sm text-[#C8FF00]/50">No steps yet. Add the first one below.</p>
+              <p className="text-sm text-gold/50">No steps yet. Add the first one below.</p>
             )}
 
             {steps.map((step, index) => (
-              <div key={step.id} className="border border-[#C8FF00]/10 rounded-sm p-4">
+              <div key={step.id} className="border border-gold/10 rounded-sm p-4">
                 {editingStepId === step.id ? (
                   <StepForm form={form} setForm={setForm} onSave={handleSave} onCancel={() => setEditingStepId(null)} />
                 ) : (
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <div className="p-2 bg-[#C8FF00]/10 rounded-sm">
-                        <Mail className="w-4 h-4 text-[#C8FF00]" />
+                      <div className="p-2 bg-gold/10 rounded-sm">
+                        <Mail className="w-4 h-4 text-gold" />
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-white">
                           Step {index + 1}: {step.subject}
                         </p>
-                        <p className="text-xs text-[#C8FF00]/50">
+                        <p className="text-xs text-gold/50">
                           Sends {step.delay_days || 0}d {step.delay_hours || 0}h after enrollment
                         </p>
                       </div>
@@ -139,7 +139,7 @@ export function SequenceStepsEditor({ sequenceId, sequenceName, onClose }: Seque
                       <button
                         onClick={() => handleMove(index, -1)}
                         disabled={index === 0}
-                        className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] disabled:opacity-20 disabled:cursor-not-allowed"
+                        className="p-1 text-gold/50 hover:text-gold disabled:opacity-20 disabled:cursor-not-allowed"
                         title="Move up"
                       >
                         <ChevronUp className="w-4 h-4" />
@@ -147,14 +147,14 @@ export function SequenceStepsEditor({ sequenceId, sequenceName, onClose }: Seque
                       <button
                         onClick={() => handleMove(index, 1)}
                         disabled={index === steps.length - 1}
-                        className="p-1 text-[#C8FF00]/50 hover:text-[#C8FF00] disabled:opacity-20 disabled:cursor-not-allowed"
+                        className="p-1 text-gold/50 hover:text-gold disabled:opacity-20 disabled:cursor-not-allowed"
                         title="Move down"
                       >
                         <ChevronDown className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => startEdit(step)}
-                        className="px-2 py-1 text-xs font-semibold text-[#C8FF00] hover:bg-[#C8FF00]/10 rounded-sm"
+                        className="px-2 py-1 text-xs font-semibold text-gold hover:bg-gold/10 rounded-sm"
                       >
                         Edit
                       </button>
@@ -172,13 +172,13 @@ export function SequenceStepsEditor({ sequenceId, sequenceName, onClose }: Seque
             ))}
 
             {editingStepId === 'new' ? (
-              <div className="border border-[#C8FF00]/10 rounded-sm p-4">
+              <div className="border border-gold/10 rounded-sm p-4">
                 <StepForm form={form} setForm={setForm} onSave={handleSave} onCancel={() => setEditingStepId(null)} />
               </div>
             ) : (
               <button
                 onClick={() => startEdit()}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-[#C8FF00]/20 rounded-sm text-sm font-semibold text-[#C8FF00] hover:bg-[#C8FF00]/5 transition"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-gold/20 rounded-sm text-sm font-semibold text-gold hover:bg-gold/5 transition"
               >
                 <Plus className="w-4 h-4" />
                 Add step
@@ -209,46 +209,46 @@ function StepForm({
         placeholder="Subject line"
         value={form.subject}
         onChange={(e) => setForm({ ...form, subject: e.target.value })}
-        className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white text-sm"
+        className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-sm text-white text-sm"
       />
       <textarea
         placeholder="Email body (HTML)"
         value={form.html_body}
         onChange={(e) => setForm({ ...form, html_body: e.target.value })}
         rows={4}
-        className="w-full px-3 py-2 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white text-sm"
+        className="w-full px-3 py-2 bg-obsidian border border-gold/20 rounded-sm text-white text-sm"
       />
       <div className="flex items-center gap-3">
-        <label className="text-xs text-[#C8FF00]/50">Send after</label>
+        <label className="text-xs text-gold/50">Send after</label>
         <input
           type="number"
           min={0}
           value={form.delay_days}
           onChange={(e) => setForm({ ...form, delay_days: Number(e.target.value) })}
-          className="w-16 px-2 py-1 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white text-sm"
+          className="w-16 px-2 py-1 bg-obsidian border border-gold/20 rounded-sm text-white text-sm"
         />
-        <span className="text-xs text-[#C8FF00]/50">days</span>
+        <span className="text-xs text-gold/50">days</span>
         <input
           type="number"
           min={0}
           max={23}
           value={form.delay_hours}
           onChange={(e) => setForm({ ...form, delay_hours: Number(e.target.value) })}
-          className="w-16 px-2 py-1 bg-[#07070A] border border-[#C8FF00]/20 rounded-sm text-white text-sm"
+          className="w-16 px-2 py-1 bg-obsidian border border-gold/20 rounded-sm text-white text-sm"
         />
-        <span className="text-xs text-[#C8FF00]/50">hours</span>
+        <span className="text-xs text-gold/50">hours</span>
       </div>
       <div className="flex gap-2">
         <button
           onClick={onCancel}
-          className="flex-1 px-3 py-2 border border-[#C8FF00]/20 rounded-sm text-white text-sm hover:bg-[#C8FF00]/10"
+          className="flex-1 px-3 py-2 border border-gold/20 rounded-sm text-white text-sm hover:bg-gold/10"
         >
           Cancel
         </button>
         <button
           onClick={onSave}
           disabled={!form.subject.trim() || !form.html_body.trim()}
-          className="flex-1 px-3 py-2 bg-[#C8FF00] text-black rounded-sm font-semibold text-sm hover:bg-[#C8FF00]/90 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex-1 px-3 py-2 bg-crimson text-white rounded-sm font-semibold text-sm hover:bg-crimson-500 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Save step
         </button>

@@ -213,12 +213,12 @@ export default function ScriptWorkspace({
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold text-white">{heading}</h2>
-        <p className="text-sm text-[#C8FF00]/60 mt-1">{description}</p>
+        <p className="text-sm text-gold/60 mt-1">{description}</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
         {/* Generation form */}
-        <form onSubmit={handleGenerate} className="space-y-4 rounded-2xl border border-[#C8FF00]/10 bg-[#0E1116] p-5">
+        <form onSubmit={handleGenerate} className="space-y-4 rounded-2xl border border-gold/10 bg-obsidian-soft p-5">
           {generateError && (
             <div className="flex items-start gap-2 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -226,36 +226,36 @@ export default function ScriptWorkspace({
             </div>
           )}
 
-          <label className="block space-y-1.5 text-sm text-[#C8FF00]/70">
+          <label className="block space-y-1.5 text-sm text-gold/70">
             {promptLabel}
             <textarea
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               rows={5}
               placeholder={promptPlaceholder}
-              className="w-full rounded-xl border border-[#C8FF00]/15 bg-[#07070A] px-3 py-2.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/50"
+              className="w-full rounded-xl border border-gold/15 bg-obsidian px-3 py-2.5 text-sm text-white outline-hidden focus:border-gold/50"
             />
           </label>
 
           <div className="grid grid-cols-2 gap-3">
-            <label className="block space-y-1.5 text-sm text-[#C8FF00]/70">
+            <label className="block space-y-1.5 text-sm text-gold/70">
               Video type
               <select
                 value={videoType}
                 onChange={(e) => setVideoType(e.target.value)}
-                className="w-full rounded-xl border border-[#C8FF00]/15 bg-[#07070A] px-3 py-2.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/50"
+                className="w-full rounded-xl border border-gold/15 bg-obsidian px-3 py-2.5 text-sm text-white outline-hidden focus:border-gold/50"
               >
                 {VIDEO_TYPES.map((t) => (
                   <option key={t} value={t}>{t}</option>
                 ))}
               </select>
             </label>
-            <label className="block space-y-1.5 text-sm text-[#C8FF00]/70">
+            <label className="block space-y-1.5 text-sm text-gold/70">
               Style
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
-                className="w-full rounded-xl border border-[#C8FF00]/15 bg-[#07070A] px-3 py-2.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/50"
+                className="w-full rounded-xl border border-gold/15 bg-obsidian px-3 py-2.5 text-sm text-white outline-hidden focus:border-gold/50"
               >
                 {STYLES.map((s) => (
                   <option key={s} value={s}>{s}</option>
@@ -265,26 +265,26 @@ export default function ScriptWorkspace({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <label className="block space-y-1.5 text-sm text-[#C8FF00]/70">
+            <label className="block space-y-1.5 text-sm text-gold/70">
               Aspect ratio
               <select
                 value={aspectRatio}
                 onChange={(e) => setAspectRatio(e.target.value as '16:9' | '9:16' | '1:1')}
-                className="w-full rounded-xl border border-[#C8FF00]/15 bg-[#07070A] px-3 py-2.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/50"
+                className="w-full rounded-xl border border-gold/15 bg-obsidian px-3 py-2.5 text-sm text-white outline-hidden focus:border-gold/50"
               >
                 {ASPECT_RATIOS.map((a) => (
                   <option key={a.value} value={a.value}>{a.label}</option>
                 ))}
               </select>
             </label>
-            <label className="block space-y-1.5 text-sm text-[#C8FF00]/70">
+            <label className="block space-y-1.5 text-sm text-gold/70">
               Target duration (sec)
               <input
                 type="number"
                 min={5}
                 value={targetDuration}
                 onChange={(e) => setTargetDuration(e.target.value)}
-                className="w-full rounded-xl border border-[#C8FF00]/15 bg-[#07070A] px-3 py-2.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/50"
+                className="w-full rounded-xl border border-gold/15 bg-obsidian px-3 py-2.5 text-sm text-white outline-hidden focus:border-gold/50"
               />
             </label>
           </div>
@@ -292,26 +292,26 @@ export default function ScriptWorkspace({
           <button
             type="submit"
             disabled={generating}
-            className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#C8FF00] py-3 text-sm font-semibold text-[#07070A] hover:bg-[#C8FF00]/90 disabled:opacity-60 transition"
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-crimson py-3 text-sm font-semibold text-white hover:bg-crimson-500 disabled:opacity-60 transition"
           >
             {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             {generating ? 'Generating script…' : 'Generate script & storyboard'}
           </button>
 
           {/* Past projects */}
-          <div className="pt-2 border-t border-[#C8FF00]/10">
-            <p className="text-xs uppercase tracking-wide text-[#C8FF00]/40 mt-3 mb-2">Previous projects</p>
+          <div className="pt-2 border-t border-gold/10">
+            <p className="text-xs uppercase tracking-wide text-gold/40 mt-3 mb-2">Previous projects</p>
             {loadingProjects ? (
-              <p className="text-sm text-[#C8FF00]/40">Loading…</p>
+              <p className="text-sm text-gold/40">Loading…</p>
             ) : projects.length === 0 ? (
-              <p className="text-sm text-[#C8FF00]/40">No projects yet.</p>
+              <p className="text-sm text-gold/40">No projects yet.</p>
             ) : (
               <div className="space-y-1.5 max-h-48 overflow-y-auto">
                 {projects.map((p) => (
                   <div
                     key={p.id}
                     className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 cursor-pointer transition ${
-                      selectedProject?.id === p.id ? 'bg-[#C8FF00]/10 text-white' : 'text-[#C8FF00]/70 hover:bg-white/5'
+                      selectedProject?.id === p.id ? 'bg-gold/10 text-white' : 'text-gold/70 hover:bg-white/5'
                     }`}
                     onClick={() => { setSelectedProject(p); setRenderNotice(null); }}
                   >
@@ -319,7 +319,7 @@ export default function ScriptWorkspace({
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); handleDeleteProject(p.id); }}
-                      className="text-[#C8FF00]/30 hover:text-red-400 shrink-0"
+                      className="text-gold/30 hover:text-red-400 shrink-0"
                       aria-label="Delete project"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -332,9 +332,9 @@ export default function ScriptWorkspace({
         </form>
 
         {/* Review panel */}
-        <div className="rounded-2xl border border-[#C8FF00]/10 bg-[#0E1116] p-5">
+        <div className="rounded-2xl border border-gold/10 bg-obsidian-soft p-5">
           {!selectedProject || !selectedProject.script ? (
-            <div className="flex h-full min-h-[300px] flex-col items-center justify-center text-center text-[#C8FF00]/40">
+            <div className="flex h-full min-h-[300px] flex-col items-center justify-center text-center text-gold/40">
               <Sparkles className="h-10 w-10 mb-3" />
               <p>Generate a script to review scenes, captions and thumbnails here.</p>
             </div>
@@ -342,14 +342,14 @@ export default function ScriptWorkspace({
             <div className="space-y-5">
               <div>
                 <h3 className="text-lg font-semibold text-white">{selectedProject.script.title}</h3>
-                <p className="text-sm text-[#C8FF00]/60 italic mt-1">"{selectedProject.script.hook}"</p>
+                <p className="text-sm text-gold/60 italic mt-1">"{selectedProject.script.hook}"</p>
               </div>
 
               <div className="space-y-3">
                 {selectedProject.script.scenes.map((scene, idx) => (
-                  <div key={idx} className="rounded-xl border border-[#C8FF00]/10 bg-[#07070A] p-3 space-y-2">
+                  <div key={idx} className="rounded-xl border border-gold/10 bg-obsidian p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#C8FF00]">Scene {scene.sceneNumber}</span>
+                      <span className="text-xs font-semibold text-gold">Scene {scene.sceneNumber}</span>
                       <div className="flex items-center gap-2">
                         {scene.renderStatus === 'pending' && (
                           <span className="flex items-center gap-1 text-xs text-amber-300">
@@ -364,17 +364,17 @@ export default function ScriptWorkspace({
                         {scene.renderStatus === 'failed' && (
                           <span className="text-xs text-red-400" title={scene.renderError}>Failed</span>
                         )}
-                        <span className="text-xs text-[#C8FF00]/40">{scene.durationSeconds}s</span>
+                        <span className="text-xs text-gold/40">{scene.durationSeconds}s</span>
                       </div>
                     </div>
                     <p className="text-sm text-white/80">{scene.description}</p>
-                    <label className="block text-xs text-[#C8FF00]/50">
+                    <label className="block text-xs text-gold/50">
                       Narration
                       <textarea
                         value={scene.narration}
                         onChange={(e) => updateScene(idx, { narration: e.target.value })}
                         rows={2}
-                        className="mt-1 w-full rounded-lg border border-[#C8FF00]/10 bg-[#0E1116] px-2 py-1.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/40"
+                        className="mt-1 w-full rounded-lg border border-gold/10 bg-obsidian-soft px-2 py-1.5 text-sm text-white outline-hidden focus:border-gold/40"
                       />
                     </label>
                     {scene.voiceoverStatus === 'completed' && scene.voiceoverUrl && (
@@ -383,13 +383,13 @@ export default function ScriptWorkspace({
                     {scene.voiceoverStatus === 'failed' && (
                       <p className="text-xs text-red-400" title={scene.voiceoverError}>Voiceover failed</p>
                     )}
-                    <label className="block text-xs text-[#C8FF00]/50">
+                    <label className="block text-xs text-gold/50">
                       Visual prompt
                       <textarea
                         value={scene.visualPrompt}
                         onChange={(e) => updateScene(idx, { visualPrompt: e.target.value })}
                         rows={2}
-                        className="mt-1 w-full rounded-lg border border-[#C8FF00]/10 bg-[#0E1116] px-2 py-1.5 text-sm text-white outline-hidden focus:border-[#C8FF00]/40"
+                        className="mt-1 w-full rounded-lg border border-gold/10 bg-obsidian-soft px-2 py-1.5 text-sm text-white outline-hidden focus:border-gold/40"
                       />
                     </label>
                   </div>
@@ -397,18 +397,18 @@ export default function ScriptWorkspace({
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#C8FF00]/10 bg-[#07070A] p-3">
-                  <p className="text-xs uppercase tracking-wide text-[#C8FF00]/40 mb-1.5">Thumbnail concepts</p>
+                <div className="rounded-xl border border-gold/10 bg-obsidian p-3">
+                  <p className="text-xs uppercase tracking-wide text-gold/40 mb-1.5">Thumbnail concepts</p>
                   <ul className="space-y-1 text-sm text-white/70">
                     {selectedProject.script.thumbnailConcepts.map((t, i) => <li key={i}>• {t}</li>)}
                   </ul>
                 </div>
-                <div className="rounded-xl border border-[#C8FF00]/10 bg-[#07070A] p-3">
-                  <p className="text-xs uppercase tracking-wide text-[#C8FF00]/40 mb-1.5 flex items-center gap-1">
+                <div className="rounded-xl border border-gold/10 bg-obsidian p-3">
+                  <p className="text-xs uppercase tracking-wide text-gold/40 mb-1.5 flex items-center gap-1">
                     <Hash className="h-3 w-3" /> Social caption
                   </p>
                   <p className="text-sm text-white/70">{selectedProject.script.socialCaption}</p>
-                  <p className="text-xs text-[#C8FF00]/50 mt-1.5">{selectedProject.script.hashtags.join(' ')}</p>
+                  <p className="text-xs text-gold/50 mt-1.5">{selectedProject.script.hashtags.join(' ')}</p>
                 </div>
               </div>
 
@@ -451,14 +451,14 @@ export default function ScriptWorkspace({
                 <button
                   onClick={handleSaveEdits}
                   disabled={savingEdits || selectedProject.status === 'rendering'}
-                  className="flex-1 rounded-xl border border-[#C8FF00]/20 py-2.5 text-sm font-medium text-[#C8FF00] hover:bg-[#C8FF00]/10 disabled:opacity-60 transition"
+                  className="flex-1 rounded-xl border border-gold/20 py-2.5 text-sm font-medium text-gold hover:bg-gold/10 disabled:opacity-60 transition"
                 >
                   {savingEdits ? 'Saving…' : 'Save edits'}
                 </button>
                 <button
                   onClick={handleGenerateVoiceovers}
                   disabled={generatingVoiceovers || selectedProject.status === 'rendering'}
-                  className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-[#C8FF00]/20 py-2.5 text-sm font-medium text-[#C8FF00] hover:bg-[#C8FF00]/10 disabled:opacity-60 transition"
+                  className="flex-1 flex items-center justify-center gap-2 rounded-xl border border-gold/20 py-2.5 text-sm font-medium text-gold hover:bg-gold/10 disabled:opacity-60 transition"
                 >
                   {generatingVoiceovers ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mic className="h-4 w-4" />}
                   {generatingVoiceovers ? 'Generating…' : 'Generate voiceovers'}
@@ -466,7 +466,7 @@ export default function ScriptWorkspace({
                 <button
                   onClick={handleRender}
                   disabled={rendering || selectedProject.status === 'rendering'}
-                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[#C8FF00] py-2.5 text-sm font-semibold text-[#07070A] hover:bg-[#C8FF00]/90 disabled:opacity-60 transition"
+                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-crimson py-2.5 text-sm font-semibold text-white hover:bg-crimson-500 disabled:opacity-60 transition"
                 >
                   {rendering || selectedProject.status === 'rendering' ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCcw className="h-4 w-4" />}
                   {rendering ? 'Submitting…' : selectedProject.status === 'rendering' ? 'Rendering…' : 'Generate video'}

@@ -54,8 +54,8 @@ export default function AcceptInvitePage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#07070A] px-4">
-      <div className="w-full max-w-md space-y-6 rounded-4xl border border-[#C8FF00]/10 bg-[#0E1116]/90 p-8 text-center shadow-2xl shadow-black/40">
+    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4">
+      <div className="w-full max-w-md space-y-6 rounded-4xl border border-gold/10 bg-obsidian-soft/90 p-8 text-center shadow-2xl shadow-black/40">
         <Image
           src="/brand/ogmj-mark.png"
           alt="OGMJ Brands"
@@ -67,7 +67,7 @@ export default function AcceptInvitePage() {
 
         {status === 'loading' && (
           <div className="space-y-3">
-            <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#C8FF00]" />
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />
             <p className="text-sm text-[#F8F9FA]/60">Checking your invitation…</p>
           </div>
         )}
@@ -79,13 +79,13 @@ export default function AcceptInvitePage() {
             <div className="flex flex-col gap-3">
               <Link
                 href={`/login?redirectTo=${encodeURIComponent(`/invite/${token}`)}`}
-                className="rounded-xl bg-[#C8FF00] px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+                className="rounded-xl bg-crimson px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500"
               >
                 Sign in
               </Link>
               <Link
                 href={`/signup?redirectTo=${encodeURIComponent(`/invite/${token}`)}`}
-                className="rounded-xl border border-[#C8FF00]/20 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/5"
+                className="rounded-xl border border-gold/20 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/5"
               >
                 Create an account
               </Link>
@@ -98,7 +98,7 @@ export default function AcceptInvitePage() {
             <h1 className="text-xl font-semibold text-white">You've been invited to join a team</h1>
             {invitation ? (
               <p className="text-sm text-[#F8F9FA]/60">
-                Join as <span className="font-medium capitalize text-[#C8FF00]">{invitation.role}</span>
+                Join as <span className="font-medium capitalize text-gold">{invitation.role}</span>
               </p>
             ) : (
               <p className="text-sm text-[#F8F9FA]/60">Accept below to join the team.</p>
@@ -106,7 +106,7 @@ export default function AcceptInvitePage() {
             <button
               type="button"
               onClick={handleAccept}
-              className="w-full rounded-xl bg-[#C8FF00] px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+              className="w-full rounded-xl bg-crimson px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-crimson-500"
             >
               Accept invitation
             </button>
@@ -115,14 +115,14 @@ export default function AcceptInvitePage() {
 
         {status === 'accepting' && (
           <div className="space-y-3">
-            <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#C8FF00]" />
+            <Loader2 className="mx-auto h-6 w-6 animate-spin text-gold" />
             <p className="text-sm text-[#F8F9FA]/60">Joining the team…</p>
           </div>
         )}
 
         {status === 'accepted' && (
           <div className="space-y-3">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-[#10B981]" />
+            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald" />
             <p className="text-sm text-white">You're in. Redirecting to your dashboard…</p>
           </div>
         )}
@@ -132,7 +132,7 @@ export default function AcceptInvitePage() {
             <AlertCircle className="mx-auto h-8 w-8 text-red-400" />
             <p className="text-sm text-white">This invitation is no longer valid.</p>
             {error ? <p className="text-xs text-red-400">{error}</p> : null}
-            <Link href="/dashboard" className="inline-block text-sm font-medium text-[#C8FF00] hover:text-[#C8FF00]/80">
+            <Link href="/dashboard" className="inline-block text-sm font-medium text-gold hover:text-gold/80">
               Go to dashboard
             </Link>
           </div>

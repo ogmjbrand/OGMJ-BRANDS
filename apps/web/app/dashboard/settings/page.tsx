@@ -51,7 +51,7 @@ export default function SettingsPage() {
     currency: 'NGN',
     timezone: 'Africa/Lagos',
     phone: '',
-    brandColor: '#C8FF00',
+    brandColor: '#E1B854',
   });
   const [businessLoading, setBusinessLoading] = useState(true);
   const [businessError, setBusinessError] = useState<string | null>(null);
@@ -73,7 +73,7 @@ export default function SettingsPage() {
           currency: result.data.currency || 'NGN',
           timezone: result.data.timezone || 'Africa/Lagos',
           phone: result.data.phone || '',
-          brandColor: result.data.brandColor || '#C8FF00',
+          brandColor: result.data.brandColor || '#E1B854',
         });
       } else {
         setBusinessError(result.error?.message || 'Failed to load business settings');
@@ -411,8 +411,8 @@ export default function SettingsPage() {
     return (
       <div className="flex items-center justify-center p-12">
         <div className="space-y-4 text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#C8FF00]/20 border-t-[#C8FF00]" />
-          <p className="text-[#C8FF00]/70">Loading settings...</p>
+          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-gold/20 border-t-gold" />
+          <p className="text-gold/70">Loading settings...</p>
         </div>
       </div>
     );
@@ -420,9 +420,9 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
             <Sparkles className="h-4 w-4" /> Control center
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Keep your account, billing and team preferences tightly managed.</h1>
@@ -436,9 +436,9 @@ export default function SettingsPage() {
         <MetricCard title="Team" value={businesses.length.toString()} description="Businesses connected to your workspace" icon={Users} accent="slate" trend="Managed" />
       </div>
 
-      <div className="flex flex-wrap gap-2 rounded-[1.4rem] border border-[#C8FF00]/10 bg-[#0E1116]/90 p-2">
+      <div className="flex flex-wrap gap-2 rounded-[1.4rem] border border-gold/10 bg-obsidian-soft/90 p-2">
         {tabs.map((tab) => (
-          <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === tab.id ? 'bg-[#C8FF00] text-[#07070A]' : 'text-[#C8FF00] hover:bg-[#C8FF00]/10'}`}>
+          <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${activeTab === tab.id ? 'bg-crimson text-white' : 'text-gold hover:bg-crimson/10'}`}>
             {tab.icon}
             {tab.label}
           </button>
@@ -453,16 +453,16 @@ export default function SettingsPage() {
               {success && <div className="rounded-[1.1rem] border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-400">{success}</div>}
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-[#C8FF00]">Full name</label>
-                  <input id="fullName" type="text" value={profileForm.fullName} onChange={(e) => setProfileForm((prev) => ({ ...prev, fullName: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" />
+                  <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-gold">Full name</label>
+                  <input id="fullName" type="text" value={profileForm.fullName} onChange={(e) => setProfileForm((prev) => ({ ...prev, fullName: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" />
                 </div>
                 <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#C8FF00]">Email</label>
-                  <input id="email" type="email" value={profileForm.email} disabled className="w-full cursor-not-allowed rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-[#C8FF00]/50" />
-                  <p className="mt-1 text-xs text-[#C8FF00]/50">Email cannot be changed here.</p>
+                  <label htmlFor="email" className="mb-2 block text-sm font-medium text-gold">Email</label>
+                  <input id="email" type="email" value={profileForm.email} disabled className="w-full cursor-not-allowed rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-gold/50" />
+                  <p className="mt-1 text-xs text-gold/50">Email cannot be changed here.</p>
                 </div>
               </div>
-              <button type="submit" disabled={saving} className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:bg-[#C8FF00]/50">
+              <button type="submit" disabled={saving} className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:bg-crimson/50">
                 {saving ? 'Saving...' : 'Save changes'}
               </button>
             </form>
@@ -474,58 +474,58 @@ export default function SettingsPage() {
         {activeTab === 'business' && (
           <SectionPanel title="Business profile" subtitle="Details used across invoices, documents and your workspace">
             {businessLoading ? (
-              <p className="text-sm text-[#C8FF00]/60">Loading business settings...</p>
+              <p className="text-sm text-gold/60">Loading business settings...</p>
             ) : !currentBusiness ? (
-              <p className="text-sm text-[#C8FF00]/60">Select a business to manage its settings.</p>
+              <p className="text-sm text-gold/60">Select a business to manage its settings.</p>
             ) : (
               <form onSubmit={handleBusinessUpdate} className="space-y-6">
                 {businessError && <div className="rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{businessError}</div>}
                 {businessSuccess && <div className="rounded-[1.1rem] border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-400">{businessSuccess}</div>}
                 <div className="space-y-4">
                   <div>
-                    <label htmlFor="businessName" className="mb-2 block text-sm font-medium text-[#C8FF00]">Business name *</label>
-                    <input id="businessName" type="text" value={businessForm.name} onChange={(e) => setBusinessForm((prev) => ({ ...prev, name: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" required />
+                    <label htmlFor="businessName" className="mb-2 block text-sm font-medium text-gold">Business name *</label>
+                    <input id="businessName" type="text" value={businessForm.name} onChange={(e) => setBusinessForm((prev) => ({ ...prev, name: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" required />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="industry" className="mb-2 block text-sm font-medium text-[#C8FF00]">Industry</label>
-                      <input id="industry" type="text" value={businessForm.industry} onChange={(e) => setBusinessForm((prev) => ({ ...prev, industry: e.target.value }))} placeholder="e.g. Branding, Software, Retail" className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" />
+                      <label htmlFor="industry" className="mb-2 block text-sm font-medium text-gold">Industry</label>
+                      <input id="industry" type="text" value={businessForm.industry} onChange={(e) => setBusinessForm((prev) => ({ ...prev, industry: e.target.value }))} placeholder="e.g. Branding, Software, Retail" className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" />
                     </div>
                     <div>
-                      <label htmlFor="country" className="mb-2 block text-sm font-medium text-[#C8FF00]">Country</label>
-                      <input id="country" type="text" value={businessForm.country} onChange={(e) => setBusinessForm((prev) => ({ ...prev, country: e.target.value }))} placeholder="e.g. Nigeria" className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" />
+                      <label htmlFor="country" className="mb-2 block text-sm font-medium text-gold">Country</label>
+                      <input id="country" type="text" value={businessForm.country} onChange={(e) => setBusinessForm((prev) => ({ ...prev, country: e.target.value }))} placeholder="e.g. Nigeria" className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" />
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="currency" className="mb-2 block text-sm font-medium text-[#C8FF00]">Currency</label>
-                      <select id="currency" value={businessForm.currency} onChange={(e) => setBusinessForm((prev) => ({ ...prev, currency: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]">
+                      <label htmlFor="currency" className="mb-2 block text-sm font-medium text-gold">Currency</label>
+                      <select id="currency" value={businessForm.currency} onChange={(e) => setBusinessForm((prev) => ({ ...prev, currency: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold">
                         {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="timezone" className="mb-2 block text-sm font-medium text-[#C8FF00]">Timezone</label>
-                      <select id="timezone" value={businessForm.timezone} onChange={(e) => setBusinessForm((prev) => ({ ...prev, timezone: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]">
+                      <label htmlFor="timezone" className="mb-2 block text-sm font-medium text-gold">Timezone</label>
+                      <select id="timezone" value={businessForm.timezone} onChange={(e) => setBusinessForm((prev) => ({ ...prev, timezone: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold">
                         {TIMEZONES.map((tz) => <option key={tz} value={tz}>{tz}</option>)}
                       </select>
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="businessPhone" className="mb-2 block text-sm font-medium text-[#C8FF00]">Phone</label>
-                      <input id="businessPhone" type="tel" value={businessForm.phone} onChange={(e) => setBusinessForm((prev) => ({ ...prev, phone: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" />
+                      <label htmlFor="businessPhone" className="mb-2 block text-sm font-medium text-gold">Phone</label>
+                      <input id="businessPhone" type="tel" value={businessForm.phone} onChange={(e) => setBusinessForm((prev) => ({ ...prev, phone: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" />
                     </div>
                     <div>
-                      <label htmlFor="brandColor" className="mb-2 block text-sm font-medium text-[#C8FF00]">Brand color</label>
-                      <p className="mb-2 text-xs text-[#C8FF00]/50">Used on your invoices and documents — separate from the dashboard's own theme.</p>
+                      <label htmlFor="brandColor" className="mb-2 block text-sm font-medium text-gold">Brand color</label>
+                      <p className="mb-2 text-xs text-gold/50">Used on your invoices and documents — separate from the dashboard's own theme.</p>
                       <div className="flex items-center gap-3">
-                        <input id="brandColor" type="color" value={businessForm.brandColor} onChange={(e) => setBusinessForm((prev) => ({ ...prev, brandColor: e.target.value }))} className="h-11 w-14 cursor-pointer rounded-lg border border-[#C8FF00]/10 bg-[#07070A]" />
-                        <input type="text" value={businessForm.brandColor} onChange={(e) => setBusinessForm((prev) => ({ ...prev, brandColor: e.target.value }))} className="flex-1 rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" />
+                        <input id="brandColor" type="color" value={businessForm.brandColor} onChange={(e) => setBusinessForm((prev) => ({ ...prev, brandColor: e.target.value }))} className="h-11 w-14 cursor-pointer rounded-lg border border-gold/10 bg-obsidian" />
+                        <input type="text" value={businessForm.brandColor} onChange={(e) => setBusinessForm((prev) => ({ ...prev, brandColor: e.target.value }))} className="flex-1 rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" />
                       </div>
                     </div>
                   </div>
                 </div>
-                <button type="submit" disabled={saving} className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:bg-[#C8FF00]/50">
+                <button type="submit" disabled={saving} className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:bg-crimson/50">
                   {saving ? 'Saving...' : 'Save changes'}
                 </button>
               </form>
@@ -535,12 +535,12 @@ export default function SettingsPage() {
 
         {activeTab === 'billing' && (
           <SectionPanel title="Plan and payment" subtitle="Manage your subscription and billing details">
-            <div className="rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+            <div className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-4">
               <p className="font-semibold text-white">Full billing management</p>
               <p className="mt-1 text-sm text-[#F8F9FA]/60">View your current plan, upgrade or downgrade, and manage payments through Paystack.</p>
               <Link
                 href="/dashboard/settings/billing"
-                className="mt-4 inline-block rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+                className="mt-4 inline-block rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
               >
                 Open billing settings
               </Link>
@@ -552,13 +552,13 @@ export default function SettingsPage() {
           <SectionPanel title="Team workspace" subtitle="The businesses linked to your account">
             <div className="space-y-3">
               {businesses.length > 0 ? businesses.map((business) => (
-                <div key={business.id} className="rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                <div key={business.id} className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                   <p className="font-semibold text-white">{business.name}</p>
                   <p className="mt-1 text-sm text-[#F8F9FA]/60 capitalize">
                     You are {business.role ? `a${business.role === 'owner' ? 'n' : ''} ${business.role}` : 'a member'} of this workspace.
                   </p>
                 </div>
-              )) : <p className="text-sm text-[#C8FF00]/60">No connected businesses yet.</p>}
+              )) : <p className="text-sm text-gold/60">No connected businesses yet.</p>}
             </div>
           </SectionPanel>
         )}
@@ -570,18 +570,18 @@ export default function SettingsPage() {
                 {error && <div className="rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
                 {success && <div className="rounded-[1.1rem] border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-400">{success}</div>}
                 <div>
-                  <label htmlFor="currentPassword" className="mb-2 block text-sm font-medium text-[#C8FF00]">Current password</label>
-                  <input id="currentPassword" type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" required />
+                  <label htmlFor="currentPassword" className="mb-2 block text-sm font-medium text-gold">Current password</label>
+                  <input id="currentPassword" type="password" value={passwordForm.currentPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, currentPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" required />
                 </div>
                 <div>
-                  <label htmlFor="newPassword" className="mb-2 block text-sm font-medium text-[#C8FF00]">New password</label>
-                  <input id="newPassword" type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" required />
+                  <label htmlFor="newPassword" className="mb-2 block text-sm font-medium text-gold">New password</label>
+                  <input id="newPassword" type="password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, newPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" required />
                 </div>
                 <div>
-                  <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-[#C8FF00]">Confirm new password</label>
-                  <input id="confirmPassword" type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden transition focus:border-[#C8FF00]" required />
+                  <label htmlFor="confirmPassword" className="mb-2 block text-sm font-medium text-gold">Confirm new password</label>
+                  <input id="confirmPassword" type="password" value={passwordForm.confirmPassword} onChange={(e) => setPasswordForm((prev) => ({ ...prev, confirmPassword: e.target.value }))} className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden transition focus:border-gold" required />
                 </div>
-                <button type="submit" disabled={saving} className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:bg-[#C8FF00]/50">{saving ? 'Changing...' : 'Change password'}</button>
+                <button type="submit" disabled={saving} className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:bg-crimson/50">{saving ? 'Changing...' : 'Change password'}</button>
               </form>
             </SectionPanel>
             <SectionPanel title="Two-factor authentication" subtitle="Add another layer of protection to your account">
@@ -591,25 +591,25 @@ export default function SettingsPage() {
                 <div className="space-y-4">
                   <p className="text-sm text-[#F8F9FA]/70">Scan this QR code with your authenticator app, then enter the 6-digit code it generates.</p>
                   <img src={mfaEnrollment.qrCode} alt="2FA QR code" className="h-40 w-40 rounded-lg bg-white p-2" />
-                  <p className="text-xs text-[#C8FF00]/60">Can&apos;t scan? Enter this code manually: <span className="font-mono">{mfaEnrollment.secret}</span></p>
+                  <p className="text-xs text-gold/60">Can&apos;t scan? Enter this code manually: <span className="font-mono">{mfaEnrollment.secret}</span></p>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={mfaCode}
                       onChange={(e) => setMfaCode(e.target.value)}
                       placeholder="123456"
-                      className="w-40 rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-4 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                      className="w-40 rounded-full border border-gold/10 bg-obsidian px-4 py-2 text-white outline-hidden focus:border-gold"
                     />
                     <button
                       onClick={handleVerifyMfa}
                       disabled={mfaLoading || !mfaCode.trim()}
-                      className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+                      className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                     >
                       {mfaLoading ? 'Verifying...' : 'Verify & enable'}
                     </button>
                     <button
                       onClick={() => { setMfaEnrollment(null); setMfaCode(''); setMfaError(null); }}
-                      className="rounded-full border border-[#C8FF00]/10 px-4 py-2 text-sm text-[#F8F9FA]/60 transition hover:text-white"
+                      className="rounded-full border border-gold/10 px-4 py-2 text-sm text-[#F8F9FA]/60 transition hover:text-white"
                     >
                       Cancel
                     </button>
@@ -630,7 +630,7 @@ export default function SettingsPage() {
                 <button
                   onClick={handleStartEnrollMfa}
                   disabled={mfaLoading}
-                  className="rounded-full bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+                  className="rounded-full bg-gold/10 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
                 >
                   {mfaLoading ? 'Starting...' : 'Enable 2FA'}
                 </button>
@@ -641,13 +641,13 @@ export default function SettingsPage() {
               {apiKeysError && <div className="mb-4 rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{apiKeysError}</div>}
 
               {revealedKey && (
-                <div className="mb-4 rounded-[1.1rem] border border-[#C8FF00]/30 bg-[#C8FF00]/5 p-4">
-                  <p className="text-sm font-medium text-[#C8FF00]">Copy this key now — you won&apos;t be able to see it again.</p>
+                <div className="mb-4 rounded-[1.1rem] border border-gold/30 bg-gold/5 p-4">
+                  <p className="text-sm font-medium text-gold">Copy this key now — you won&apos;t be able to see it again.</p>
                   <div className="mt-2 flex items-center gap-2">
-                    <code className="flex-1 overflow-x-auto rounded-lg bg-[#07070A] px-3 py-2 text-xs text-white">{revealedKey}</code>
+                    <code className="flex-1 overflow-x-auto rounded-lg bg-obsidian px-3 py-2 text-xs text-white">{revealedKey}</code>
                     <button
                       onClick={() => navigator.clipboard?.writeText(revealedKey)}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C8FF00]/20 text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-gold/20 text-gold transition hover:bg-gold/10"
                       title="Copy key"
                     >
                       <Copy className="h-4 w-4" />
@@ -664,7 +664,7 @@ export default function SettingsPage() {
                   <p className="text-sm text-[#F8F9FA]/60">No API keys yet.</p>
                 ) : (
                   apiKeys.map((key) => (
-                    <div key={key.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                    <div key={key.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                       <div>
                         <p className="font-semibold text-white">{key.name}</p>
                         <p className="mt-1 text-xs text-[#F8F9FA]/60">
@@ -687,13 +687,13 @@ export default function SettingsPage() {
               </div>
 
               {showCreateKeyForm ? (
-                <div className="mt-4 space-y-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                <div className="mt-4 space-y-3 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                   <input
                     type="text"
                     placeholder="Key name (e.g. Zapier integration)"
                     value={newKeyName}
                     onChange={(e) => setNewKeyName(e.target.value)}
-                    className="w-full rounded-full border border-[#C8FF00]/10 bg-[#07070A] px-4 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-full border border-gold/10 bg-obsidian px-4 py-2 text-sm text-white outline-hidden focus:border-gold"
                   />
                   <div className="flex gap-3">
                     {API_KEY_SCOPES.map((scope) => (
@@ -707,11 +707,11 @@ export default function SettingsPage() {
                     <button
                       onClick={handleCreateApiKey}
                       disabled={creatingKey || !newKeyName.trim()}
-                      className="rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+                      className="rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
                     >
                       {creatingKey ? 'Creating...' : 'Create key'}
                     </button>
-                    <button onClick={() => setShowCreateKeyForm(false)} className="rounded-full border border-[#C8FF00]/10 px-4 py-2 text-sm text-[#F8F9FA]/60 transition hover:text-white">
+                    <button onClick={() => setShowCreateKeyForm(false)} className="rounded-full border border-gold/10 px-4 py-2 text-sm text-[#F8F9FA]/60 transition hover:text-white">
                       Cancel
                     </button>
                   </div>
@@ -719,7 +719,7 @@ export default function SettingsPage() {
               ) : (
                 <button
                   onClick={() => setShowCreateKeyForm(true)}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/20"
                 >
                   <Key className="h-4 w-4" /> New API key
                 </button>
@@ -735,7 +735,7 @@ export default function SettingsPage() {
                   <p className="text-sm text-[#F8F9FA]/60">No tracked sessions yet.</p>
                 ) : (
                   sessions.map((session) => (
-                    <div key={session.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                    <div key={session.id} className="flex items-center justify-between gap-3 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                       <div>
                         <p className="font-semibold text-white">
                           {session.browser || 'Unknown browser'} on {session.os || 'Unknown OS'}
@@ -771,7 +771,7 @@ export default function SettingsPage() {
             <form onSubmit={handleNotificationsUpdate} className="space-y-4">
               {error && <div className="rounded-[1.1rem] border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
               {success && <div className="rounded-[1.1rem] border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-400">{success}</div>}
-              <div className="rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+              <div className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-semibold text-white">Email notifications</p>
@@ -780,7 +780,7 @@ export default function SettingsPage() {
                   <input id="emailNotifications" type="checkbox" checked={notificationsForm.emailNotifications} onChange={(e) => setNotificationsForm((prev) => ({ ...prev, emailNotifications: e.target.checked }))} className="h-5 w-5" aria-label="Enable email notifications" />
                 </div>
               </div>
-              <div className="rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+              <div className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-semibold text-white">Marketing updates</p>
@@ -789,7 +789,7 @@ export default function SettingsPage() {
                   <input id="marketingUpdates" type="checkbox" checked={notificationsForm.marketingUpdates} onChange={(e) => setNotificationsForm((prev) => ({ ...prev, marketingUpdates: e.target.checked }))} className="h-5 w-5" aria-label="Enable marketing updates" />
                 </div>
               </div>
-              <div className="rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+              <div className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-semibold text-white">Payment reminders</p>
@@ -798,7 +798,7 @@ export default function SettingsPage() {
                   <input id="paymentReminders" type="checkbox" checked={notificationsForm.paymentReminders} onChange={(e) => setNotificationsForm((prev) => ({ ...prev, paymentReminders: e.target.checked }))} className="h-5 w-5" aria-label="Enable payment reminders" />
                 </div>
               </div>
-              <button type="submit" disabled={saving} className="w-full rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:bg-[#C8FF00]/50">{saving ? 'Saving...' : 'Save preferences'}</button>
+              <button type="submit" disabled={saving} className="w-full rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:bg-crimson/50">{saving ? 'Saving...' : 'Save preferences'}</button>
             </form>
           </SectionPanel>
         )}
@@ -853,19 +853,19 @@ function BusinessPreferencesPanel({ businessId }: { businessId: string | undefin
   return (
     <SectionPanel title="Preferences" subtitle="Business-wide defaults used across the dashboard">
       {!businessId ? (
-        <p className="text-sm text-[#C8FF00]/60">Select a business to manage its preferences.</p>
+        <p className="text-sm text-gold/60">Select a business to manage its preferences.</p>
       ) : loading ? (
-        <p className="text-sm text-[#C8FF00]/60">Loading preferences...</p>
+        <p className="text-sm text-gold/60">Loading preferences...</p>
       ) : (
         <div className="space-y-5">
           {BUSINESS_PREFERENCE_DEFS.map((def) => {
             const current = rows[def.key] ?? def.default;
             const isDefault = rows[def.key] === undefined;
             return (
-              <div key={def.key} className="flex items-start justify-between gap-4 border-b border-[#C8FF00]/10 pb-4 last:border-0 last:pb-0">
+              <div key={def.key} className="flex items-start justify-between gap-4 border-b border-gold/10 pb-4 last:border-0 last:pb-0">
                 <div>
                   <p className="text-sm font-medium text-white">{def.label}</p>
-                  <p className="mt-0.5 text-xs text-[#C8FF00]/50">{def.description}</p>
+                  <p className="mt-0.5 text-xs text-gold/50">{def.description}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {def.type === 'boolean' && (
@@ -883,7 +883,7 @@ function BusinessPreferencesPanel({ businessId }: { businessId: string | undefin
                       value={String(current)}
                       disabled={savingKey === def.key}
                       onChange={(e) => handleChange(def.key, e.target.value)}
-                      className="rounded-[0.9rem] border border-[#C8FF00]/10 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                      className="rounded-[0.9rem] border border-gold/10 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
                     >
                       {def.options!.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -896,14 +896,14 @@ function BusinessPreferencesPanel({ businessId }: { businessId: string | undefin
                       value={Number(current)}
                       disabled={savingKey === def.key}
                       onChange={(e) => handleChange(def.key, Number(e.target.value))}
-                      className="w-24 rounded-[0.9rem] border border-[#C8FF00]/10 bg-[#07070A] px-3 py-2 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                      className="w-24 rounded-[0.9rem] border border-gold/10 bg-obsidian px-3 py-2 text-sm text-white outline-hidden focus:border-gold"
                     />
                   )}
                   {!isDefault && (
                     <button
                       onClick={() => handleReset(def.key)}
                       disabled={savingKey === def.key}
-                      className="text-xs text-[#C8FF00]/40 hover:text-[#C8FF00]"
+                      className="text-xs text-gold/40 hover:text-gold"
                     >
                       Reset
                     </button>

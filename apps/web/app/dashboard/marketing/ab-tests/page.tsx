@@ -23,7 +23,7 @@ const ENTITY_TYPES: { value: ABTestEntityType; label: string }[] = [
 
 const STATUS_STYLES: Record<string, string> = {
   draft: 'bg-[#F8F9FA]/10 text-[#F8F9FA]/60',
-  running: 'bg-[#C8FF00]/20 text-[#C8FF00]',
+  running: 'bg-gold/20 text-gold',
   completed: 'bg-emerald-500/20 text-emerald-300',
   stopped: 'bg-red-500/20 text-red-300',
 };
@@ -167,13 +167,13 @@ export default function ABTestsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">A/B Testing</h1>
-          <p className="text-[#C8FF00]/70 mt-2">
+          <p className="text-gold/70 mt-2">
             Test variants of email subject lines, campaigns, and content to see what performs best
           </p>
         </div>
         <button
           onClick={openCreateModal}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
         >
           <Plus className="w-5 h-5" />
           New Test
@@ -190,17 +190,17 @@ export default function ABTestsPage() {
       {loading ? (
         <div className="flex items-center justify-center p-12">
           <div className="text-center space-y-4">
-            <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
-            <p className="text-[#C8FF00]/70">Loading tests...</p>
+            <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
+            <p className="text-gold/70">Loading tests...</p>
           </div>
         </div>
       ) : tests.length === 0 ? (
-        <div className="p-12 text-center bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl">
-          <FlaskConical className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
-          <p className="text-[#C8FF00]/70 mb-4">No A/B tests yet</p>
+        <div className="p-12 text-center bg-obsidian-soft border border-gold/10 rounded-xl">
+          <FlaskConical className="mx-auto mb-4 h-12 w-12 text-gold/30" />
+          <p className="text-gold/70 mb-4">No A/B tests yet</p>
           <button
             onClick={openCreateModal}
-            className="px-4 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/30 transition"
+            className="px-4 py-2 bg-gold/20 text-gold rounded-lg font-medium hover:bg-gold/30 transition"
           >
             Create your first test
           </button>
@@ -208,12 +208,12 @@ export default function ABTestsPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {tests.map((test) => (
-            <div key={test.id} className="p-4 bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl space-y-3">
+            <div key={test.id} className="p-4 bg-obsidian-soft border border-gold/10 rounded-xl space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-semibold text-white">{test.name}</p>
-                  {test.description ? <p className="text-xs text-[#C8FF00]/50 mt-0.5">{test.description}</p> : null}
-                  <p className="text-xs text-[#C8FF00]/40 mt-1">
+                  {test.description ? <p className="text-xs text-gold/50 mt-0.5">{test.description}</p> : null}
+                  <p className="text-xs text-gold/40 mt-1">
                     {ENTITY_TYPES.find((e) => e.value === test.entity_type)?.label || test.entity_type}
                   </p>
                 </div>
@@ -236,7 +236,7 @@ export default function ABTestsPage() {
                   <span
                     key={i}
                     className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
-                      test.winner_variant === v.name ? 'bg-[#C8FF00]/30 text-[#C8FF00]' : 'bg-[#C8FF00]/10 text-[#C8FF00]/70'
+                      test.winner_variant === v.name ? 'bg-gold/30 text-gold' : 'bg-gold/10 text-gold/70'
                     }`}
                   >
                     {v.name}: {v.value}
@@ -246,17 +246,17 @@ export default function ABTestsPage() {
               </div>
 
               {test.confidence != null && (
-                <p className="text-xs text-[#C8FF00]/50 flex items-center gap-1">
+                <p className="text-xs text-gold/50 flex items-center gap-1">
                   <Trophy className="w-3 h-3" /> {test.confidence}% confidence
                 </p>
               )}
 
-              <div className="border-t border-[#C8FF00]/10 pt-3">
+              <div className="border-t border-gold/10 pt-3">
                 {test.status === 'draft' && (
                   <button
                     onClick={() => handleStart(test.id)}
                     disabled={actioningId === test.id}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF00] hover:text-[#C8FF00]/80 transition disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:text-gold/80 transition disabled:opacity-50"
                   >
                     <Play className="w-3.5 h-3.5" /> Start test
                   </button>
@@ -266,7 +266,7 @@ export default function ABTestsPage() {
                   <button
                     onClick={() => setOutcomeFor(test.id)}
                     disabled={actioningId === test.id}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C8FF00] hover:text-[#C8FF00]/80 transition disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:text-gold/80 transition disabled:opacity-50"
                   >
                     <Square className="w-3.5 h-3.5" /> Stop test
                   </button>
@@ -278,7 +278,7 @@ export default function ABTestsPage() {
                       <select
                         value={winnerChoice}
                         onChange={(e) => setWinnerChoice(e.target.value)}
-                        className="flex-1 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-2 py-1.5 text-xs text-white outline-hidden focus:border-[#C8FF00]"
+                        className="flex-1 rounded-lg border border-gold/20 bg-obsidian px-2 py-1.5 text-xs text-white outline-hidden focus:border-gold"
                       >
                         <option value="">No winner / inconclusive</option>
                         {test.variants.map((v) => (
@@ -294,20 +294,20 @@ export default function ABTestsPage() {
                         placeholder="Confidence %"
                         value={confidenceInput}
                         onChange={(e) => setConfidenceInput(e.target.value)}
-                        className="w-28 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-2 py-1.5 text-xs text-white outline-hidden focus:border-[#C8FF00]"
+                        className="w-28 rounded-lg border border-gold/20 bg-obsidian px-2 py-1.5 text-xs text-white outline-hidden focus:border-gold"
                       />
                     </div>
                     <div className="flex gap-2">
                       <button
                         onClick={() => setOutcomeFor(null)}
-                        className="flex-1 rounded-lg bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                        className="flex-1 rounded-lg bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold/70 transition hover:bg-gold/20"
                       >
                         Cancel
                       </button>
                       <button
                         onClick={() => handleStop(test.id, true)}
                         disabled={actioningId === test.id}
-                        className="flex-1 rounded-lg bg-[#C8FF00] px-3 py-1.5 text-xs font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                        className="flex-1 rounded-lg bg-crimson px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                       >
                         Confirm stop
                       </button>
@@ -316,7 +316,7 @@ export default function ABTestsPage() {
                 )}
 
                 {(test.status === 'completed' || test.status === 'stopped') && (
-                  <p className="text-xs text-[#C8FF00]/40">
+                  <p className="text-xs text-gold/40">
                     {test.status === 'completed' ? 'Completed' : 'Stopped'}
                     {test.ended_at ? ` on ${new Date(test.ended_at).toLocaleDateString()}` : ''}
                   </p>
@@ -330,9 +330,9 @@ export default function ABTestsPage() {
       {showModal && (
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6 max-h-[90vh] overflow-y-auto">
+            <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6 max-h-[90vh] overflow-y-auto">
               <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                <FlaskConical className="w-5 h-5 text-[#C8FF00]" />
+                <FlaskConical className="w-5 h-5 text-gold" />
                 New A/B test
               </h2>
               <form onSubmit={handleCreate} className="space-y-3">
@@ -342,19 +342,19 @@ export default function ABTestsPage() {
                   placeholder="Test name (e.g. Welcome email subject line)"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <textarea
                   placeholder="Description (optional)"
                   rows={2}
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <select
                   value={form.entity_type}
                   onChange={(e) => setForm((f) => ({ ...f, entity_type: e.target.value as ABTestEntityType }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 >
                   {ENTITY_TYPES.map((e) => (
                     <option key={e.value} value={e.value}>
@@ -368,11 +368,11 @@ export default function ABTestsPage() {
                   placeholder="Entity ID (the campaign/email this test runs against)"
                   value={form.entity_id}
                   onChange={(e) => setForm((f) => ({ ...f, entity_id: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
 
                 <div className="space-y-2">
-                  <label className="block text-xs text-[#C8FF00]/70">Variants</label>
+                  <label className="block text-xs text-gold/70">Variants</label>
                   {form.variants.map((v, i) => (
                     <div key={i} className="flex items-center gap-2">
                       <input
@@ -380,14 +380,14 @@ export default function ABTestsPage() {
                         placeholder="Name"
                         value={v.name}
                         onChange={(e) => updateVariant(i, 'name', e.target.value)}
-                        className="w-16 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-2 py-1.5 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                        className="w-16 rounded-lg border border-gold/20 bg-obsidian px-2 py-1.5 text-sm text-white outline-hidden focus:border-gold"
                       />
                       <input
                         type="text"
                         placeholder="Value (e.g. subject line text)"
                         value={v.value}
                         onChange={(e) => updateVariant(i, 'value', e.target.value)}
-                        className="flex-1 rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-2 py-1.5 text-sm text-white outline-hidden focus:border-[#C8FF00]"
+                        className="flex-1 rounded-lg border border-gold/20 bg-obsidian px-2 py-1.5 text-sm text-white outline-hidden focus:border-gold"
                       />
                       {form.variants.length > 2 && (
                         <button type="button" onClick={() => removeVariant(i)} className="text-red-400/60 hover:text-red-400 transition">
@@ -399,7 +399,7 @@ export default function ABTestsPage() {
                   <button
                     type="button"
                     onClick={addVariant}
-                    className="text-xs font-medium text-[#C8FF00] hover:text-[#C8FF00]/80 transition"
+                    className="text-xs font-medium text-gold hover:text-gold/80 transition"
                   >
                     + Add variant
                   </button>
@@ -409,14 +409,14 @@ export default function ABTestsPage() {
                   <button
                     type="button"
                     onClick={() => setShowModal(false)}
-                    className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                    className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                    className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                   >
                     {saving ? 'Creating…' : 'Create test'}
                   </button>

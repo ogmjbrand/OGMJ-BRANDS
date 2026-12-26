@@ -87,16 +87,16 @@ export default function SocialPage() {
   if (!businessId) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-gold" />
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
             <CalendarDays className="h-4 w-4" /> Social studio
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Keep your content calendar polished, strategic and on time.</h1>
@@ -128,28 +128,28 @@ export default function SocialPage() {
               rows={5}
               value={newMessage}
               onChange={(event) => setNewMessage(event.target.value)}
-              className="w-full rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#07070A] p-4 text-sm text-white outline-hidden transition focus:border-[#C8FF00]"
+              className="w-full rounded-[1.35rem] border border-gold/10 bg-obsidian p-4 text-sm text-white outline-hidden transition focus:border-gold"
               placeholder="Write the message for your next social post..."
             />
             <div className="grid gap-4 md:grid-cols-2">
-              <label className="space-y-2 text-sm text-[#C8FF00]/70">
+              <label className="space-y-2 text-sm text-gold/70">
                 Channel
                 <select
                   value={newChannel}
                   onChange={(event) => setNewChannel(event.target.value)}
-                  className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                  className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden"
                 >
                   {CHANNELS.map((channel) => (
                     <option key={channel}>{channel}</option>
                   ))}
                 </select>
               </label>
-              <label className="space-y-2 text-sm text-[#C8FF00]/70">
+              <label className="space-y-2 text-sm text-gold/70">
                 Connected account
                 <select
                   value={newAccountId}
                   onChange={(event) => setNewAccountId(event.target.value)}
-                  className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                  className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden"
                 >
                   <option value="">Unassigned</option>
                   {accounts.map((account) => (
@@ -161,19 +161,19 @@ export default function SocialPage() {
               </label>
             </div>
             <div className="grid gap-4 md:grid-cols-[1fr_auto]">
-              <label className="space-y-2 text-sm text-[#C8FF00]/70">
+              <label className="space-y-2 text-sm text-gold/70">
                 Publish date
                 <input
                   type="date"
                   value={newDate}
                   onChange={(event) => setNewDate(event.target.value)}
-                  className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                  className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden"
                 />
               </label>
               <button
                 onClick={handleSchedulePost}
                 disabled={scheduling || !newMessage.trim()}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C8FF00] px-6 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60 self-end"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60 self-end"
               >
                 <Plus className="h-4 w-4" /> {scheduling ? 'Scheduling...' : 'Schedule'}
               </button>
@@ -197,7 +197,7 @@ export default function SocialPage() {
         <SectionPanel title="Upcoming schedule" subtitle="The next posts already aligned to your calendar">
           {loading ? (
             <div className="flex items-center justify-center py-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+              <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-gold" />
             </div>
           ) : (
             <div className="space-y-3">
@@ -205,7 +205,7 @@ export default function SocialPage() {
                 <p className="py-8 text-center text-sm text-[#F8F9FA]/60">No posts scheduled yet.</p>
               ) : (
                 posts.slice(0, 3).map((post) => (
-                  <div key={post.id} className="rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                  <div key={post.id} className="rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4">
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <h3 className="text-sm font-semibold text-white">{post.platforms.join(', ') || 'Unassigned'}</h3>
@@ -213,7 +213,7 @@ export default function SocialPage() {
                           {post.scheduled_at ? new Date(post.scheduled_at).toLocaleDateString() : 'Draft'}
                         </p>
                       </div>
-                      <span className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8FF00]">
+                      <span className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
                         {post.status}
                       </span>
                     </div>
@@ -232,18 +232,18 @@ export default function SocialPage() {
             <p className="py-8 text-center text-sm text-[#F8F9FA]/60">No posts yet.</p>
           ) : (
             posts.map((post) => (
-              <div key={post.id} className="flex flex-col gap-2 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4 md:flex-row md:items-center md:justify-between">
+              <div key={post.id} className="flex flex-col gap-2 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="text-sm font-semibold text-white">
                     {post.platforms.join(', ') || 'Unassigned'}
                     {accountLabel(post.account_id) && (
-                      <span className="ml-2 text-xs font-normal text-[#C8FF00]/70">via {accountLabel(post.account_id)}</span>
+                      <span className="ml-2 text-xs font-normal text-gold/70">via {accountLabel(post.account_id)}</span>
                     )}
                   </p>
                   <p className="mt-1 text-sm text-[#F8F9FA]/60">{post.content}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-3 py-1 text-xs font-semibold text-[#C8FF00]">
+                  <span className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
                     {post.scheduled_at ? new Date(post.scheduled_at).toLocaleDateString() : 'Draft'}
                   </span>
                   <button
@@ -266,32 +266,32 @@ export default function SocialPage() {
             <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-200">{accountsError}</div>
           )}
           <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
-            <label className="space-y-2 text-sm text-[#C8FF00]/70">
+            <label className="space-y-2 text-sm text-gold/70">
               Platform
               <select
                 value={accountPlatform}
                 onChange={(event) => setAccountPlatform(event.target.value)}
-                className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden"
               >
                 {CHANNELS.map((channel) => (
                   <option key={channel}>{channel}</option>
                 ))}
               </select>
             </label>
-            <label className="space-y-2 text-sm text-[#C8FF00]/70">
+            <label className="space-y-2 text-sm text-gold/70">
               Account name
               <input
                 type="text"
                 value={accountName}
                 onChange={(event) => setAccountName(event.target.value)}
                 placeholder="@yourbrand"
-                className="w-full rounded-[1.1rem] border border-[#C8FF00]/10 bg-[#07070A] px-4 py-3 text-white outline-hidden"
+                className="w-full rounded-[1.1rem] border border-gold/10 bg-obsidian px-4 py-3 text-white outline-hidden"
               />
             </label>
             <button
               onClick={handleConnectAccount}
               disabled={connecting || !accountName.trim()}
-              className="inline-flex items-center justify-center gap-2 self-end rounded-full bg-[#C8FF00] px-6 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 self-end rounded-full bg-crimson px-6 py-3 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               <Link2 className="h-4 w-4" /> {connecting ? 'Adding...' : 'Add account'}
             </button>
@@ -299,7 +299,7 @@ export default function SocialPage() {
 
           {accountsLoading ? (
             <div className="flex items-center justify-center py-8">
-              <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+              <div className="h-6 w-6 animate-spin rounded-full border-b-2 border-gold" />
             </div>
           ) : accounts.length === 0 ? (
             <p className="py-8 text-center text-sm text-[#F8F9FA]/60">No accounts connected yet.</p>
@@ -308,12 +308,12 @@ export default function SocialPage() {
               {accounts.map((account) => (
                 <div
                   key={account.id}
-                  className="flex flex-col gap-2 rounded-[1.2rem] border border-[#C8FF00]/10 bg-[#11151E] p-4 md:flex-row md:items-center md:justify-between"
+                  className="flex flex-col gap-2 rounded-[1.2rem] border border-gold/10 bg-obsidian-panel p-4 md:flex-row md:items-center md:justify-between"
                 >
                   <div>
                     <p className="text-sm font-semibold text-white">
                       {account.account_name}
-                      <span className="ml-2 text-xs font-normal text-[#C8FF00]/70">{account.platform}</span>
+                      <span className="ml-2 text-xs font-normal text-gold/70">{account.platform}</span>
                     </p>
                     <p className="mt-1 text-sm text-[#F8F9FA]/60">{account.followers.toLocaleString()} followers</p>
                   </div>
@@ -321,7 +321,7 @@ export default function SocialPage() {
                     <span
                       className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                         account.is_active
-                          ? 'border-[#C8FF00]/20 bg-[#C8FF00]/10 text-[#C8FF00]'
+                          ? 'border-gold/20 bg-gold/10 text-gold'
                           : 'border-[#F8F9FA]/20 bg-[#F8F9FA]/10 text-[#F8F9FA]/60'
                       }`}
                     >
@@ -329,7 +329,7 @@ export default function SocialPage() {
                     </span>
                     <button
                       onClick={() => setAccountActive(account.id, !account.is_active)}
-                      className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 p-2 text-[#C8FF00] transition hover:bg-[#C8FF00]/20"
+                      className="rounded-full border border-gold/20 bg-gold/10 p-2 text-gold transition hover:bg-gold/20"
                       title={account.is_active ? 'Deactivate' : 'Activate'}
                     >
                       <Power className="h-4 w-4" />

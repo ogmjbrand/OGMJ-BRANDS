@@ -126,18 +126,18 @@ export default function WebhooksPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-bold text-white">Webhooks</h1>
-          <p className="text-[#C8FF00]/70 mt-2">Configure outbound webhooks for events in your business</p>
+          <p className="text-gold/70 mt-2">Configure outbound webhooks for events in your business</p>
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-[#C8FF00] text-[#07070A] rounded-lg font-semibold hover:bg-[#C8FF00]/90 transition"
+          className="flex items-center gap-2 px-4 py-2 bg-crimson text-white rounded-lg font-semibold hover:bg-crimson-500 transition"
         >
           <Plus className="w-5 h-5" />
           New Webhook
         </button>
       </div>
 
-      <div className="rounded-lg border border-[#C8FF00]/20 bg-[#C8FF00]/5 p-4 text-sm text-[#C8FF00]/70">
+      <div className="rounded-lg border border-gold/20 bg-gold/5 p-4 text-sm text-gold/70">
         Webhooks configured here are not fired yet — nothing in the app currently triggers a delivery. This page manages
         configuration only; wiring up actual event delivery is a separate, deliberately scoped piece of work.
       </div>
@@ -151,15 +151,15 @@ export default function WebhooksPage() {
 
       {loading ? (
         <div className="flex items-center justify-center p-12">
-          <div className="inline-block w-8 h-8 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
         </div>
       ) : webhooks.length === 0 ? (
-        <div className="bg-[#0E1116] border border-[#C8FF00]/10 rounded-xl p-12 text-center">
-          <WebhookIcon className="mx-auto mb-4 h-12 w-12 text-[#C8FF00]/30" />
-          <p className="text-[#C8FF00]/70 mb-4">No webhooks yet</p>
+        <div className="bg-obsidian-soft border border-gold/10 rounded-xl p-12 text-center">
+          <WebhookIcon className="mx-auto mb-4 h-12 w-12 text-gold/30" />
+          <p className="text-gold/70 mb-4">No webhooks yet</p>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-4 py-2 bg-[#C8FF00]/20 text-[#C8FF00] rounded-lg font-medium hover:bg-[#C8FF00]/30 transition"
+            className="px-4 py-2 bg-gold/20 text-gold rounded-lg font-medium hover:bg-gold/30 transition"
           >
             Create your first webhook
           </button>
@@ -167,7 +167,7 @@ export default function WebhooksPage() {
       ) : (
         <div className="space-y-3">
           {webhooks.map((webhook) => (
-            <div key={webhook.id} className="rounded-xl border border-[#C8FF00]/10 bg-[#0E1116] p-5">
+            <div key={webhook.id} className="rounded-xl border border-gold/10 bg-obsidian-soft p-5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -180,25 +180,25 @@ export default function WebhooksPage() {
                       {webhook.is_active ? 'Active' : 'Paused'}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#C8FF00]/60 truncate">{webhook.url}</p>
+                  <p className="mt-1 text-sm text-gold/60 truncate">{webhook.url}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {webhook.events.map((event) => (
-                      <span key={event} className="rounded-full bg-[#C8FF00]/10 px-2 py-0.5 text-xs text-[#C8FF00]">
+                      <span key={event} className="rounded-full bg-gold/10 px-2 py-0.5 text-xs text-gold">
                         {event}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-3 flex items-center gap-2 text-xs text-[#C8FF00]/50">
+                  <div className="mt-3 flex items-center gap-2 text-xs text-gold/50">
                     <span>Secret:</span>
-                    <code className="rounded bg-[#07070A] px-2 py-0.5">{webhook.secret?.slice(0, 12)}…</code>
-                    <button onClick={() => copySecret(webhook.secret)} title="Copy full secret" className="hover:text-[#C8FF00]">
+                    <code className="rounded bg-obsidian px-2 py-0.5">{webhook.secret?.slice(0, 12)}…</code>
+                    <button onClick={() => copySecret(webhook.secret)} title="Copy full secret" className="hover:text-gold">
                       <Copy className="h-3.5 w-3.5" />
                     </button>
-                    <button onClick={() => handleRegenerateSecret(webhook)} title="Regenerate secret" className="hover:text-[#C8FF00]">
+                    <button onClick={() => handleRegenerateSecret(webhook)} title="Regenerate secret" className="hover:text-gold">
                       <RefreshCw className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="mt-2 text-xs text-[#C8FF00]/40">
+                  <p className="mt-2 text-xs text-gold/40">
                     {webhook.last_fired_at ? `Last fired ${new Date(webhook.last_fired_at).toLocaleString()}` : 'Never fired'} ·{' '}
                     {webhook.failure_count} failure{webhook.failure_count === 1 ? '' : 's'}
                   </p>
@@ -207,13 +207,13 @@ export default function WebhooksPage() {
                   <button
                     onClick={() => openLogs(webhook)}
                     title="View delivery logs"
-                    className="rounded-lg border border-[#C8FF00]/20 p-2 text-[#F8F9FA]/70 hover:bg-[#C8FF00]/10 transition"
+                    className="rounded-lg border border-gold/20 p-2 text-[#F8F9FA]/70 hover:bg-gold/10 transition"
                   >
                     <History className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => handleToggleActive(webhook)}
-                    className="rounded-lg border border-[#C8FF00]/20 px-3 py-2 text-xs font-medium text-[#F8F9FA]/70 hover:bg-[#C8FF00]/10 transition"
+                    className="rounded-lg border border-gold/20 px-3 py-2 text-xs font-medium text-[#F8F9FA]/70 hover:bg-gold/10 transition"
                   >
                     {webhook.is_active ? 'Pause' : 'Activate'}
                   </button>
@@ -234,7 +234,7 @@ export default function WebhooksPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-md rounded-2xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+            <div className="w-full max-w-md rounded-2xl border border-gold/20 bg-obsidian-soft p-6">
               <h2 className="mb-4 text-xl font-bold text-white">New webhook</h2>
               <div className="space-y-4">
                 <input
@@ -242,17 +242,17 @@ export default function WebhooksPage() {
                   placeholder="Name (e.g. Order notifications)"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold"
                 />
                 <input
                   type="text"
                   placeholder="https://example.com/webhook"
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-4 py-2.5 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-4 py-2.5 text-white outline-hidden focus:border-gold"
                 />
                 <div>
-                  <p className="mb-2 text-xs font-medium text-[#C8FF00]/60">Events</p>
+                  <p className="mb-2 text-xs font-medium text-gold/60">Events</p>
                   <div className="flex flex-wrap gap-2">
                     {EVENTS.map((event) => (
                       <button
@@ -261,8 +261,8 @@ export default function WebhooksPage() {
                         onClick={() => toggleNewEvent(event)}
                         className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                           newEvents.includes(event)
-                            ? 'bg-[#C8FF00] text-[#07070A]'
-                            : 'bg-[#07070A] text-[#C8FF00]/60 border border-[#C8FF00]/20'
+                            ? 'bg-crimson text-white'
+                            : 'bg-obsidian text-gold/60 border border-gold/20'
                         }`}
                       >
                         {event}
@@ -279,14 +279,14 @@ export default function WebhooksPage() {
                     setNewUrl('');
                     setNewEvents([]);
                   }}
-                  className="flex-1 rounded-lg border border-[#C8FF00]/20 px-4 py-2 text-white hover:bg-[#C8FF00]/10 transition"
+                  className="flex-1 rounded-lg border border-gold/20 px-4 py-2 text-white hover:bg-gold/10 transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCreate}
                   disabled={!newName.trim() || !newUrl.trim() || newEvents.length === 0 || creating}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 font-semibold text-[#07070A] hover:bg-[#C8FF00]/90 transition disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-crimson px-4 py-2 font-semibold text-white hover:bg-crimson-500 transition disabled:opacity-50"
                 >
                   {creating ? 'Creating…' : 'Create'}
                 </button>
@@ -301,20 +301,20 @@ export default function WebhooksPage() {
         <Portal>
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs" onClick={() => setLogsWebhook(null)}>
             <div
-              className="w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-2xl border border-[#C8FF00]/20 bg-[#0E1116] p-6"
+              className="w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-2xl border border-gold/20 bg-obsidian-soft p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <h2 className="mb-4 text-xl font-bold text-white">{logsWebhook.name} — delivery log</h2>
               {logsLoading ? (
                 <div className="flex items-center justify-center p-8">
-                  <div className="inline-block w-6 h-6 border-4 border-[#C8FF00]/20 border-t-[#C8FF00] rounded-full animate-spin"></div>
+                  <div className="inline-block w-6 h-6 border-4 border-gold/20 border-t-gold rounded-full animate-spin"></div>
                 </div>
               ) : logs.length === 0 ? (
-                <p className="text-sm text-[#C8FF00]/50">No deliveries logged yet.</p>
+                <p className="text-sm text-gold/50">No deliveries logged yet.</p>
               ) : (
                 <div className="space-y-2">
                   {logs.map((log) => (
-                    <div key={log.id} className="rounded-lg border border-[#C8FF00]/10 bg-[#07070A] p-3 text-sm">
+                    <div key={log.id} className="rounded-lg border border-gold/10 bg-obsidian p-3 text-sm">
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-white">{log.event}</span>
                         <span
@@ -323,20 +323,20 @@ export default function WebhooksPage() {
                               ? 'bg-green-500/20 text-green-400'
                               : log.status === 'failed'
                               ? 'bg-red-500/20 text-red-400'
-                              : 'bg-[#C8FF00]/20 text-[#C8FF00]'
+                              : 'bg-gold/20 text-gold'
                           }`}
                         >
                           {log.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#C8FF00]/50">{new Date(log.fired_at).toLocaleString()}</p>
+                      <p className="mt-1 text-xs text-gold/50">{new Date(log.fired_at).toLocaleString()}</p>
                     </div>
                   ))}
                 </div>
               )}
               <button
                 onClick={() => setLogsWebhook(null)}
-                className="mt-4 w-full rounded-lg border border-[#C8FF00]/20 px-4 py-2 text-white hover:bg-[#C8FF00]/10 transition"
+                className="mt-4 w-full rounded-lg border border-gold/20 px-4 py-2 text-white hover:bg-gold/10 transition"
               >
                 Close
               </button>

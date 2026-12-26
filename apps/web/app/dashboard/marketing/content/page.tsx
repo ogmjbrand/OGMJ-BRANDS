@@ -87,7 +87,7 @@ export default function ContentStudioPage() {
             <select
               value={form.type}
               onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               {CONTENT_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>
@@ -105,7 +105,7 @@ export default function ContentStudioPage() {
               value={form.platform}
               onChange={(e) => setForm((f) => ({ ...f, platform: e.target.value }))}
               placeholder="e.g. Instagram"
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <div className="sm:col-span-2">
@@ -116,7 +116,7 @@ export default function ContentStudioPage() {
               value={form.topic}
               onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}
               placeholder="What's this about?"
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <div className="sm:col-span-2">
@@ -127,13 +127,13 @@ export default function ContentStudioPage() {
               value={form.instructions}
               onChange={(e) => setForm((f) => ({ ...f, instructions: e.target.value }))}
               rows={2}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <button
             type="submit"
             disabled={generating}
-            className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="sm:col-span-2 inline-flex w-fit items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <Sparkles className={`h-4 w-4 ${generating ? 'animate-pulse' : ''}`} />
             {generating ? 'Writing…' : 'Generate'}
@@ -150,21 +150,21 @@ export default function ContentStudioPage() {
         ) : (
           <div className="space-y-3">
             {items.map((item) => (
-              <div key={item.id} className="rounded-xl border border-white/5 bg-[#11151E] p-4">
+              <div key={item.id} className="rounded-xl border border-white/5 bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-semibold text-white">{item.title}</p>
                     <p className="mt-0.5 text-xs text-[#F8F9FA]/40">
                       {CONTENT_TYPES.find((t) => t.value === item.type)?.label || item.type}
                       {item.platform ? ` · ${item.platform}` : ''} ·{' '}
-                      <span className={item.status === 'published' ? 'text-[#10B981]' : 'text-[#F8F9FA]/40'}>{item.status}</span>
+                      <span className={item.status === 'published' ? 'text-emerald' : 'text-[#F8F9FA]/40'}>{item.status}</span>
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleCopy(item)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-[#F8F9FA]/60 transition hover:border-[#C8FF00]/40 hover:text-[#C8FF00]"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-[#F8F9FA]/60 transition hover:border-gold/40 hover:text-gold"
                     >
                       {copiedId === item.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     </button>
@@ -172,7 +172,7 @@ export default function ContentStudioPage() {
                       <button
                         type="button"
                         onClick={() => handlePublish(item.id)}
-                        className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-2.5 py-1 text-xs font-medium text-[#10B981] transition hover:bg-[#10B981]/20"
+                        className="rounded-lg border border-emerald/30 bg-emerald/10 px-2.5 py-1 text-xs font-medium text-emerald transition hover:bg-emerald/20"
                       >
                         Publish
                       </button>

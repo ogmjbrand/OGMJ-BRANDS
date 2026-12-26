@@ -48,7 +48,7 @@ function StatusBanner() {
 
   if (connected === 'hubspot') {
     return (
-      <div className="flex items-center gap-2 rounded-2xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-3 text-sm text-[#10B981]">
+      <div className="flex items-center gap-2 rounded-2xl border border-emerald/30 bg-emerald/10 px-4 py-3 text-sm text-emerald">
         <CheckCircle2 className="h-4 w-4" />
         HubSpot connected successfully.
       </div>
@@ -205,7 +205,7 @@ function HubSpotCard({
               type="button"
               onClick={handleSync}
               disabled={syncing}
-              className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
               {syncing ? 'Syncing…' : 'Sync now'}
@@ -231,7 +231,7 @@ function HubSpotCard({
         ) : (
           <a
             href={getHubSpotConnectUrl(businessId)}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plug className="h-4 w-4" />
             Connect HubSpot
@@ -246,7 +246,7 @@ function HubSpotCard({
         </div>
       ) : null}
 
-      {message ? <p className="text-xs text-[#C8FF00]/80">{message}</p> : null}
+      {message ? <p className="text-xs text-gold/80">{message}</p> : null}
 
       {isConnected && (
         <div className="grid gap-4 border-t border-white/5 pt-4 sm:grid-cols-2">
@@ -257,7 +257,7 @@ function HubSpotCard({
             <select
               value={frequency}
               onChange={(e) => setFrequency(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               <option value="manual">Manual only</option>
               <option value="hourly">Every hour</option>
@@ -271,7 +271,7 @@ function HubSpotCard({
             <select
               value={conflictResolution}
               onChange={(e) => setConflictResolution(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               <option value="newest_wins">Newest record wins</option>
               <option value="hubspot_wins">HubSpot always wins</option>
@@ -282,7 +282,7 @@ function HubSpotCard({
             type="button"
             onClick={handleSaveSettings}
             disabled={savingSettings}
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+            className="inline-flex w-fit items-center gap-2 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
           >
             {savingSettings ? 'Saving…' : 'Save sync settings'}
           </button>
@@ -294,7 +294,7 @@ function HubSpotCard({
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F9FA]/50">Field mapping</p>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#C8FF00]/80">Contacts</p>
+              <p className="text-xs font-semibold text-gold/80">Contacts</p>
               {Object.keys(contactMapping).map((field) => (
                 <div key={field} className="flex items-center gap-2">
                   <span className="w-28 shrink-0 truncate text-xs text-[#F8F9FA]/60">
@@ -304,13 +304,13 @@ function HubSpotCard({
                     type="text"
                     value={contactMapping[field]}
                     onChange={(e) => setContactMapping((m) => ({ ...m, [field]: e.target.value }))}
-                    className="w-full rounded-lg border border-white/10 bg-[#11151E] px-2.5 py-1.5 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="w-full rounded-lg border border-white/10 bg-obsidian-panel px-2.5 py-1.5 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                   />
                 </div>
               ))}
             </div>
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#C8FF00]/80">Deals</p>
+              <p className="text-xs font-semibold text-gold/80">Deals</p>
               {Object.keys(dealMapping).map((field) => (
                 <div key={field} className="flex items-center gap-2">
                   <span className="w-28 shrink-0 truncate text-xs text-[#F8F9FA]/60">
@@ -320,7 +320,7 @@ function HubSpotCard({
                     type="text"
                     value={dealMapping[field]}
                     onChange={(e) => setDealMapping((m) => ({ ...m, [field]: e.target.value }))}
-                    className="w-full rounded-lg border border-white/10 bg-[#11151E] px-2.5 py-1.5 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                    className="w-full rounded-lg border border-white/10 bg-obsidian-panel px-2.5 py-1.5 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                   />
                 </div>
               ))}
@@ -333,7 +333,7 @@ function HubSpotCard({
             type="button"
             onClick={handleSaveMapping}
             disabled={savingMapping}
-            className="mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+            className="mt-3 inline-flex w-fit items-center gap-2 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
           >
             {savingMapping ? 'Saving…' : 'Save field mapping'}
           </button>
@@ -351,7 +351,7 @@ function HubSpotCard({
               type="button"
               onClick={handleGenerateInsights}
               disabled={generatingInsights}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/20 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/20 disabled:opacity-60"
             >
               <Sparkles className={`h-3.5 w-3.5 ${generatingInsights ? 'animate-pulse' : ''}`} />
               {generatingInsights ? 'Analyzing…' : insights ? 'Regenerate' : 'Generate insights'}
@@ -359,7 +359,7 @@ function HubSpotCard({
           </div>
           {insightsError ? <p className="mt-2 text-xs text-red-400">{insightsError}</p> : null}
           {insights ? (
-            <div className="mt-3 whitespace-pre-wrap rounded-xl bg-[#11151E] px-4 py-3 text-sm leading-relaxed text-[#F8F9FA]/80">
+            <div className="mt-3 whitespace-pre-wrap rounded-xl bg-obsidian-panel px-4 py-3 text-sm leading-relaxed text-[#F8F9FA]/80">
               {insights}
             </div>
           ) : !insightsError ? (
@@ -382,13 +382,13 @@ function HubSpotCard({
             deletion events.
           </p>
           <div className="mt-2 flex items-center gap-2">
-            <code className="flex-1 truncate rounded-lg border border-white/10 bg-[#11151E] px-2.5 py-1.5 text-xs text-[#C8FF00]">
+            <code className="flex-1 truncate rounded-lg border border-white/10 bg-obsidian-panel px-2.5 py-1.5 text-xs text-gold">
               /api/integrations/hubspot/webhook
             </code>
             <button
               type="button"
               onClick={handleCopyWebhookUrl}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 text-[#F8F9FA]/60 transition hover:border-[#C8FF00]/40 hover:text-[#C8FF00]"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 text-[#F8F9FA]/60 transition hover:border-gold/40 hover:text-gold"
             >
               {webhookCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             </button>
@@ -406,7 +406,7 @@ function HubSpotCard({
             {relevantLogs.map((log) => (
               <div
                 key={log.id}
-                className="flex items-center justify-between rounded-xl bg-[#11151E] px-3 py-2 text-xs text-[#F8F9FA]/70"
+                className="flex items-center justify-between rounded-xl bg-obsidian-panel px-3 py-2 text-xs text-[#F8F9FA]/70"
               >
                 <span className="capitalize">
                   {log.direction === 'inbound' ? 'Pulled' : 'Pushed'} {log.object_type}s
@@ -415,7 +415,7 @@ function HubSpotCard({
                   <span
                     className={
                       log.status === 'success'
-                        ? 'text-[#10B981]'
+                        ? 'text-emerald'
                         : log.status === 'failed'
                           ? 'text-red-400'
                           : 'text-amber-400'
@@ -485,7 +485,7 @@ function IntegrationsPageContent() {
               {COMING_SOON.map((item) => (
                 <div
                   key={item.name}
-                  className="rounded-[1.35rem] border border-white/5 bg-[#0E1116]/60 p-4 opacity-60"
+                  className="rounded-[1.35rem] border border-white/5 bg-obsidian-soft/60 p-4 opacity-60"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="rounded-2xl bg-white/5 p-3 text-[#F8F9FA]/60">

@@ -91,19 +91,19 @@ export default function AffiliatesPage() {
               placeholder="Partner name"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <input
               type="email"
               placeholder="Email (optional)"
               value={form.email}
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
             <select
               value={form.commissionType}
               onChange={(e) => setForm((f) => ({ ...f, commissionType: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden"
             >
               <option value="percentage">Percentage</option>
               <option value="fixed">Fixed amount</option>
@@ -115,13 +115,13 @@ export default function AffiliatesPage() {
               placeholder="Commission value"
               value={form.commissionValue}
               onChange={(e) => setForm((f) => ({ ...f, commissionValue: e.target.value }))}
-              className="rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+              className="rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
             />
           </div>
           <button
             type="submit"
             disabled={creating}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <UserPlus className="h-4 w-4" />
             {creating ? 'Saving…' : 'Add partner'}
@@ -138,20 +138,20 @@ export default function AffiliatesPage() {
         ) : (
           <div className="space-y-2">
             {affiliates.map((a) => (
-              <div key={a.id} className="rounded-xl bg-[#11151E] p-4">
+              <div key={a.id} className="rounded-xl bg-obsidian-panel p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm text-white">{a.name}</p>
                     <button
                       type="button"
                       onClick={() => handleCopy(a.referral_code, a.id)}
-                      className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-[#C8FF00]/20 bg-[#C8FF00]/5 px-2 py-0.5 text-xs font-mono text-[#C8FF00]"
+                      className="mt-1 inline-flex items-center gap-1.5 rounded-md border border-gold/20 bg-gold/5 px-2 py-0.5 text-xs font-mono text-gold"
                     >
                       {a.referral_code}
                       {copiedId === a.id ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     </button>
                     <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-[#F8F9FA]/40">
-                      <span className={a.status === 'active' ? 'text-[#10B981]' : 'text-[#F8F9FA]/40'}>{a.status}</span>
+                      <span className={a.status === 'active' ? 'text-emerald' : 'text-[#F8F9FA]/40'}>{a.status}</span>
                       {` · ${a.commission_value}${a.commission_type === 'percentage' ? '%' : ` ${a.currency}`} commission`}
                       {a.total_sales > 0 ? ` · ${a.currency} ${a.total_sales} sold · ${a.currency} ${a.total_commission} owed` : ''}
                     </p>

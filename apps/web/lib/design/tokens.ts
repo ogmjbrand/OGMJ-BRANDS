@@ -10,16 +10,16 @@
 export const colors = {
   // Primary Brand
   gold: {
-    50: '#F7FFE0',
-    100: '#EDFFC2',
-    200: '#DEFF94',
-    300: '#D6FF66',
-    400: '#D0FF33',
-    500: '#C8FF00',
-    600: '#A3D400',
-    700: '#7FA800',
-    800: '#5C7A00',
-    900: '#3D5200',
+    50: '#FBF6E6',
+    100: '#F6EACB',
+    200: '#F1DB9E',
+    300: '#EBCB75',
+    400: '#E5C164',
+    500: '#E1B854',
+    600: '#C6A255',
+    700: '#A17C2B',
+    800: '#7B540D',
+    900: '#4F3809',
   },
 
   // Neutrals - Dark Luxury
@@ -39,15 +39,15 @@ export const colors = {
 
   // Accents
   emerald: {
-    500: '#10B981',
+    500: '#5FA65F',
     600: '#059669',
     700: '#047857',
   },
 
   // Backgrounds
   bg: {
-    primary: '#07070A',
-    surface: '#0E1116',
+    primary: '#0A0C0C',
+    surface: '#0E100F',
     surface2: '#161B22',
     overlay: 'rgba(0, 0, 0, 0.4)',
   },
@@ -57,12 +57,12 @@ export const colors = {
     primary: '#E8EAF0',
     secondary: '#B0B1BF',
     muted: '#8C8E9E',
-    inverse: '#07070A',
+    inverse: '#0A0C0C',
   },
 
   // Semantic
   status: {
-    success: '#10B981',
+    success: '#5FA65F',
     warning: '#F59E0B',
     error: '#EF4444',
     info: '#3B82F6',
@@ -214,8 +214,8 @@ export const shadows = {
   '2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
 
   // Glow effects
-  goldGlow: '0 0 20px rgba(200, 255, 0, 0.15)',
-  goldGlowLg: '0 0 40px rgba(200, 255, 0, 0.25)',
+  goldGlow: '0 0 20px rgba(225,184,84,0.15)',
+  goldGlowLg: '0 0 40px rgba(225,184,84,0.25)',
   emeraldGlow: '0 0 20px rgba(16, 185, 129, 0.15)',
   blueGlow: '0 0 20px rgba(59, 130, 246, 0.15)',
 };

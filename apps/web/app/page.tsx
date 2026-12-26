@@ -581,8 +581,8 @@ function PulsePanel({
             <AreaChart data={pulse} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="pulseFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#C8FF00" stopOpacity={0.45} />
-                  <stop offset="100%" stopColor="#C8FF00" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#E1B854" stopOpacity={0.45} />
+                  <stop offset="100%" stopColor="#E1B854" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis
@@ -595,7 +595,7 @@ function PulsePanel({
               <Tooltip
                 cursor={{ stroke: 'rgba(255,255,255,0.15)' }}
                 contentStyle={{
-                  background: '#0E1116',
+                  background: '#0E100F',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: 12,
                   fontSize: 12,
@@ -605,7 +605,7 @@ function PulsePanel({
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke="#C8FF00"
+                stroke="#E1B854"
                 strokeWidth={2}
                 fill="url(#pulseFill)"
                 isAnimationActive
@@ -858,14 +858,14 @@ function CommandCenterSplit({
                   <Tooltip
                     cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                     contentStyle={{
-                      background: '#0E1116',
+                      background: '#0E100F',
                       border: '1px solid rgba(255,255,255,0.1)',
                       borderRadius: 12,
                       fontSize: 12,
                     }}
                     labelStyle={{ color: 'rgba(255,255,255,0.6)' }}
                   />
-                  <Bar dataKey="value" fill="#10B981" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" fill="#5FA65F" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -914,7 +914,7 @@ function BuilderSplit({ checklist, funnel }: { checklist: string[]; funnel: Funn
                     width={80}
                     tick={{ fill: 'rgba(255,255,255,0.5)', fontSize: 12 }}
                   />
-                  <Bar dataKey="value" fill="#C8FF00" radius={[0, 6, 6, 0]} barSize={18} />
+                  <Bar dataKey="value" fill="#E1B854" radius={[0, 6, 6, 0]} barSize={18} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

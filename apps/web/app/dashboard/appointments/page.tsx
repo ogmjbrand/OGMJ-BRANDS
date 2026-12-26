@@ -186,7 +186,7 @@ export default function AppointmentsPage() {
   if (loading && !businessId) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-gold" />
       </div>
     )
   }
@@ -201,10 +201,10 @@ export default function AppointmentsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles className="h-4 w-4" /> Time and attention orchestration
             </div>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Keep every meeting, touchpoint and follow-up moving smoothly.</h1>
@@ -212,7 +212,7 @@ export default function AppointmentsPage() {
           </div>
           <button
             onClick={() => setShowNewModal(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-5 py-3 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-3 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plus className="h-4 w-4" /> New appointment
           </button>
@@ -228,10 +228,10 @@ export default function AppointmentsPage() {
       <SectionPanel title="Appointment flow" subtitle="Review the meetings that shape your next moves">
         {loading ? (
           <div className="flex min-h-[200px] items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-[#C8FF00]" />
+            <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-gold" />
           </div>
         ) : appointments.length === 0 ? (
-          <div className="rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E] p-12 text-center">
+          <div className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-12 text-center">
             <p className="text-lg font-medium text-white">No appointments yet</p>
             <p className="mt-1 text-sm text-[#F8F9FA]/60">Schedule your first appointment to get started.</p>
           </div>
@@ -240,13 +240,13 @@ export default function AppointmentsPage() {
             {appointments.map((appt) => {
               const statusLabel = appt.status ?? 'scheduled'
               return (
-                <div key={appt.id} className="rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E] p-4">
+                <div key={appt.id} className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="font-semibold text-white">{appt.title}</h3>
                       <p className="mt-1 text-sm text-[#F8F9FA]/60">{new Date(appt.start_time).toLocaleString()} — {new Date(appt.end_time).toLocaleTimeString()}</p>
                     </div>
-                    <span className="rounded-full bg-[#C8FF00]/10 px-3 py-1 text-xs font-medium capitalize text-[#C8FF00]">
+                    <span className="rounded-full bg-gold/10 px-3 py-1 text-xs font-medium capitalize text-gold">
                       {statusLabel}
                     </span>
                   </div>
@@ -257,17 +257,17 @@ export default function AppointmentsPage() {
                     {appt.type ? <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4" /> {appt.type}</span> : null}
                   </div>
                   {appt.meeting_url ? (
-                    <a href={appt.meeting_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#C8FF00]">
+                    <a href={appt.meeting_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold">
                       <Video className="h-4 w-4" /> Join meeting
                     </a>
                   ) : null}
-                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[#C8FF00]/10 pt-4">
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-gold/10 pt-4">
                     {statusLabel !== 'completed' && (
                       <button
                         type="button"
                         disabled={actioningId === appt.id}
                         onClick={() => handleUpdateStatus(appt.id, 'completed')}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/20 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/20 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/10 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" /> Mark completed
                       </button>
@@ -277,7 +277,7 @@ export default function AppointmentsPage() {
                         type="button"
                         disabled={actioningId === appt.id}
                         onClick={() => handleUpdateStatus(appt.id, 'cancelled')}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/20 px-3 py-1.5 text-xs font-medium text-[#F8F9FA]/70 transition hover:bg-[#C8FF00]/10 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/20 px-3 py-1.5 text-xs font-medium text-[#F8F9FA]/70 transition hover:bg-gold/10 disabled:opacity-50"
                       >
                         <XCircle className="h-3.5 w-3.5" /> Cancel
                       </button>
@@ -302,7 +302,7 @@ export default function AppointmentsPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="text-xl font-semibold text-white">New appointment</h2>
             {createError && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-200">{createError}</div>
@@ -313,25 +313,25 @@ export default function AppointmentsPage() {
                 placeholder="Title *"
                 value={newAppt.title}
                 onChange={(e) => setNewAppt((prev) => ({ ...prev, title: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs text-[#C8FF00]/70">Starts *</label>
+                  <label className="mb-1 block text-xs text-gold/70">Starts *</label>
                   <input
                     type="datetime-local"
                     value={newAppt.startTime}
                     onChange={(e) => setNewAppt((prev) => ({ ...prev, startTime: e.target.value }))}
-                    className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#C8FF00]/70">Ends *</label>
+                  <label className="mb-1 block text-xs text-gold/70">Ends *</label>
                   <input
                     type="datetime-local"
                     value={newAppt.endTime}
                     onChange={(e) => setNewAppt((prev) => ({ ...prev, endTime: e.target.value }))}
-                    className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                    className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                   />
                 </div>
               </div>
@@ -340,34 +340,34 @@ export default function AppointmentsPage() {
                 placeholder="Location"
                 value={newAppt.location}
                 onChange={(e) => setNewAppt((prev) => ({ ...prev, location: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <input
                 type="url"
                 placeholder="Meeting URL (optional)"
                 value={newAppt.meetingUrl}
                 onChange={(e) => setNewAppt((prev) => ({ ...prev, meetingUrl: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <textarea
                 placeholder="Notes"
                 rows={3}
                 value={newAppt.description}
                 onChange={(e) => setNewAppt((prev) => ({ ...prev, description: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => { setShowNewModal(false); setCreateError(null) }}
-                  className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                  className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                 >
                   {creating ? 'Scheduling...' : 'Schedule'}
                 </button>

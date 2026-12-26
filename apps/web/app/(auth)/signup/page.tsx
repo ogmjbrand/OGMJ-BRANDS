@@ -112,7 +112,7 @@ export default function SignupPage() {
           priority
         />
         <h1 className="text-3xl font-bold text-white">Create Account</h1>
-        <p className="text-[#C8FF00]/70">Join OGMJ BRANDS and start growing</p>
+        <p className="text-gold/70">Join OGMJ BRANDS and start growing</p>
       </div>
 
       {/* Error Alert */}
@@ -129,14 +129,14 @@ export default function SignupPage() {
         <div>
           <label className="block text-sm font-medium text-white mb-2">Full Name</label>
           <div className="relative">
-            <User className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+            <User className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
             <input
               type="text"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Your name"
               required
-              className="w-full pl-10 pr-4 py-2.5 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]/60 transition"
+              className="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold/60 transition"
             />
           </div>
         </div>
@@ -145,14 +145,14 @@ export default function SignupPage() {
         <div>
           <label className="block text-sm font-medium text-white mb-2">Email</label>
           <div className="relative">
-            <Mail className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+            <Mail className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               required
-              className="w-full pl-10 pr-4 py-2.5 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]/60 transition"
+              className="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold/60 transition"
             />
           </div>
         </div>
@@ -161,31 +161,31 @@ export default function SignupPage() {
         <div>
           <label className="block text-sm font-medium text-white mb-2">Password</label>
           <div className="relative">
-            <Lock className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+            <Lock className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full pl-10 pr-4 py-2.5 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]/60 transition"
+              className="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold/60 transition"
             />
           </div>
-          <p className="text-xs text-[#C8FF00]/50 mt-1">At least 8 characters</p>
+          <p className="text-xs text-gold/50 mt-1">At least 8 characters</p>
         </div>
 
         {/* Confirm Password Field */}
         <div>
           <label className="block text-sm font-medium text-white mb-2">Confirm Password</label>
           <div className="relative">
-            <Lock className="absolute left-3 top-3 h-5 w-5 text-[#C8FF00]/50" />
+            <Lock className="absolute left-3 top-3 h-5 w-5 text-gold/50" />
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"
               required
-              className="w-full pl-10 pr-4 py-2.5 bg-[#07070A] border border-[#C8FF00]/20 rounded-lg text-white placeholder-[#C8FF00]/30 focus:outline-hidden focus:border-[#C8FF00]/60 transition"
+              className="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-gold/20 rounded-lg text-white placeholder-gold/30 focus:outline-hidden focus:border-gold/60 transition"
             />
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#C8FF00] hover:bg-[#C8FF00]/90 disabled:bg-[#C8FF00]/50 text-[#07070A] font-semibold py-2.5 rounded-lg transition disabled:cursor-not-allowed mt-6"
+          className="w-full bg-crimson hover:bg-crimson-500 disabled:bg-crimson/50 text-white font-semibold py-2.5 rounded-lg transition disabled:cursor-not-allowed mt-6"
         >
           {loading ? 'Creating account...' : 'Create Account'}
         </button>
@@ -203,10 +203,10 @@ export default function SignupPage() {
       {/* Divider */}
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-[#C8FF00]/10"></div>
+          <div className="w-full border-t border-gold/10"></div>
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="px-2 bg-[#0E1116] text-[#C8FF00]/50">or sign up with</span>
+          <span className="px-2 bg-obsidian-soft text-gold/50">or sign up with</span>
         </div>
       </div>
 
@@ -216,7 +216,7 @@ export default function SignupPage() {
           type="button"
           onClick={() => handleOAuthSignIn('google')}
           disabled={!!oauthLoading}
-          className="bg-[#07070A] hover:bg-[#07070A]/80 disabled:bg-[#07070A]/50 border border-[#C8FF00]/20 text-white py-2.5 rounded-lg transition font-medium text-sm disabled:cursor-not-allowed flex items-center justify-center"
+          className="bg-obsidian hover:bg-obsidian/80 disabled:bg-obsidian/50 border border-gold/20 text-white py-2.5 rounded-lg transition font-medium text-sm disabled:cursor-not-allowed flex items-center justify-center"
         >
           {oauthLoading === 'google' ? 'Connecting...' : 'Google'}
         </button>
@@ -224,28 +224,28 @@ export default function SignupPage() {
           type="button"
           onClick={() => handleOAuthSignIn('github')}
           disabled={!!oauthLoading}
-          className="bg-[#07070A] hover:bg-[#07070A]/80 disabled:bg-[#07070A]/50 border border-[#C8FF00]/20 text-white py-2.5 rounded-lg transition font-medium text-sm disabled:cursor-not-allowed flex items-center justify-center"
+          className="bg-obsidian hover:bg-obsidian/80 disabled:bg-obsidian/50 border border-gold/20 text-white py-2.5 rounded-lg transition font-medium text-sm disabled:cursor-not-allowed flex items-center justify-center"
         >
           {oauthLoading === 'github' ? 'Connecting...' : 'GitHub'}
         </button>
       </div>
 
       {/* Login Link */}
-      <p className="text-center text-sm text-[#C8FF00]/70">
+      <p className="text-center text-sm text-gold/70">
         Already have an account?{' '}
-        <Link href="/login" className="text-[#C8FF00] hover:text-[#C8FF00]/80 font-semibold">
+        <Link href="/login" className="text-gold hover:text-gold/80 font-semibold">
           Sign in
         </Link>
       </p>
 
       {/* Terms */}
-      <p className="text-center text-xs text-[#C8FF00]/50">
+      <p className="text-center text-xs text-gold/50">
         By signing up, you agree to our{' '}
-        <Link href="/terms" className="hover:text-[#C8FF00]/70">
+        <Link href="/terms" className="hover:text-gold/70">
           Terms of Service
         </Link>{' '}
         and{' '}
-        <Link href="/privacy" className="hover:text-[#C8FF00]/70">
+        <Link href="/privacy" className="hover:text-gold/70">
           Privacy Policy
         </Link>
       </p>

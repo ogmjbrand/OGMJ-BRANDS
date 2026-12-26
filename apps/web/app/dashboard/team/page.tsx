@@ -163,7 +163,7 @@ export default function TeamPage() {
         </div>
         <Link
           href="/dashboard/team/roles"
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C8FF00]/20 px-3 py-2 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-gold/20 px-3 py-2 text-xs font-medium text-gold transition hover:bg-gold/10"
         >
           <ShieldPlus className="h-3.5 w-3.5" />
           Manage custom roles
@@ -184,7 +184,7 @@ export default function TeamPage() {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="teammate@company.com"
-                className="w-full rounded-xl border border-white/10 bg-[#11151E] py-2 pl-9 pr-3 text-sm text-white placeholder-white/30 focus:border-[#C8FF00]/40 focus:outline-hidden"
+                className="w-full rounded-xl border border-white/10 bg-obsidian-panel py-2 pl-9 pr-3 text-sm text-white placeholder-white/30 focus:border-gold/40 focus:outline-hidden"
               />
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function TeamPage() {
             <select
               value={inviteRole}
               onChange={(e) => setInviteRole(e.target.value as Exclude<TeamRole, 'owner'>)}
-              className="w-full rounded-xl border border-white/10 bg-[#11151E] px-3 py-2 text-sm text-white focus:border-[#C8FF00]/40 focus:outline-hidden sm:w-40"
+              className="w-full rounded-xl border border-white/10 bg-obsidian-panel px-3 py-2 text-sm text-white focus:border-gold/40 focus:outline-hidden sm:w-40"
             >
               {ROLES.map((role) => (
                 <option key={role} value={role} className="capitalize">
@@ -207,13 +207,13 @@ export default function TeamPage() {
           <button
             type="submit"
             disabled={inviting}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#B8EF00] disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-60"
           >
             <UserPlus className="h-4 w-4" />
             {inviting ? 'Sending…' : 'Send invite'}
           </button>
         </form>
-        {message ? <p className="mt-3 text-xs text-[#10B981]">{message}</p> : null}
+        {message ? <p className="mt-3 text-xs text-emerald">{message}</p> : null}
         {error ? <p className="mt-3 text-xs text-red-400">{error}</p> : null}
       </SectionPanel>
 
@@ -225,10 +225,10 @@ export default function TeamPage() {
             {members.map((member) => (
               <div
                 key={member.id}
-                className="flex flex-col gap-3 rounded-2xl bg-[#11151E] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-2xl bg-obsidian-panel px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C8FF00]/15 text-xs font-semibold text-[#C8FF00]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/15 text-xs font-semibold text-gold">
                     {initials(member.profile?.name ?? null, member.profile?.email || '')}
                   </div>
                   <div>
@@ -240,7 +240,7 @@ export default function TeamPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   {member.role === 'owner' ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/30 bg-[#C8FF00]/10 px-3 py-1 text-xs font-medium text-[#C8FF00]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
                       <Shield className="h-3.5 w-3.5" />
                       Owner
                     </span>
@@ -249,7 +249,7 @@ export default function TeamPage() {
                       <select
                         value={member.role}
                         onChange={(e) => handleRoleChange(member.user_id, e.target.value as Exclude<TeamRole, 'owner'>)}
-                        className="rounded-xl border border-white/10 bg-[#0E1116] px-2.5 py-1.5 text-xs text-white focus:border-[#C8FF00]/40 focus:outline-hidden"
+                        className="rounded-xl border border-white/10 bg-obsidian-soft px-2.5 py-1.5 text-xs text-white focus:border-gold/40 focus:outline-hidden"
                       >
                         {ROLES.map((role) => (
                           <option key={role} value={role}>
@@ -281,7 +281,7 @@ export default function TeamPage() {
             {invitations.map((invitation) => (
               <div
                 key={invitation.id}
-                className="flex items-center justify-between rounded-2xl bg-[#11151E] px-4 py-3"
+                className="flex items-center justify-between rounded-2xl bg-obsidian-panel px-4 py-3"
               >
                 <div className="flex items-center gap-3">
                   <Clock className="h-4 w-4 text-[#F8F9FA]/40" />
@@ -309,8 +309,8 @@ export default function TeamPage() {
         ) : (
           <div className="space-y-2">
             {activity.map((entry) => (
-              <div key={entry.id} className="flex items-start gap-3 rounded-xl bg-[#11151E] px-3 py-2.5">
-                <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C8FF00]/60" />
+              <div key={entry.id} className="flex items-start gap-3 rounded-xl bg-obsidian-panel px-3 py-2.5">
+                <Activity className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/60" />
                 <div className="flex-1">
                   <p className="text-xs text-[#F8F9FA]/70">{activityLabel(entry)}</p>
                 </div>

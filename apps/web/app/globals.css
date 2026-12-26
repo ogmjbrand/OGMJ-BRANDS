@@ -22,16 +22,20 @@
 
 :root {
   color-scheme: dark;
-  --bg: #04060A;
-  --surface: #0D1118;
-  --surface2: #161B22;
-  --surface3: #1E2732;
+  /* OGMJ BRANDS palette: black, crimson and gold. Tailwind names live in
+     tailwind.config.js (ink, crimson, gold, emerald); keep the two in step. */
+  --bg: #0A0C0C;
+  --surface: #0E100F;
+  --surface2: #131514;
+  --surface3: #181A19;
   --border: rgba(255, 255, 255, 0.08);
-  --gold: #C8FF00;
-  --gold-soft: rgba(200, 255, 0, 0.18);
-  --green: #10B981;
-  --text: #E8EAF0;
-  --muted: #9CA3AF;
+  --gold: #E1B854;
+  --gold-soft: rgba(225, 184, 84, 0.18);
+  --crimson: #951B1A;
+  --crimson-deep: #5A1313;
+  --green: #5FA65F;
+  --text: #F5F5F4;
+  --muted: #9A9B9E;
 }
 
 * {
@@ -46,8 +50,8 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: radial-gradient(circle at top left, rgba(200, 255, 0, 0.08), transparent 22%),
-    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.05), transparent 24%),
+  background: radial-gradient(circle at top left, rgba(225, 184, 84, 0.06), transparent 22%),
+    radial-gradient(circle at bottom right, rgba(149, 27, 26, 0.06), transparent 24%),
     var(--bg);
   color: var(--text);
   font-feature-settings: 'liga' 1, 'clig' 1;
@@ -74,7 +78,7 @@ select {
 }
 
 ::selection {
-  background: rgba(200, 255, 0, 0.35);
+  background: rgba(149, 27, 26, 0.6);
   color: #fff;
 }
 
@@ -84,16 +88,16 @@ select {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 19, 26, 0.8);
+  background: rgba(14, 16, 15, 0.8);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 255, 0, 0.35);
+  background: rgba(225, 184, 84, 0.35);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 255, 0, 0.65);
+  background: rgba(225, 184, 84, 0.65);
 }
 
 .glass-card {
@@ -103,7 +107,7 @@ select {
 }
 
 .glow-border {
-  box-shadow: 0 0 30px rgba(200, 255, 0, 0.18);
+  box-shadow: 0 0 30px rgba(225, 184, 84, 0.18);
 }
 
 .liquid-glass {

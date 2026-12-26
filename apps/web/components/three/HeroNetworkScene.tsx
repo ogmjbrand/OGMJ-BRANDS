@@ -5,8 +5,8 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import type { MotionValue } from 'framer-motion'
 import * as THREE from 'three'
 
-const GOLD = '#C8FF00'
-const EMERALD = '#10B981'
+const GOLD = '#E1B854'
+const EMERALD = '#5FA65F'
 
 interface NetworkFieldProps {
   pointerX: MotionValue<number>

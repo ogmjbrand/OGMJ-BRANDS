@@ -27,12 +27,12 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-16">
-      <Link href="/help" className="inline-flex items-center gap-1.5 text-xs text-[#F8F9FA]/50 transition hover:text-[#C8FF00]">
+      <Link href="/help" className="inline-flex items-center gap-1.5 text-xs text-[#F8F9FA]/50 transition hover:text-gold">
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Help Center
       </Link>
 
-      <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-[#C8FF00]/70">{article.category}</p>
+      <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-gold/70">{article.category}</p>
       <h1 className="mt-2 text-3xl font-semibold text-white">{article.title}</h1>
       {article.excerpt ? <p className="mt-3 text-sm text-[#F8F9FA]/60">{article.excerpt}</p> : null}
 

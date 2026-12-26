@@ -9,19 +9,42 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Brand palette (sampled from the OGMJ BRANDS dashboard design, Dec 2026)
+        ink: {
+          950: '#0A0C0C', // page background
+          900: '#0E100F', // sidebar, panels
+          800: '#131514', // cards
+          700: '#181A19', // raised cards
+          600: '#222423', // hover surfaces
+          500: '#2C302F', // strong borders
+        },
+        crimson: {
+          50: '#FCECEB',
+          100: '#F8D0CE',
+          200: '#F2A6A3',
+          300: '#EF7A75',
+          400: '#E05A55', // links and red text on dark backgrounds
+          500: '#C1272D', // hover for primary buttons
+          DEFAULT: '#951B1A', // primary buttons
+          600: '#951B1A',
+          700: '#6A1816',
+          800: '#5A1313', // active navigation
+          900: '#3A0D0D',
+          950: '#1E0707',
+        },
         obsidian: {
-          DEFAULT: '#07070A',
-          soft: '#0E1116',
-          panel: '#131313',
-          elevated: '#1C1B1B',
-          high: '#2A2A2A',
+          DEFAULT: '#0A0C0C',
+          soft: '#0E100F',
+          panel: '#131514',
+          elevated: '#181A19',
+          high: '#2C302F',
         },
         emerald: {
-          DEFAULT: '#10B981',
-          bright: '#00E479',
-          neon: '#00FF88',
-          deep: '#003919',
-          glow: 'rgba(16, 185, 129, 0.15)',
+          DEFAULT: '#5FA65F',
+          bright: '#7BC47B',
+          neon: '#9BD89B',
+          deep: '#1D3B20',
+          glow: 'rgba(95, 166, 95, 0.15)',
         },
         surface: {
           glass: 'rgba(255, 255, 255, 0.04)',
@@ -31,7 +54,7 @@ module.exports = {
         },
         content: {
           DEFAULT: '#E5E2E1',
-          muted: '#B9CBB9',
+          muted: '#A3A4A6',
           inverse: '#313030',
         },
         landing: {
@@ -43,27 +66,29 @@ module.exports = {
           'text-muted': 'rgba(255,255,255,0.60)',
         },
         gold: {
-          50: '#F7FFE0',
-          100: '#EDFFC2',
-          200: '#DEFF94',
-          300: '#D6FF66',
-          400: '#D0FF33',
-          DEFAULT: '#C8FF00',
-          600: '#A3D400',
-          700: '#7FA800',
-          800: '#5C7A00',
-          900: '#3D5200',
+          50: '#FBF6E6',
+          100: '#F6EACB',
+          200: '#F1DB9E',
+          300: '#EBCB75',
+          400: '#E5C164',
+          DEFAULT: '#E1B854', // brand gold: crest, highlights, focus
+          500: '#E1B854',
+          600: '#C6A255',
+          700: '#A17C2B',
+          800: '#7B540D', // premium button fill
+          900: '#4F3809',
+          950: '#1E1B10', // premium card background
         },
         brand: {
-          bg:      '#07070A',
-          surface: '#0E1116',
-          surface2:'#161B22',
-          surface3:'#1D2028',
-          border:  '#1E2530',
+          bg:      '#0A0C0C',
+          surface: '#0E100F',
+          surface2:'#131514',
+          surface3:'#181A19',
+          border:  '#2C302F',
         },
         heritage: {
           DEFAULT: '#C1272D',
-          deep: '#5C1015',
+          deep: '#5A1313',
           glow: 'rgba(193, 39, 45, 0.15)',
         },
       },
@@ -109,11 +134,11 @@ module.exports = {
         glowPulse: {
           '0%, 100%': {
             opacity: '0.5',
-            boxShadow: '0 0 20px rgba(200, 255, 0, 0.15)',
+            boxShadow: '0 0 20px rgba(225, 184, 84, 0.15)',
           },
           '50%': {
             opacity: '1',
-            boxShadow: '0 0 40px rgba(200, 255, 0, 0.3)',
+            boxShadow: '0 0 40px rgba(225, 184, 84, 0.3)',
           },
         },
         shimmer: {
@@ -148,10 +173,11 @@ module.exports = {
         luxe: 'cubic-bezier(0.43, 0.13, 0.23, 0.96)',
       },
       boxShadow: {
-        'gold-glow': '0 0 20px rgba(200, 255, 0, 0.15)',
-        'gold-glow-lg': '0 0 40px rgba(200, 255, 0, 0.25)',
-        'emerald-glow': '0 0 20px rgba(16, 185, 129, 0.15)',
+        'gold-glow': '0 0 20px rgba(225, 184, 84, 0.15)',
+        'gold-glow-lg': '0 0 40px rgba(225, 184, 84, 0.25)',
+        'emerald-glow': '0 0 20px rgba(95, 166, 95, 0.15)',
         'blue-glow': '0 0 20px rgba(59, 130, 246, 0.15)',
+        'crimson-glow': '0 0 20px rgba(149, 27, 26, 0.25)',
       },
       backdropFilter: {
         'blur-sm': 'blur(4px)',

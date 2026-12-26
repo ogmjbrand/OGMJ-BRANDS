@@ -28,7 +28,7 @@ export default async function HelpCenterPage({
           <Link
             href="/help"
             className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-              !category ? 'border-[#C8FF00]/40 bg-[#C8FF00]/10 text-[#C8FF00]' : 'border-white/10 text-[#F8F9FA]/60 hover:bg-white/5'
+              !category ? 'border-gold/40 bg-gold/10 text-gold' : 'border-white/10 text-[#F8F9FA]/60 hover:bg-white/5'
             }`}
           >
             All
@@ -38,7 +38,7 @@ export default async function HelpCenterPage({
               key={c}
               href={`/help?category=${encodeURIComponent(c)}`}
               className={`rounded-full border px-3 py-1 text-xs font-medium capitalize transition ${
-                category === c ? 'border-[#C8FF00]/40 bg-[#C8FF00]/10 text-[#C8FF00]' : 'border-white/10 text-[#F8F9FA]/60 hover:bg-white/5'
+                category === c ? 'border-gold/40 bg-gold/10 text-gold' : 'border-white/10 text-[#F8F9FA]/60 hover:bg-white/5'
               }`}
             >
               {c}
@@ -55,7 +55,7 @@ export default async function HelpCenterPage({
             <Link
               key={article.slug}
               href={`/help/${article.slug}`}
-              className="block rounded-xl border border-white/10 bg-[#11151E] px-4 py-3 transition hover:border-[#C8FF00]/30"
+              className="block rounded-xl border border-white/10 bg-obsidian-panel px-4 py-3 transition hover:border-gold/30"
             >
               <p className="text-sm font-medium text-white">{article.title}</p>
               {article.excerpt ? <p className="mt-1 text-xs text-[#F8F9FA]/50">{article.excerpt}</p> : null}

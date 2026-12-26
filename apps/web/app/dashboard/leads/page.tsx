@@ -131,9 +131,9 @@ export default function LeadsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-4xl border border-[#C8FF00]/10 bg-[radial-gradient(circle_at_top_left,_rgba(200, 255, 0,0.16),_transparent_38%),linear-gradient(135deg,#0E1116_0%,#07070A_100%)] p-6 sm:p-8">
+      <div className="rounded-4xl border border-gold/10 bg-[radial-gradient(circle_at_top_left,_rgba(225,184,84,0.16),_transparent_38%),linear-gradient(135deg,#0E100F_0%,#0A0C0C_100%)] p-6 sm:p-8">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-4 py-2 text-sm text-[#C8FF00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-4 py-2 text-sm text-gold">
             <Sparkles className="h-4 w-4" /> Revenue pipeline intelligence
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Track every opportunity with calm precision and clear momentum.</h1>
@@ -151,51 +151,51 @@ export default function LeadsPage() {
 
       <SectionPanel title="Lead workspace" subtitle="Refine your pipeline by temperature and stage">
         <div className="flex flex-wrap gap-3">
-          <label className="flex items-center gap-2 rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-3 py-2 text-sm text-[#C8FF00]">
+          <label className="flex items-center gap-2 rounded-full border border-gold/10 bg-obsidian-panel px-3 py-2 text-sm text-gold">
             <Filter className="h-4 w-4" />
             <select value={filterTemp || ''} onChange={(e) => setFilterTemp(e.target.value || null)} className="bg-transparent outline-hidden">
-              <option className="bg-[#11151E] text-white" value="">All temperatures</option>
-              <option className="bg-[#11151E] text-white" value="hot">Hot</option>
-              <option className="bg-[#11151E] text-white" value="warm">Warm</option>
-              <option className="bg-[#11151E] text-white" value="cold">Cold</option>
+              <option className="bg-obsidian-panel text-white" value="">All temperatures</option>
+              <option className="bg-obsidian-panel text-white" value="hot">Hot</option>
+              <option className="bg-obsidian-panel text-white" value="warm">Warm</option>
+              <option className="bg-obsidian-panel text-white" value="cold">Cold</option>
             </select>
           </label>
-          <label className="flex items-center gap-2 rounded-full border border-[#C8FF00]/10 bg-[#11151E] px-3 py-2 text-sm text-[#C8FF00]">
+          <label className="flex items-center gap-2 rounded-full border border-gold/10 bg-obsidian-panel px-3 py-2 text-sm text-gold">
             <Filter className="h-4 w-4" />
             <select value={filterStatus || ''} onChange={(e) => setFilterStatus(e.target.value || null)} className="bg-transparent outline-hidden">
-              <option className="bg-[#11151E] text-white" value="">All statuses</option>
-              <option className="bg-[#11151E] text-white" value="new">New</option>
-              <option className="bg-[#11151E] text-white" value="contacted">Contacted</option>
-              <option className="bg-[#11151E] text-white" value="qualified">Qualified</option>
-              <option className="bg-[#11151E] text-white" value="unqualified">Unqualified</option>
-              <option className="bg-[#11151E] text-white" value="converted">Converted</option>
-              <option className="bg-[#11151E] text-white" value="lost">Lost</option>
+              <option className="bg-obsidian-panel text-white" value="">All statuses</option>
+              <option className="bg-obsidian-panel text-white" value="new">New</option>
+              <option className="bg-obsidian-panel text-white" value="contacted">Contacted</option>
+              <option className="bg-obsidian-panel text-white" value="qualified">Qualified</option>
+              <option className="bg-obsidian-panel text-white" value="unqualified">Unqualified</option>
+              <option className="bg-obsidian-panel text-white" value="converted">Converted</option>
+              <option className="bg-obsidian-panel text-white" value="lost">Lost</option>
             </select>
           </label>
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90"
+            className="inline-flex items-center gap-2 rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
           >
             <Plus className="h-4 w-4" /> Add lead
           </button>
         </div>
 
-        <div className="overflow-x-auto rounded-[1.35rem] border border-[#C8FF00]/10 bg-[#11151E]">
+        <div className="overflow-x-auto rounded-[1.35rem] border border-gold/10 bg-obsidian-panel">
           <table className="w-full">
-            <thead className="border-b border-[#C8FF00]/10 bg-[#07070A]">
+            <thead className="border-b border-gold/10 bg-obsidian">
               <tr>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Contact</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Email</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Company</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Score</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Temperature</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Status</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-[#C8FF00]">Actions</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Contact</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Email</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Company</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Score</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Temperature</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Status</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-gold">Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredLeads.map((lead) => (
-                <tr key={lead.id} className="border-b border-[#C8FF00]/5 transition hover:bg-[#0E1116]/50">
+                <tr key={lead.id} className="border-b border-gold/5 transition hover:bg-obsidian-soft/50">
                   <td className="px-6 py-4 text-white">{lead.contact?.first_name ?? lead.first_name} {lead.contact?.last_name ?? lead.last_name}</td>
                   <td className="px-6 py-4 text-[#F8F9FA]/60">{lead.contact?.email ?? lead.email}</td>
                   <td className="px-6 py-4 text-[#F8F9FA]/60">{lead.contact?.company_name ?? lead.company ?? '—'}</td>
@@ -208,7 +208,7 @@ export default function LeadsPage() {
                     </select>
                   </td>
                   <td className="px-6 py-4">
-                    <select value={lead.status} onChange={(e) => updateLeadStatus(lead.id, e.target.value as any)} className="rounded-full border border-[#C8FF00]/20 bg-[#C8FF00]/10 px-3 py-1 text-sm text-white">
+                    <select value={lead.status} onChange={(e) => updateLeadStatus(lead.id, e.target.value as any)} className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 text-sm text-white">
                       <option value="new">New</option>
                       <option value="contacted">Contacted</option>
                       <option value="qualified">Qualified</option>
@@ -223,7 +223,7 @@ export default function LeadsPage() {
                     ) : (
                       <button
                         onClick={() => openConvertModal(lead)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#C8FF00]/20 px-3 py-1.5 text-xs font-medium text-[#C8FF00] transition hover:bg-[#C8FF00]/10"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/20 px-3 py-1.5 text-xs font-medium text-gold transition hover:bg-gold/10"
                       >
                         <ArrowRightCircle className="h-3.5 w-3.5" /> Convert to deal
                       </button>
@@ -244,7 +244,7 @@ export default function LeadsPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="text-xl font-semibold text-white">Add lead</h2>
             {createError && (
               <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-200">{createError}</div>
@@ -256,14 +256,14 @@ export default function LeadsPage() {
                   placeholder="First name *"
                   value={newLead.first_name}
                   onChange={(e) => setNewLead((prev) => ({ ...prev, first_name: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
                 <input
                   type="text"
                   placeholder="Last name"
                   value={newLead.last_name}
                   onChange={(e) => setNewLead((prev) => ({ ...prev, last_name: e.target.value }))}
-                  className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                  className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
                 />
               </div>
               <input
@@ -271,41 +271,41 @@ export default function LeadsPage() {
                 placeholder="Email"
                 value={newLead.email}
                 onChange={(e) => setNewLead((prev) => ({ ...prev, email: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <input
                 type="tel"
                 placeholder="Phone"
                 value={newLead.phone}
                 onChange={(e) => setNewLead((prev) => ({ ...prev, phone: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <input
                 type="text"
                 placeholder="Company"
                 value={newLead.company}
                 onChange={(e) => setNewLead((prev) => ({ ...prev, company: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <input
                 type="text"
                 placeholder="Source (e.g. referral, website)"
                 value={newLead.source}
                 onChange={(e) => setNewLead((prev) => ({ ...prev, source: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => { setShowAddModal(false); setCreateError(null) }}
-                  className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                  className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creating}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                 >
                   {creating ? 'Adding...' : 'Add lead'}
                 </button>
@@ -320,7 +320,7 @@ export default function LeadsPage() {
         // Portaled: see components/ui/portal.tsx's doc comment.
         <Portal>
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md space-y-4 rounded-xl border border-[#C8FF00]/20 bg-[#0E1116] p-6">
+          <div className="w-full max-w-md space-y-4 rounded-xl border border-gold/20 bg-obsidian-soft p-6">
             <h2 className="text-xl font-semibold text-white">Convert to deal</h2>
             <p className="text-sm text-[#F8F9FA]/60">
               Creates a CRM deal for this lead{convertingLead.contact_id ? '' : ' (and a contact, since it has none yet)'}, and marks the lead converted.
@@ -336,7 +336,7 @@ export default function LeadsPage() {
                 placeholder="Deal title *"
                 value={dealForm.title}
                 onChange={(e) => setDealForm((prev) => ({ ...prev, title: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <input
                 type="number"
@@ -345,20 +345,20 @@ export default function LeadsPage() {
                 placeholder="Deal value *"
                 value={dealForm.value}
                 onChange={(e) => setDealForm((prev) => ({ ...prev, value: e.target.value }))}
-                className="w-full rounded-lg border border-[#C8FF00]/20 bg-[#07070A] px-3 py-2 text-white outline-hidden focus:border-[#C8FF00]"
+                className="w-full rounded-lg border border-gold/20 bg-obsidian px-3 py-2 text-white outline-hidden focus:border-gold"
               />
               <div className="flex gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => { setConvertingLead(null); setConvertError(null) }}
-                  className="flex-1 rounded-lg bg-[#C8FF00]/10 px-4 py-2 text-sm font-medium text-[#C8FF00]/70 transition hover:bg-[#C8FF00]/20"
+                  className="flex-1 rounded-lg bg-gold/10 px-4 py-2 text-sm font-medium text-gold/70 transition hover:bg-gold/20"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={converting}
-                  className="flex-1 rounded-lg bg-[#C8FF00] px-4 py-2 text-sm font-semibold text-[#07070A] transition hover:bg-[#C8FF00]/90 disabled:opacity-50"
+                  className="flex-1 rounded-lg bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500 disabled:opacity-50"
                 >
                   {converting ? 'Converting...' : 'Convert'}
                 </button>
