@@ -484,10 +484,12 @@ function BentoCard({
               alt={imageAlt ?? ''}
               fill
               sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover grayscale opacity-60 transition-[opacity,scale] duration-700 group-hover:scale-105 group-hover:opacity-75 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="object-cover grayscale opacity-55 transition-[opacity,scale] duration-700 group-hover:scale-105 group-hover:opacity-75 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <div className="absolute inset-0 bg-crimson mix-blend-color" />
-            <div className="absolute inset-0 bg-linear-to-b from-obsidian-soft/95 via-obsidian-soft/65 to-obsidian-soft/15" />
+            {/* Multiply keeps bright photos deep red instead of pink. */}
+            <div className="absolute inset-0 bg-crimson-800/45 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-b from-obsidian-soft/95 via-obsidian-soft/65 to-obsidian-soft/25" />
           </>
         )}
         <div className="relative">{children}</div>
