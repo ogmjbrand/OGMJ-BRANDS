@@ -38,11 +38,14 @@ export type AgencyService = {
   summary: string
   icon: LucideIcon
   includes: string[]
+  /** Photo shown at the top of the service card (washed in crimson on the page). */
+  image: string
 }
 
 export const AGENCY_SERVICES: AgencyService[] = [
   {
     id: 'brand-development',
+    image: '/site/branding.jpg',
     title: 'Brand Development',
     summary: 'Strategy, positioning and identity systems that make your business recognisable and trusted.',
     icon: Sparkles,
@@ -56,6 +59,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'website-ecommerce',
+    image: '/site/service-designer.jpg',
     title: 'Website & E-commerce Development',
     summary: 'Fast, conversion-focused websites and online stores built to turn visitors into customers.',
     icon: LayoutDashboard,
@@ -69,6 +73,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'social-digital-marketing',
+    image: '/site/support.jpg',
     title: 'Social Media & Digital Marketing',
     summary: 'Campaigns and always-on marketing that grow awareness, leads and sales.',
     icon: Megaphone,
@@ -82,6 +87,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'design-content',
+    image: '/site/business-launch.jpg',
     title: 'Graphic Design & Content Production',
     summary: 'Premium visuals, video and copy that tell your story consistently across every channel.',
     icon: Palette,
@@ -95,6 +101,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'ai-automation',
+    image: '/site/capabilities.jpg',
     title: 'AI & Business Automation',
     summary: 'Practical AI and automated systems that save time and keep every lead followed up.',
     icon: Workflow,
