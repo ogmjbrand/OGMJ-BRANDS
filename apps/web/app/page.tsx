@@ -45,6 +45,7 @@ import {
   Handshake,
   Layers3,
   Megaphone,
+  MessageCircle,
   MessageSquare,
   Rocket,
   Scale,
@@ -56,7 +57,7 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
-import { getPublicTestimonials } from '@/lib/marketing/content'
+import { SITE, getPublicTestimonials } from '@/lib/marketing/content'
 import SceneErrorBoundary from '@/components/three/SceneErrorBoundary'
 import { useWebGLSupport } from '@/components/three/useWebGLSupport'
 import Wordmark from '@/components/brand/Wordmark'
@@ -1091,34 +1092,68 @@ const SERVICE_PHOTOS = [
   {
     src: '/site/service-business.jpg',
     title: 'Business Operations',
+    enquiry: 'ai-automation',
     description: 'Run registration, compliance, and day-to-day operations from one command layer.',
   },
   {
     src: '/site/branding.jpg',
     title: 'Branding',
+    enquiry: 'brand-development',
     description: 'Identity systems, brand guidelines, and creative direction built for global markets.',
   },
   {
     src: '/site/capabilities.jpg',
     title: 'Analytics & Automation',
+    enquiry: 'ai-automation',
     description: 'Live dashboards and AI-assisted workflows that turn activity into decisions.',
   },
   {
     src: '/site/business-launch.jpg',
     title: 'Launch',
+    enquiry: 'social-digital-marketing',
     description: 'Go-to-market strategy, positioning, and a launch sequence that ships on time.',
   },
   {
     src: '/site/support.jpg',
     title: 'Support',
+    enquiry: 'growth-audit',
     description: 'A dedicated team on call for every stage, from onboarding to scale.',
   },
   {
     src: '/site/dashboard.jpg',
     title: 'Track Everything',
+    enquiry: 'ai-automation',
     description: 'Revenue, pipeline, and team performance visible in real time, no spreadsheets.',
   },
 ] as const
+
+const SERVICE_WHATSAPP = `https://wa.me/${SITE.whatsapp.replace(/[^\d]/g, '')}`
+
+// "Start this service" opens the agency enquiry form with the matching service
+// already picked (the form reads #enquiry-<id>); "Ask on WhatsApp" opens a chat
+// that names the service.
+function ServiceActions({ title, enquiry, align = 'start' }: { title: string; enquiry: string; align?: 'start' | 'center' }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${align === 'center' ? 'justify-center' : ''}`}>
+      <Link
+        href={`/agency#enquiry-${enquiry}`}
+        className="group/cta inline-flex h-10 items-center gap-2 rounded-full bg-crimson px-5 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
+      >
+        Start this service
+        <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+      </Link>
+      <a
+        href={`${SERVICE_WHATSAPP}?text=${encodeURIComponent(`Hi OGMJ BRANDS, I'd like to talk about ${title}.`)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-obsidian/40 px-5 text-sm font-semibold text-content backdrop-blur-md transition-colors hover:border-gold/50 hover:text-gold"
+      >
+        <MessageCircle className="size-4" />
+        Ask on WhatsApp
+      </a>
+    </div>
+  )
+}
 
 function ServicesShowcase() {
   const prefersReduced = useReducedMotion()
@@ -1160,6 +1195,9 @@ function ServicesShowcase() {
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <h3 className="text-lg font-bold text-content">{service.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-content-muted">{service.description}</p>
+                    <div className="mt-4">
+                      <ServiceActions title={service.title} enquiry={service.enquiry} />
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -1187,6 +1225,9 @@ function ServicesShowcase() {
                 >
                   <h3 className="text-xl font-bold text-content">{active.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-content-muted">{active.description}</p>
+                  <div className="mt-5">
+                    <ServiceActions title={active.title} enquiry={active.enquiry} align="center" />
+                  </div>
                 </motion.div>
               </AnimatePresence>
 
