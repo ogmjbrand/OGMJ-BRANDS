@@ -860,7 +860,7 @@ function StatBand({ stats }: { stats: StatItem[] }) {
 
 /** Photo behind each journey card, by title. The feature card keeps its own natural-colour photo. */
 const DIVISION_PHOTOS: Record<string, string> = {
-  'Business Formation': '/site/documents-certs.jpg',
+  'Business Formation': '/site/business-formation.jpg',
   'Brand Identity Studio': '/site/branding.jpg',
   'Website & Funnel Architect': '/site/web-funnel.jpg',
   'Automation Engine': '/site/capabilities.jpg',
