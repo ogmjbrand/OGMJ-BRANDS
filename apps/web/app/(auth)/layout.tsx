@@ -20,7 +20,7 @@ export default function AuthLayout({
         </div>
 
         {/* Auth Pages Container */}
-        <div className="relative overflow-hidden rounded-2xl border border-gold/15 bg-ink-900/85 p-8 shadow-2xl shadow-black/50 backdrop-blur-md">
+        <div className="glass-panel overflow-hidden rounded-2xl p-8">
           <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
           {children}
         </div>

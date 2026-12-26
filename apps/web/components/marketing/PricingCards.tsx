@@ -12,10 +12,8 @@ export default function PricingCards({ showCta = true }: PricingCardsProps) {
       {PRICING_PLANS.map((plan) => (
         <div
           key={plan.id}
-          className={`relative rounded-4xl border p-8 backdrop-blur-xl transition hover:-translate-y-1 ${
-            plan.popular
-              ? 'border-gold/60 bg-gold-950 shadow-gold-glow ring-1 ring-gold/30'
-              : 'border-white/10 bg-ink-800/80'
+          className={`glass-panel rounded-4xl p-8 transition hover:-translate-y-1 ${
+            plan.popular ? 'border-gold/60 bg-gold/8 shadow-gold-glow ring-1 ring-gold/30' : ''
           }`}
         >
           {plan.popular && (

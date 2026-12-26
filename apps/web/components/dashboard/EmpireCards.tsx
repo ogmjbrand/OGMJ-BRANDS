@@ -2,9 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
-// Card surface shared by every dashboard page: ink panel, hairline gold border.
-const panelBase =
-  'rounded-[1.5rem] border border-gold/10 bg-ink-800/90 p-5 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl';
+// Card surface shared by every dashboard page: frosted glass panel
+// (see .glass-panel in app/globals.css).
+const panelBase = 'glass-panel rounded-[1.5rem] p-5';
 
 export function MetricCard({
   title,
@@ -103,7 +103,7 @@ export function ModuleCard({
   return (
     <a
       href={href}
-      className="group rounded-[1.25rem] border border-gold/10 bg-ink-900 p-4 transition hover:-translate-y-1 hover:border-gold/40 hover:bg-ink-700"
+      className="glass-subtle group rounded-[1.25rem] p-4 transition hover:-translate-y-1 hover:border-gold/40 hover:bg-white/8"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="rounded-2xl bg-gold/10 p-3 text-gold">

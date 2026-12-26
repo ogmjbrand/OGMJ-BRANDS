@@ -263,10 +263,10 @@ export default function DashboardPage() {
     return (
       <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
         <div className="animate-pulse space-y-6">
-          <div className="h-36 rounded-[1.5rem] bg-ink-800" />
+          <div className="h-36 rounded-[1.5rem] glass-panel" />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-40 rounded-[1.5rem] bg-ink-800" />
+              <div key={i} className="h-40 rounded-[1.5rem] glass-panel" />
             ))}
           </div>
         </div>
@@ -294,7 +294,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome */}
-      <section className="relative overflow-hidden rounded-[1.5rem] border border-gold/15 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(149,27,26,0.35),transparent_60%),radial-gradient(40%_60%_at_100%_0%,rgba(225,184,84,0.14),transparent_70%)] bg-ink-900 p-6 sm:p-8">
+      <section className="relative overflow-hidden glass-panel rounded-[1.5rem] bg-[radial-gradient(60%_80%_at_0%_0%,rgba(149,27,26,0.35),transparent_60%),radial-gradient(40%_60%_at_100%_0%,rgba(225,184,84,0.14),transparent_70%)] p-6 sm:p-8">
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gold/60 to-transparent" />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -411,7 +411,7 @@ export default function DashboardPage() {
                 <li key={site.id}>
                   <Link
                     href="/dashboard/builder"
-                    className="flex items-center gap-3 rounded-2xl border border-gold/10 bg-ink-900 p-3 transition hover:border-gold/40"
+                    className="flex items-center gap-3 glass-subtle rounded-2xl p-3 transition hover:border-gold/40"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold">
                       <Globe2 className="h-5 w-5" />
@@ -477,7 +477,7 @@ export default function DashboardPage() {
           ) : (
             <ul className="space-y-3">
               {metrics.topDeals.map((deal) => (
-                <li key={deal.id} className="flex items-center justify-between gap-3 rounded-2xl border border-gold/10 bg-ink-900 p-3">
+                <li key={deal.id} className="flex items-center justify-between gap-3 glass-subtle rounded-2xl p-3">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">{deal.title}</p>
                     <p className="text-xs text-stone-500">{deal.stageName ?? deal.status.replace(/_/g, ' ')}</p>
@@ -576,7 +576,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
                 <button
                   key={feature.name}
                   onClick={() => router.push(feature.path)}
-                  className="group rounded-2xl border border-gold/15 bg-ink-800/90 p-4 text-left transition hover:border-gold/50 hover:bg-ink-700"
+                  className="glass-subtle group rounded-2xl p-4 text-left transition hover:border-gold/50 hover:bg-white/8"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/20 group-hover:bg-gold/30 rounded-sm transition">
@@ -602,7 +602,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
               return (
                 <div
                   key={feature.name}
-                  className="rounded-2xl border border-gold/10 bg-ink-900/70 p-4 opacity-70"
+                  className="glass-subtle rounded-2xl p-4 opacity-70"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/10 rounded-sm">

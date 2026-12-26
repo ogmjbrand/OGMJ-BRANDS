@@ -66,7 +66,7 @@ export default function DashboardTopBar({ onOpenMenu, businessName, userEmail }:
   const initial = userEmail?.[0]?.toUpperCase() || 'U'
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gold/10 bg-ink-950/85 backdrop-blur-md">
+    <header className="glass-bar sticky top-0 z-30 border-b">
       <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
           type="button"
