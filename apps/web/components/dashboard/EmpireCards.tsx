@@ -1,10 +1,65 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
 // Card surface shared by every dashboard page: frosted glass panel
 // (see .glass-panel in app/globals.css).
 const panelBase = 'glass-panel rounded-[1.5rem] p-5';
+
+// Shared motion: cards rise in, then lift a little when pointed at or touched.
+// Everything here is turned off when the device asks for reduced motion.
+const EASE = [0.22, 1, 0.36, 1] as const;
+const liftClass =
+  'transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_18px_50px_rgba(0,0,0,0.45),0_0_30px_rgba(225,184,84,0.10)] active:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none';
+
+/**
+ * Counts a displayed figure up from zero, keeping its prefix and suffix
+ * ("$1,234.50", "42%", "₦12,000"). Values without a number, such as "—",
+ * show as they are. Screen readers get the final value only.
+ */
+export function CountUpValue({ value, durationMs = 900 }: { value: string; durationMs?: number }) {
+  const reduce = useReducedMotion();
+  const match = value.match(/-?\d[\d,]*(?:\.\d+)?/);
+  const target = match ? Number(match[0].replace(/,/g, '')) : NaN;
+  const animate = !reduce && match !== null && Number.isFinite(target) && target !== 0;
+  const [shown, setShown] = useState(animate ? 0 : target);
+  const frame = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!animate) return;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(target * eased);
+      if (t < 1) frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+    return () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    };
+  }, [animate, target, durationMs]);
+
+  if (!animate || !match) return <>{value}</>;
+
+  const raw = match[0];
+  const decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+  const grouped = raw.includes(',');
+  const number = shown.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    useGrouping: grouped,
+  });
+  const idx = match.index ?? 0;
+  return (
+    <>
+      <span aria-hidden="true">{value.slice(0, idx) + number + value.slice(idx + raw.length)}</span>
+      <span className="sr-only">{value}</span>
+    </>
+  );
+}
 
 export function MetricCard({
   title,
@@ -13,6 +68,7 @@ export function MetricCard({
   icon: Icon,
   accent = 'gold',
   trend,
+  index = 0,
 }: {
   title: string;
   value: string;
@@ -20,7 +76,10 @@ export function MetricCard({
   icon: React.ElementType;
   accent?: 'gold' | 'emerald' | 'crimson' | 'slate';
   trend?: string;
+  /** Position in its row, so the cards rise in one after another. */
+  index?: number;
 }) {
+  const reduce = useReducedMotion();
   const accentClass =
     accent === 'emerald'
       ? 'text-emerald-bright bg-emerald-deep'
@@ -32,9 +91,10 @@ export function MetricCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={reduce ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`${panelBase} flex flex-col gap-4`}
+      transition={{ duration: 0.55, ease: EASE, delay: reduce ? 0 : index * 0.08 }}
+      className={`${panelBase} ${liftClass} flex flex-col gap-4`}
     >
       <div className="flex items-center justify-between">
         <div className={`rounded-2xl p-3 ${accentClass}`}>
@@ -48,7 +108,9 @@ export function MetricCard({
       </div>
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">{title}</p>
-        <p className="mt-2 font-brand text-3xl font-semibold text-white">{value}</p>
+        <p className="mt-2 font-brand text-3xl font-semibold tabular-nums text-white">
+          <CountUpValue value={value} />
+        </p>
       </div>
       <p className="text-sm text-stone-400">{description}</p>
     </motion.div>
@@ -68,8 +130,15 @@ export function SectionPanel({
   actionLabel?: string;
   actionHref?: string;
 }) {
+  const reduce = useReducedMotion();
   return (
-    <div className={`${panelBase} space-y-4`}>
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.6, ease: EASE }}
+      className={`${panelBase} space-y-4`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="font-brand text-lg font-semibold text-white">{title}</h3>
@@ -83,7 +152,7 @@ export function SectionPanel({
         ) : null}
       </div>
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -103,7 +172,7 @@ export function ModuleCard({
   return (
     <a
       href={href}
-      className="glass-subtle group rounded-[1.25rem] p-4 transition hover:-translate-y-1 hover:border-gold/40 hover:bg-white/8"
+      className={`glass-subtle group rounded-[1.25rem] p-4 hover:bg-white/8 ${liftClass}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="rounded-2xl bg-gold/10 p-3 text-gold">

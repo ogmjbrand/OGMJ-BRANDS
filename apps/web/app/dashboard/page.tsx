@@ -327,6 +327,7 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <MetricCard
           title="Revenue, last 12 months"
+          index={0}
           value={metrics.revenue12m === null ? '—' : formatMoney(metrics.revenue12m, currency)}
           description={
             metrics.revenue12m === null
@@ -340,6 +341,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Open pipeline"
+          index={1}
           value={metrics.pipelineValue === null ? '—' : formatMoney(metrics.pipelineValue, currency)}
           description={
             metrics.pipelineValue === null
@@ -353,6 +355,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Contacts"
+          index={2}
           value={metrics.totalContacts.toLocaleString()}
           description="People and companies in your CRM"
           icon={Users}
@@ -360,6 +363,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Win rate"
+          index={3}
           value={metrics.closedDeals > 0 ? `${metrics.winRate}%` : '—'}
           description={
             metrics.pipelineValue === null
@@ -576,7 +580,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
                 <button
                   key={feature.name}
                   onClick={() => router.push(feature.path)}
-                  className="glass-subtle group rounded-2xl p-4 text-left transition hover:border-gold/50 hover:bg-white/8"
+                  className="glass-panel group rounded-2xl p-4 text-left transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-[0_18px_50px_rgba(0,0,0,0.45),0_0_30px_rgba(225,184,84,0.10)] active:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/20 group-hover:bg-gold/30 rounded-sm transition">
@@ -602,7 +606,7 @@ function FeatureGatingSection({ businessId }: { businessId: string }) {
               return (
                 <div
                   key={feature.name}
-                  className="glass-subtle rounded-2xl p-4 opacity-70"
+                  className="glass-panel rounded-2xl p-4 opacity-80"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="p-2 bg-gold/10 rounded-sm">

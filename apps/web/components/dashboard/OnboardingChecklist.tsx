@@ -58,7 +58,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
   const doneCount = completed.size + skipped.size
 
   return (
-    <div className="space-y-4 rounded-[1.75rem] border border-gold/10 bg-obsidian-soft/90 p-5 shadow-[0_0_0_1px_rgba(225,184,84,0.06),0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+    <div className="glass-panel space-y-4 rounded-[1.75rem] p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-semibold text-white">Getting started</h3>
@@ -77,7 +77,7 @@ export function OnboardingChecklist({ businessId }: { businessId: string }) {
           return (
             <div
               key={step.key}
-              className="flex items-center justify-between gap-3 rounded-[1.1rem] border border-gold/10 bg-obsidian-panel p-3"
+              className="glass-subtle flex items-center justify-between gap-3 rounded-[1.1rem] p-3 transition-colors hover:bg-white/8"
             >
               <button
                 onClick={() => toggleStep(step.key, isDone)}
