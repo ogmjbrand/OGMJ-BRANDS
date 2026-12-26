@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 
@@ -11,6 +11,18 @@ const panelBase = 'glass-panel rounded-[1.5rem] p-5';
 // Shared motion: cards rise in, then lift a little when pointed at or touched.
 // Everything here is turned off when the device asks for reduced motion.
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// The server can't read the reduced-motion setting, so anything that depends on
+// it must not change the first render's markup. useLayoutEffect runs before the
+// first paint in the browser (and is skipped on the server), so there is no flash.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+function useMounted() {
+  const [mounted, setMounted] = useState(false);
+  useIsomorphicLayoutEffect(() => setMounted(true), []);
+  return mounted;
+}
+
 const liftClass =
   'transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_18px_50px_rgba(0,0,0,0.45),0_0_30px_rgba(225,184,84,0.10)] active:-translate-y-0.5 motion-reduce:translate-none motion-reduce:transition-none';
 
@@ -21,10 +33,11 @@ const liftClass =
  */
 export function CountUpValue({ value, durationMs = 900 }: { value: string; durationMs?: number }) {
   const reduce = useReducedMotion();
+  const mounted = useMounted();
   const match = value.match(/-?\d[\d,]*(?:\.\d+)?/);
   const target = match ? Number(match[0].replace(/,/g, '')) : NaN;
-  const animate = !reduce && match !== null && Number.isFinite(target) && target !== 0;
-  const [shown, setShown] = useState(animate ? 0 : target);
+  const animate = mounted && !reduce && match !== null && Number.isFinite(target) && target !== 0;
+  const [shown, setShown] = useState(0);
   const frame = useRef<number | null>(null);
 
   useEffect(() => {
@@ -42,6 +55,8 @@ export function CountUpValue({ value, durationMs = 900 }: { value: string; durat
     };
   }, [animate, target, durationMs]);
 
+  // Before mount (server HTML and hydration) and whenever motion is off,
+  // show the real figure, so both sides render the same markup.
   if (!animate || !match) return <>{value}</>;
 
   const raw = match[0];
@@ -91,9 +106,9 @@ export function MetricCard({
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: EASE, delay: reduce ? 0 : index * 0.08 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.55, ease: EASE, delay: index * 0.08 }}
       className={`${panelBase} ${liftClass} flex flex-col gap-4`}
     >
       <div className="flex items-center justify-between">
@@ -133,10 +148,10 @@ export function SectionPanel({
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 22 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.6, ease: EASE }}
+      transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE }}
       className={`${panelBase} space-y-4`}
     >
       <div className="flex items-start justify-between gap-3">
