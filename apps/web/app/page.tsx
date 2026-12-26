@@ -61,6 +61,7 @@ import SceneErrorBoundary from '@/components/three/SceneErrorBoundary'
 import { useWebGLSupport } from '@/components/three/useWebGLSupport'
 import Wordmark from '@/components/brand/Wordmark'
 import Eyebrow from '@/components/brand/Eyebrow'
+import RedPhotoBackdrop from '@/components/brand/RedPhotoBackdrop'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -743,8 +744,11 @@ function Hero({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-60"
+          className="object-cover opacity-60 grayscale"
         />
+        {/* Wash the hero photo in OGMJ crimson. */}
+        <div className="absolute inset-0 bg-crimson mix-blend-color" />
+        <div className="absolute inset-0 bg-crimson-800/30 mix-blend-multiply" />
         <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/60 to-obsidian/15" />
         <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/50" />
         {!prefersReduced && webglSupported === true && (
@@ -1429,8 +1433,10 @@ function PathwaysBand() {
 export default function Home() {
   return (
     <div
-      className={`${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}
+      className={`${dmSans.variable} relative isolate min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}
     >
+      {/* Red-washed studio photo behind the sections below the hero. */}
+      <RedPhotoBackdrop src="/site/branding.jpg" position="60% 35%" />
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 z-60 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55)_100%)]"

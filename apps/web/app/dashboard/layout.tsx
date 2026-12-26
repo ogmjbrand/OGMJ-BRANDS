@@ -6,6 +6,7 @@ import { BusinessProvider, useBusinessContext } from '@/lib/context/BusinessCont
 import { Portal } from '@/components/ui/portal';
 import DashboardSidebar from '@/components/dashboard/shell/DashboardSidebar';
 import DashboardTopBar from '@/components/dashboard/shell/DashboardTopBar';
+import RedPhotoBackdrop from '@/components/brand/RedPhotoBackdrop';
 
 function DashboardLayoutContent({
   children,
@@ -46,14 +47,9 @@ function DashboardLayoutContent({
   }
 
   return (
-    <div className="relative min-h-screen bg-ink-950">
-      {/* Crimson and gold glow behind the glass panels; with nothing behind
-          it, frosted glass reads as flat grey. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-crimson/25 blur-[120px]" />
-        <div className="absolute -bottom-48 left-1/4 h-[30rem] w-[30rem] rounded-full bg-gold/12 blur-[130px]" />
-        <div className="absolute left-[55%] top-1/3 h-72 w-72 rounded-full bg-crimson-800/25 blur-[110px]" />
-      </div>
+    <div className="relative isolate min-h-screen bg-ink-950">
+      {/* Red-washed office photo with crimson and gold light behind the glass panels. */}
+      <RedPhotoBackdrop src="/site/cta-bg.jpg" position="65% 40%" />
       {/* Overlay for mobile drawer -- portaled to document.body: PageTransition's
           motion.div (animated via CSS transform) is this layout's ancestor on
           every /dashboard/* route, and a transformed ancestor becomes the
