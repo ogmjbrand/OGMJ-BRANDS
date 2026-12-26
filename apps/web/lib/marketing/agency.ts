@@ -73,7 +73,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'social-digital-marketing',
-    image: '/site/support.jpg',
+    image: '/site/social-marketing.jpg',
     title: 'Social Media & Digital Marketing',
     summary: 'Campaigns and always-on marketing that grow awareness, leads and sales.',
     icon: Megaphone,
@@ -87,7 +87,7 @@ export const AGENCY_SERVICES: AgencyService[] = [
   },
   {
     id: 'design-content',
-    image: '/site/business-launch.jpg',
+    image: '/site/content-production.jpg',
     title: 'Graphic Design & Content Production',
     summary: 'Premium visuals, video and copy that tell your story consistently across every channel.',
     icon: Palette,
@@ -118,21 +118,25 @@ export const AGENCY_SERVICES: AgencyService[] = [
 export const AGENCY_PROCESS = [
   {
     step: '01',
+    image: '/site/process-audit.jpg',
     title: 'Free Growth Audit',
     description: 'A 20-minute call to understand your business and review your brand, website and channels.',
   },
   {
     step: '02',
+    image: '/site/process-strategy.jpg',
     title: 'Strategy & Proposal',
     description: 'A clear, tailored plan with scope, deliverables and timeline. No surprises.',
   },
   {
     step: '03',
+    image: '/site/process-build.jpg',
     title: 'Create & Build',
     description: 'Our team designs, builds and produces, with review points so you stay in control.',
   },
   {
     step: '04',
+    image: '/site/process-grow.jpg',
     title: 'Launch & Grow',
     description: 'We launch, measure what matters and keep improving to bring in more customers.',
   },
