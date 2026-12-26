@@ -126,7 +126,7 @@ test.describe('fixed-overlay containing-block fix', () => {
   test('desktop: dashboard nav and the Workflows modal are unaffected (same behavior as before the fix, no regression)', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'mobile', 'desktop-only: on mobile the sidebar is translated off-canvas behind the hamburger, covered by the mobile drawer test above');
     await page.goto('/dashboard');
-    await expect(page.getByRole('link', { name: 'Builder', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Website Builder', exact: true })).toBeVisible();
     // On desktop the sidebar is permanently visible (lg:translate-x-0), not behind the hamburger button.
     await page.getByRole('link', { name: 'Invoices' }).click();
     await page.waitForURL(/\/dashboard\/invoices/);
