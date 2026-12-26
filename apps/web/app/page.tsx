@@ -4,11 +4,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DM_Sans } from 'next/font/google'
 import {
   AnimatePresence,
+  animate,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -395,6 +397,41 @@ function Reveal({
   )
 }
 
+function CountUp({ value, duration = 1.4 }: { value: string; duration?: number }) {
+  const prefersReduced = useReducedMotion()
+  const ref = useRef<HTMLSpanElement>(null)
+  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const match = value.match(/^(\D*)([\d,]*\.?\d+)(\D*)$/)
+  const [display, setDisplay] = useState(match ? `${match[1]}0${match[3]}` : value)
+
+  useEffect(() => {
+    if (!match || prefersReduced || !isInView) return
+    const [, prefix, numStr, suffix] = match
+    const hasComma = numStr.includes(',')
+    const decimals = numStr.includes('.') ? numStr.split('.')[1].length : 0
+    const target = parseFloat(numStr.replace(/,/g, ''))
+
+    const controls = animate(0, target, {
+      duration,
+      ease: EASE,
+      onUpdate: (latest) => {
+        const rounded = decimals ? latest.toFixed(decimals) : Math.round(latest).toString()
+        const formatted = hasComma ? Number(rounded).toLocaleString() : rounded
+        setDisplay(`${prefix}${formatted}${suffix}`)
+      },
+    })
+
+    return () => controls.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInView, prefersReduced, duration, value])
+
+  if (!match || prefersReduced) {
+    return <span>{value}</span>
+  }
+
+  return <span ref={ref}>{display}</span>
+}
+
 function BentoCard({
   children,
   className,
@@ -639,15 +676,24 @@ function PulsePanel({
         </div>
       </BentoCard>
 
-      <div className="mt-4 grid grid-cols-2 gap-4">
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={staggerChildren}
+        className="mt-4 grid grid-cols-2 gap-4"
+      >
         {metrics.map((metric) => (
-          <BentoCard key={metric.label} accent="glass">
-            <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-content-muted">{metric.label}</p>
-            <p className="mt-2 font-brand text-2xl font-semibold text-gold">{metric.value}</p>
-            <p className="mt-1 text-xs leading-5 text-content-muted">{metric.detail}</p>
-          </BentoCard>
+          <motion.div key={metric.label} variants={fadeInUp}>
+            <BentoCard accent="glass">
+              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-content-muted">{metric.label}</p>
+              <p className="mt-2 font-brand text-2xl font-semibold text-gold">
+                <CountUp value={metric.value} />
+              </p>
+              <p className="mt-1 text-xs leading-5 text-content-muted">{metric.detail}</p>
+            </BentoCard>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -778,7 +824,7 @@ function StatBand({ stats }: { stats: StatItem[] }) {
             className="px-4 py-2 text-center first:pl-0 md:text-left md:first:pl-4"
           >
             <p className="font-brand text-3xl font-semibold text-gold md:text-4xl">
-              {stat.value}
+              <CountUp value={stat.value} />
             </p>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-content-muted">{stat.label}</p>
           </motion.div>
