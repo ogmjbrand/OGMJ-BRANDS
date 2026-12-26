@@ -207,10 +207,24 @@ export default function AgencyPage() {
             </div>
             <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {AGENCY_PROCESS.map((item) => (
-                <li key={item.step} className="glass-panel rounded-[2rem] p-7">
-                  <span className="font-brand text-4xl font-semibold text-gold/80">{item.step}</span>
-                  <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-content-muted">{item.description}</p>
+                <li key={item.step} className="group glass-panel flex flex-col overflow-hidden rounded-[2rem]">
+                  {/* Step photo, washed in crimson like the service cards. */}
+                  <div className="relative h-36 overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover grayscale transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                    <div className="absolute inset-0 bg-crimson mix-blend-color" />
+                    <div className="absolute inset-0 bg-linear-to-t from-obsidian via-obsidian/30 to-transparent" />
+                    <span className="absolute bottom-3 left-6 font-brand text-4xl font-semibold text-gold/90 drop-shadow">{item.step}</span>
+                  </div>
+                  <div className="p-7 pt-5">
+                    <h3 className="text-lg font-bold">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-content-muted">{item.description}</p>
+                  </div>
                 </li>
               ))}
             </ol>

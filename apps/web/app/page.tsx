@@ -1108,7 +1108,7 @@ const SERVICE_PHOTOS = [
     description: 'Live dashboards and AI-assisted workflows that turn activity into decisions.',
   },
   {
-    src: '/site/business-launch.jpg',
+    src: '/site/launch-plan.jpg',
     title: 'Launch',
     enquiry: 'social-digital-marketing',
     description: 'Go-to-market strategy, positioning, and a launch sequence that ships on time.',
