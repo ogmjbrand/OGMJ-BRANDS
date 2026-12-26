@@ -192,13 +192,10 @@ export default function SignupPage() {
       </form>
 
       {/* Divider */}
-      <div className="relative">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-gold/10"></div>
-        </div>
-        <div className="relative flex justify-center text-xs">
-          <span className="px-2 bg-obsidian-soft text-gold/50">or sign up with</span>
-        </div>
+      <div className="flex items-center gap-3 text-xs">
+        <div className="h-px flex-1 bg-gold/10" />
+        <span className="text-gold/50">or sign up with</span>
+        <div className="h-px flex-1 bg-gold/10" />
       </div>
 
       {/* OAuth Buttons */}
