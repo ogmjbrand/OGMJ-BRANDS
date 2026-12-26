@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Loader2 } from 'lucide-react'
 import { ENQUIRY_BUDGET_OPTIONS, ENQUIRY_SERVICE_OPTIONS } from '@/lib/marketing/agency'
 
@@ -36,6 +36,28 @@ export default function AgencyEnquiryForm({ email, whatsappHref }: { email: stri
   const [form, setForm] = useState<FormState>(INITIAL)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+
+  const serviceRef = useRef<HTMLSelectElement>(null)
+
+  // A service card's "Start this service" link points at #enquiry-<service id>.
+  // Pick that service in the form, then bring the form into view. Only ids that
+  // are real options are accepted, so the hash can't set anything else.
+  useEffect(() => {
+    function applyHash() {
+      const match = window.location.hash.match(/^#enquiry-([a-z0-9-]+)$/)
+      if (!match) return
+      const id = match[1]
+      if (!ENQUIRY_SERVICE_OPTIONS.some((option) => option.value === id)) return
+      setStatus('idle')
+      setForm((current) => ({ ...current, service: id }))
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      document.getElementById('enquiry')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+      window.setTimeout(() => serviceRef.current?.focus({ preventScroll: true }), reduce ? 0 : 500)
+    }
+    applyHash()
+    window.addEventListener('hashchange', applyHash)
+    return () => window.removeEventListener('hashchange', applyHash)
+  }, [])
 
   const update = (key: keyof FormState) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((current) => ({ ...current, [key]: event.target.value }))
@@ -96,7 +118,7 @@ export default function AgencyEnquiryForm({ email, whatsappHref }: { email: stri
         </div>
         <div>
           <label htmlFor="enq-service" className={labelClass}>What do you need? *</label>
-          <select id="enq-service" name="service" required value={form.service} onChange={update('service')} className={fieldClass}>
+          <select ref={serviceRef} id="enq-service" name="service" required value={form.service} onChange={update('service')} className={fieldClass}>
             {ENQUIRY_SERVICE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
             ))}

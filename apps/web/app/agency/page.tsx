@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { DM_Sans } from 'next/font/google'
 import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react'
+import RedPhotoBackdrop from '@/components/brand/RedPhotoBackdrop'
 import AgencyNav from '@/components/agency/AgencyNav'
 import AgencyEnquiryForm from '@/components/agency/AgencyEnquiryForm'
 import { SITE } from '@/lib/marketing/content'
@@ -31,15 +32,20 @@ export default function AgencyPage() {
   const portfolio = getPublishedPortfolio()
 
   return (
-    <div className={`${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}>
+    <div className={`${dmSans.variable} relative isolate min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}>
+      {/* Red-washed office photo behind the whole page. */}
+      <RedPhotoBackdrop src="/site/service-business.jpg" position="50% 40%" />
       <AgencyNav />
 
       <main>
         {/* Hero + company introduction */}
         <section className="relative overflow-hidden px-4 pb-20 pt-36 md:px-10 lg:pb-28 lg:pt-44">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <Image src="/site/branding.jpg" alt="" fill priority sizes="100vw" className="object-cover opacity-[0.16]" />
-            <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/90 to-obsidian/50" />
+            <Image src="/site/branding.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[65%_30%] opacity-50 grayscale" />
+            {/* Wash the hero photo in OGMJ crimson. */}
+            <div className="absolute inset-0 bg-crimson mix-blend-color" />
+            <div className="absolute inset-0 bg-crimson-800/30 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/80 to-obsidian/20" />
             <div className="absolute inset-0 bg-linear-to-t from-obsidian via-transparent to-obsidian/70" />
             <div className="absolute -left-40 top-10 size-[520px] rounded-full bg-gold/10 blur-[140px]" />
             <div className="absolute -bottom-40 right-0 size-[420px] rounded-full bg-crimson/15 blur-[140px]" />
@@ -74,8 +80,8 @@ export default function AgencyPage() {
               </div>
             </div>
 
-            <aside className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-7 backdrop-blur-xl lg:col-span-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">Our promise</p>
+            <aside className="glass-panel rounded-[2rem] p-7 lg:col-span-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Our promise</p>
               <p className="mt-4 text-2xl font-bold leading-snug">&ldquo;{AGENCY.promise}&rdquo;</p>
               <p className="mt-4 text-sm leading-7 text-content-muted">
                 One partner for brand, website, content, marketing and automation, so nothing gets lost between agencies.
@@ -102,21 +108,53 @@ export default function AgencyPage() {
                   <article
                     key={service.id}
                     id={service.id}
-                    className={`group flex flex-col rounded-[2rem] border border-white/10 bg-obsidian-soft p-7 transition-colors hover:border-gold/30 ${span}`}
+                    className={`glass-panel group flex flex-col overflow-hidden rounded-[2rem] transition-[translate,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_18px_50px_rgba(0,0,0,0.45),0_0_30px_rgba(225,184,84,0.10)] motion-reduce:translate-none motion-reduce:transition-none ${span}`}
                   >
-                    <div className="flex size-11 items-center justify-center rounded-2xl bg-gold/10 text-gold">
-                      <Icon className="size-5" strokeWidth={1.75} />
+                    {/* Service photo, washed in crimson like the rest of the site. */}
+                    <div className="relative h-44 overflow-hidden sm:h-52">
+                      <Image
+                        src={service.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 50vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover grayscale transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                      <div className="absolute inset-0 bg-crimson mix-blend-color" />
+                      <div className="absolute inset-0 bg-linear-to-t from-obsidian via-obsidian/30 to-transparent" />
+                      <div className="absolute bottom-4 left-6 flex size-11 items-center justify-center rounded-2xl border border-gold/30 bg-obsidian/70 text-gold backdrop-blur-md">
+                        <Icon className="size-5" strokeWidth={1.75} />
+                      </div>
                     </div>
-                    <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-content-muted">{service.summary}</p>
-                    <ul className="mt-6 space-y-2.5">
-                      {service.includes.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-content">
-                          <Check className="mt-0.5 size-4 shrink-0 text-emerald" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="flex flex-1 flex-col p-7 pt-5">
+                      <h3 className="text-xl font-bold">{service.title}</h3>
+                      <p className="mt-3 text-sm leading-7 text-content-muted">{service.summary}</p>
+                      <ul className="mt-6 space-y-2.5">
+                        {service.includes.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-sm text-content">
+                            <Check className="mt-0.5 size-4 shrink-0 text-gold" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+                        <a
+                          href={`#enquiry-${service.id}`}
+                          className="group/cta inline-flex h-11 items-center gap-2 rounded-full bg-crimson px-5 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
+                        >
+                          Start this service
+                          <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+                        </a>
+                        <a
+                          href={`${whatsappHref}?text=${encodeURIComponent(`Hi OGMJ BRANDS, I'd like to talk about ${service.title}.`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-content transition-colors hover:border-gold/50 hover:text-gold"
+                        >
+                          <MessageCircle className="size-4" />
+                          Ask on WhatsApp
+                        </a>
+                      </div>
+                    </div>
                   </article>
                 )
               })}
@@ -135,8 +173,8 @@ export default function AgencyPage() {
             {portfolio.length > 0 ? (
               <div className="mt-14 grid gap-5 md:grid-cols-2">
                 {portfolio.map((item) => (
-                  <article key={item.name} className="rounded-[2rem] border border-white/10 bg-obsidian p-7">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">{item.category}</p>
+                  <article key={item.name} className="glass-panel rounded-[2rem] p-7">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">{item.category}</p>
                     <h3 className="mt-3 text-2xl font-bold">{item.name}</h3>
                     <p className="mt-3 text-sm leading-7 text-content-muted">{item.workDelivered}</p>
                     {item.url && (
@@ -169,7 +207,7 @@ export default function AgencyPage() {
             </div>
             <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {AGENCY_PROCESS.map((item) => (
-                <li key={item.step} className="rounded-[2rem] border border-white/10 bg-obsidian-soft p-7">
+                <li key={item.step} className="glass-panel rounded-[2rem] p-7">
                   <span className="font-brand text-4xl font-semibold text-gold/80">{item.step}</span>
                   <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-content-muted">{item.description}</p>
@@ -189,7 +227,7 @@ export default function AgencyPage() {
               <ul className="mt-8 space-y-3">
                 {['Brand and positioning review', 'Website and conversion check', 'Social media and visibility review', 'Your top 3 growth opportunities'].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-sm">
-                    <Check className="size-4 text-emerald" /> {item}
+                    <Check className="size-4 text-gold" /> {item}
                   </li>
                 ))}
               </ul>
@@ -197,7 +235,7 @@ export default function AgencyPage() {
                 <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 text-content-muted transition-colors hover:text-gold">
                   <Mail className="size-4" /> {SITE.email}
                 </a>
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-content-muted transition-colors hover:text-emerald">
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-content-muted transition-colors hover:text-gold">
                   <MessageCircle className="size-4" /> WhatsApp {SITE.whatsapp}
                 </a>
               </div>
@@ -210,15 +248,15 @@ export default function AgencyPage() {
 
         {/* Pathway back to the platform */}
         <section className="border-t border-white/5 px-4 py-20 md:px-10">
-          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 rounded-[2rem] border border-emerald/20 bg-emerald/5 p-8 sm:flex-row sm:items-center">
+          <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-6 glass-panel rounded-[2rem] p-8 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">Prefer to do it yourself?</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Prefer to do it yourself?</p>
               <p className="mt-2 text-2xl font-bold">Explore the OGMJ Business OS</p>
               <p className="mt-2 text-sm text-content-muted">CRM, website builder, automation and AI tools to run and grow your business.</p>
             </div>
             <Link
               href="/"
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-emerald/40 px-6 text-sm font-bold text-emerald transition-colors hover:bg-emerald/10"
+              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-gold/40 px-6 text-sm font-bold text-gold transition-colors hover:bg-gold/10"
             >
               Explore OGMJ Business OS <ArrowUpRight className="size-4" />
             </Link>
