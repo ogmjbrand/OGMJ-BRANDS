@@ -5,14 +5,17 @@ import { Check, AlertCircle } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { getCurrentUser } from '@/lib/auth';
 
-// Paystack is the primary provider (listed first, styled as the default
-// action); Flutterwave remains available as a secondary option — kept
-// configured and working, not removed. Flip to false to hide it instantly
-// without touching the underlying integration if it's ever needed. Also
-// gated on the public key actually being set, so a deployment that never
-// configured Flutterwave doesn't show a button that only fails at click-time.
-const FLUTTERWAVE_ENABLED = true;
+// Clients never see which processor handles their payment — a single
+// neutral "Pay now" button is shown, and this picks which integration runs
+// behind it. Paystack is the default; set NEXT_PUBLIC_PAYMENT_PROVIDER to
+// "flutterwave" to switch, but only if its public key is actually
+// configured, so a deployment that never set it up doesn't fall back to a
+// button that fails at click-time.
 const FLUTTERWAVE_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY);
+const PRIMARY_PROVIDER: 'paystack' | 'flutterwave' =
+  process.env.NEXT_PUBLIC_PAYMENT_PROVIDER === 'flutterwave' && FLUTTERWAVE_CONFIGURED
+    ? 'flutterwave'
+    : 'paystack';
 
 interface Plan {
   id: string;
@@ -336,24 +339,17 @@ export default function BillingPage() {
                       Current Plan
                     </button>
                   ) : (
-                    <div className="space-y-2">
-                      <button
-                        onClick={() => handlePaystackCheckout(plan.id)}
-                        disabled={loading}
-                        className="w-full py-3 rounded-lg font-semibold bg-crimson text-white hover:bg-crimson-500 disabled:opacity-50 transition"
-                      >
-                        {loading ? 'Processing...' : 'Pay with Paystack'}
-                      </button>
-                      {FLUTTERWAVE_ENABLED && FLUTTERWAVE_CONFIGURED ? (
-                        <button
-                          onClick={() => handleFlutterwaveCheckout(plan.id)}
-                          disabled={loading}
-                          className="w-full py-3 rounded-lg font-semibold bg-transparent border border-gold/40 text-gold hover:bg-gold/10 disabled:opacity-50 transition"
-                        >
-                          {loading ? 'Processing...' : 'Pay with Flutterwave'}
-                        </button>
-                      ) : null}
-                    </div>
+                    <button
+                      onClick={() =>
+                        PRIMARY_PROVIDER === 'flutterwave'
+                          ? handleFlutterwaveCheckout(plan.id)
+                          : handlePaystackCheckout(plan.id)
+                      }
+                      disabled={loading}
+                      className="w-full py-3 rounded-lg font-semibold bg-crimson text-white hover:bg-crimson-500 disabled:opacity-50 transition"
+                    >
+                      {loading ? 'Processing...' : 'Pay now'}
+                    </button>
                   )}
                 </div>
               </div>
@@ -374,7 +370,7 @@ export default function BillingPage() {
             },
             {
               q: 'What payment methods do you accept?',
-              a: 'We accept all major credit and debit cards via Paystack, with Flutterwave available as an alternative — both processed securely.',
+              a: 'We accept all major credit and debit cards, processed securely.',
             },
             {
               q: 'Do you offer refunds?',

@@ -537,7 +537,7 @@ export default function SettingsPage() {
           <SectionPanel title="Plan and payment" subtitle="Manage your subscription and billing details">
             <div className="rounded-[1.35rem] border border-gold/10 bg-obsidian-panel p-4">
               <p className="font-semibold text-white">Full billing management</p>
-              <p className="mt-1 text-sm text-[#F8F9FA]/60">View your current plan, upgrade or downgrade, and manage payments through Paystack.</p>
+              <p className="mt-1 text-sm text-[#F8F9FA]/60">View your current plan, upgrade or downgrade, and manage payments.</p>
               <Link
                 href="/dashboard/settings/billing"
                 className="mt-4 inline-block rounded-full bg-crimson px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson-500"
