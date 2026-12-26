@@ -64,6 +64,13 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const businessId = searchParams.get('businessId');
     const period = searchParams.get('period') || '30d';
+    // Optional: keep only rows in this currency, so amounts in different
+    // currencies are never added together. Rows with no currency recorded
+    // count as the business's own currency. Without it, behaviour is unchanged.
+    const currencyParam = searchParams.get('currency');
+    if (currencyParam !== null && !/^[A-Z]{3}$/.test(currencyParam)) {
+      return createErrorResponse('Invalid currency', 400);
+    }
 
     if (!businessId) {
       return createErrorResponse('Business ID required', 400);
@@ -103,9 +110,17 @@ export async function GET(request: NextRequest) {
       .eq('status', 'won')
       .gte('closed_at', startDate);
 
+    const inCurrency = (row: { currency?: string | null }) =>
+      !currencyParam || !row.currency || row.currency === currencyParam;
+    const otherCurrencyCount = currencyParam
+      ? [...(transactionRevenue || []), ...(dealRevenue || [])].filter((row: any) => !inCurrency(row)).length
+      : undefined;
+    const transactionRows = ((transactionRevenue as any[] | null) || []).filter(inCurrency);
+    const dealRows = ((dealRevenue as any[] | null) || []).filter(inCurrency);
+
     // Calculate totals
-    const transactionTotal = (transactionRevenue as any[] | null)?.reduce((sum, t) => sum + Number(t.amount || 0), 0) || 0;
-    const dealTotal = (dealRevenue as any[] | null)?.reduce((sum, d) => sum + Number(d.value || 0), 0) || 0;
+    const transactionTotal = transactionRows.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    const dealTotal = dealRows.reduce((sum, d) => sum + Number(d.value || 0), 0);
     const totalRevenue = transactionTotal + dealTotal;
 
     // Get revenue by source
@@ -116,8 +131,8 @@ export async function GET(request: NextRequest) {
 
     // Get monthly breakdown (combine both sources)
     const allRevenueTransactions = [
-      ...(transactionRevenue || []).map((t: any) => ({ created_at: t.created_at, amount: t.amount })),
-      ...(dealRevenue || []).map((d: any) => ({ created_at: d.closed_at, amount: d.value })),
+      ...transactionRows.map((t: any) => ({ created_at: t.created_at, amount: t.amount })),
+      ...dealRows.map((d: any) => ({ created_at: d.closed_at, amount: d.value })),
     ];
 
     const monthlyBreakdown = getMonthlyBreakdown(startDate, endDate, allRevenueTransactions);
@@ -138,6 +153,7 @@ export async function GET(request: NextRequest) {
         bySource: revenueBySource,
         monthlyBreakdown,
         topDeals: topDeals || [],
+        ...(otherCurrencyCount !== undefined ? { otherCurrencyCount } : {}),
       },
       period,
       dateRange: {
