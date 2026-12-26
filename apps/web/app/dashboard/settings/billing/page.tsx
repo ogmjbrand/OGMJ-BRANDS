@@ -5,18 +5,6 @@ import { Check, AlertCircle } from 'lucide-react';
 import { useBusinessContext } from '@/lib/context/BusinessContext';
 import { getCurrentUser } from '@/lib/auth';
 
-// Clients never see which processor handles their payment — a single
-// neutral "Pay now" button is shown, and this picks which integration runs
-// behind it. Paystack is the default; set NEXT_PUBLIC_PAYMENT_PROVIDER to
-// "flutterwave" to switch, but only if its public key is actually
-// configured, so a deployment that never set it up doesn't fall back to a
-// button that fails at click-time.
-const FLUTTERWAVE_CONFIGURED = Boolean(process.env.NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY);
-const PRIMARY_PROVIDER: 'paystack' | 'flutterwave' =
-  process.env.NEXT_PUBLIC_PAYMENT_PROVIDER === 'flutterwave' && FLUTTERWAVE_CONFIGURED
-    ? 'flutterwave'
-    : 'paystack';
-
 interface Plan {
   id: string;
   name: string;
@@ -34,6 +22,13 @@ export default function BillingPage() {
   const [currentPlanId, setCurrentPlanId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Clients never see which processor handles their payment — a single
+  // neutral "Pay now" button is shown, and this says which integration
+  // runs behind it. It's resolved server-side (/api/payments/config)
+  // from which provider actually has its secret key configured, so a
+  // deployment that only set up Flutterwave never gets steered toward a
+  // Paystack button that would 500 at click-time.
+  const [provider, setProvider] = useState<'paystack' | 'flutterwave' | null>(null);
 
   function loadFlutterwaveScript(): Promise<void> {
     return new Promise((resolve, reject) => {
@@ -65,6 +60,12 @@ export default function BillingPage() {
         const plansResult = await plansResponse.json();
         if (plansResult.success) {
           setPlans(plansResult.data || []);
+        }
+
+        const configResponse = await fetch('/api/payments/config');
+        const configResult = await configResponse.json();
+        if (configResult.success) {
+          setProvider(configResult.data.provider);
         }
 
         if (currentBusiness) {
@@ -341,14 +342,14 @@ export default function BillingPage() {
                   ) : (
                     <button
                       onClick={() =>
-                        PRIMARY_PROVIDER === 'flutterwave'
+                        provider === 'flutterwave'
                           ? handleFlutterwaveCheckout(plan.id)
                           : handlePaystackCheckout(plan.id)
                       }
-                      disabled={loading}
+                      disabled={loading || !provider}
                       className="w-full py-3 rounded-lg font-semibold bg-crimson text-white hover:bg-crimson-500 disabled:opacity-50 transition"
                     >
-                      {loading ? 'Processing...' : 'Pay now'}
+                      {loading ? 'Processing...' : provider ? 'Pay now' : 'Payments unavailable'}
                     </button>
                   )}
                 </div>
