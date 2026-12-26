@@ -20,7 +20,7 @@ export default async function HelpCenterPage({
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold text-white">Help Center</h1>
+      <h1 className="font-brand font-semibold text-3xl text-white">Help Center</h1>
       <p className="mt-2 text-sm text-[#F8F9FA]/60">Guides and answers for getting the most out of OGMJ BRANDS.</p>
 
       {categories.length > 0 ? (

@@ -9,17 +9,17 @@ export default function CookiesPage() {
   return (
     <div className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-black text-white">Cookie Policy</h1>
-        <p className="mt-2 text-sm text-slate-400">Last updated: June 1, 2026</p>
+        <h1 className="font-brand font-semibold text-4xl text-white">Cookie Policy</h1>
+        <p className="mt-2 text-sm text-stone-400">Last updated: June 1, 2026</p>
 
-        <div className="mt-12 space-y-8 text-slate-300 leading-7">
+        <div className="mt-12 space-y-8 text-stone-300 leading-7">
           <section>
-            <h2 className="text-xl font-semibold text-white">What Are Cookies</h2>
+            <h2 className="font-brand font-semibold text-xl text-white">What Are Cookies</h2>
             <p className="mt-3">Cookies are small text files stored on your device when you visit our website. They help us provide a better experience and understand how our platform is used.</p>
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white">Cookies We Use</h2>
+            <h2 className="font-brand font-semibold text-xl text-white">Cookies We Use</h2>
             <div className="mt-4 space-y-4">
               {[
                 { name: 'Essential', desc: 'Required for authentication, session management, and security. Cannot be disabled.' },
@@ -35,7 +35,7 @@ export default function CookiesPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-white">Managing Cookies</h2>
+            <h2 className="font-brand font-semibold text-xl text-white">Managing Cookies</h2>
             <p className="mt-3">You can control cookies through your browser settings. Disabling essential cookies may prevent you from using certain features of the platform.</p>
           </section>
         </div>

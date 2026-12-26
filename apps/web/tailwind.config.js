@@ -96,6 +96,8 @@ module.exports = {
         sans: ['DM Sans', 'Inter', 'Segoe UI', 'sans-serif'],
         body: ['DM Sans', 'Inter', 'Segoe UI', 'sans-serif'],
         display: ['Syne', 'DM Sans', 'Inter', 'sans-serif'],
+        // Classic serif for the OGMJ wordmark and website headings (from the brand crest).
+        brand: ['Cinzel', 'Georgia', 'Times New Roman', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {

@@ -33,7 +33,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
       </Link>
 
       <p className="mt-6 text-[10px] uppercase tracking-[0.2em] text-gold/70">{article.category}</p>
-      <h1 className="mt-2 text-3xl font-semibold text-white">{article.title}</h1>
+      <h1 className="font-brand font-semibold mt-2 text-3xl text-white">{article.title}</h1>
       {article.excerpt ? <p className="mt-3 text-sm text-[#F8F9FA]/60">{article.excerpt}</p> : null}
 
       <article className="mt-8 space-y-4 whitespace-pre-wrap text-sm leading-relaxed text-[#F8F9FA]/80">

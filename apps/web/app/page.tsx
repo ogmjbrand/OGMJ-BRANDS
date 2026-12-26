@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
-import { DM_Sans, Syne } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import {
   AnimatePresence,
   motion,
@@ -57,12 +57,8 @@ import {
 import { getPublicTestimonials } from '@/lib/marketing/content'
 import SceneErrorBoundary from '@/components/three/SceneErrorBoundary'
 import { useWebGLSupport } from '@/components/three/useWebGLSupport'
-
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-syne',
-})
+import Wordmark from '@/components/brand/Wordmark'
+import Eyebrow from '@/components/brand/Eyebrow'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -418,7 +414,7 @@ function BentoCard({
       <div
         className={cx(
           'relative flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
-          accent === 'feature' ? 'bg-linear-to-br from-gold/10 via-obsidian-soft to-obsidian-soft' : 'bg-obsidian-soft/60',
+          accent === 'feature' ? 'bg-linear-to-br from-crimson-900/60 via-obsidian-soft to-gold-950/80' : 'bg-obsidian-soft/60',
         )}
       >
         {children}
@@ -427,14 +423,27 @@ function BentoCard({
   )
 }
 
-function PillButton({ href, children }: { href: string; children: React.ReactNode }) {
+function PillButton({
+  href,
+  children,
+  tone = 'crimson',
+}: {
+  href: string
+  children: React.ReactNode
+  tone?: 'crimson' | 'gold'
+}) {
   return (
     <Link
       href={href}
-      className="group inline-flex h-12 items-center gap-3 rounded-full bg-gold py-1 pl-6 pr-1.5 font-(family-name:--font-syne) text-sm font-bold text-obsidian transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-gold-400 active:scale-[0.98]"
+      className={cx(
+        'group inline-flex h-12 items-center gap-3 rounded-full py-1 pl-6 pr-1.5 text-sm font-semibold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]',
+        tone === 'gold'
+          ? 'bg-linear-to-b from-gold-400 to-gold-700 text-ink-950 shadow-gold-glow hover:from-gold-300 hover:to-gold-600'
+          : 'bg-crimson text-white shadow-crimson-glow hover:bg-crimson-500',
+      )}
     >
       {children}
-      <span className="flex size-9 items-center justify-center rounded-full bg-obsidian/15 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-black/20 ring-1 ring-gold/40 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
         <ArrowRight className="size-4" strokeWidth={2} />
       </span>
     </Link>
@@ -445,7 +454,7 @@ function GhostButton({ href, children }: { href: string; children: React.ReactNo
   return (
     <Link
       href={href}
-      className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 font-(family-name:--font-syne) text-sm font-bold text-content transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-gold/50 hover:text-gold active:scale-[0.98]"
+      className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 px-7 text-sm font-bold text-content transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-gold/50 hover:text-gold active:scale-[0.98]"
     >
       {children}
     </Link>
@@ -458,13 +467,10 @@ function TopNav({ navItems, primaryCta }: { navItems: NavItem[]; primaryCta: Nav
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
-        className="flex h-14 w-full max-w-[1400px] items-center justify-between rounded-full border border-white/10 bg-obsidian/70 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:px-6"
+        className="flex h-14 w-full max-w-[1400px] items-center justify-between rounded-full border border-gold/15 bg-ink-950/75 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:px-6"
         aria-label="Primary navigation"
       >
-        <Link href="/" className="flex items-center gap-2">
-          <Image src="/brand/ogmj-mark.png" alt="OGMJ Brands" width={20} height={20} className="size-5 rounded-full object-cover" priority />
-          <span className="font-(family-name:--font-syne) text-base font-bold text-content">OGMJ BRANDS</span>
-        </Link>
+        <Wordmark size="sm" priority />
 
         <ul className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
@@ -533,7 +539,7 @@ function TopNav({ navItems, primaryCta }: { navItems: NavItem[]; primaryCta: Nav
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="font-(family-name:--font-syne) text-3xl font-bold text-content"
+                    className="text-3xl font-bold text-content"
                   >
                     {item.label}
                   </Link>
@@ -568,7 +574,7 @@ function PulsePanel({
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-content-muted">Business OS Pulse</p>
-            <p className="mt-1 font-(family-name:--font-syne) text-xl font-bold text-content">Revenue &amp; Automation</p>
+            <p className="mt-1 text-xl font-bold text-content">Revenue &amp; Automation</p>
           </div>
           <span className="flex items-center gap-1.5 rounded-full bg-gold/10 px-2.5 py-1 text-[11px] font-bold text-gold">
             <span className="size-1.5 rounded-full bg-gold" />
@@ -620,7 +626,7 @@ function PulsePanel({
         {metrics.map((metric) => (
           <BentoCard key={metric.label}>
             <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-content-muted">{metric.label}</p>
-            <p className="mt-2 font-(family-name:--font-syne) text-2xl font-bold text-content">{metric.value}</p>
+            <p className="mt-2 font-brand text-2xl font-semibold text-gold">{metric.value}</p>
             <p className="mt-1 text-xs leading-5 text-content-muted">{metric.detail}</p>
           </BentoCard>
         ))}
@@ -686,7 +692,7 @@ function Hero({
           </div>
         )}
         <div className="absolute -left-40 -top-40 size-[520px] rounded-full bg-gold/10 blur-[140px]" />
-        <div className="absolute -bottom-40 right-0 size-[480px] rounded-full bg-emerald/10 blur-[140px]" />
+        <div className="absolute -bottom-40 right-0 size-[480px] rounded-full bg-crimson/20 blur-[140px]" />
         <div className="absolute right-1/3 top-0 size-[280px] rounded-full bg-heritage/10 blur-[120px]" />
       </div>
 
@@ -699,17 +705,17 @@ function Hero({
         >
           <motion.p
             variants={fadeInUp}
-            className="rounded-full border border-white/10 bg-white/3 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold"
+            className="rounded-full border border-gold/25 bg-gold/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.28em] text-gold"
           >
             {eyebrow}
           </motion.p>
 
           <motion.h1
             variants={fadeInUp}
-            className="font-(family-name:--font-syne) text-5xl font-bold leading-[1.05] text-content sm:text-6xl lg:text-7xl"
+            className="font-brand text-4xl font-semibold leading-[1.1] text-content sm:text-5xl lg:text-6xl"
           >
             <span className="block">{headline}</span>
-            <span className="block text-gold">{accent}</span>
+            <span className="block bg-linear-to-r from-gold-300 via-gold to-gold-600 bg-clip-text text-transparent">{accent}</span>
           </motion.h1>
 
           <motion.p variants={fadeInUp} className="max-w-lg text-lg leading-8 text-content-muted">
@@ -754,7 +760,7 @@ function StatBand({ stats }: { stats: StatItem[] }) {
             variants={fadeInUp}
             className="px-4 py-2 text-center first:pl-0 md:text-left md:first:pl-4"
           >
-            <p className="font-(family-name:--font-syne) text-3xl font-bold text-content md:text-4xl">
+            <p className="font-brand text-3xl font-semibold text-gold md:text-4xl">
               {stat.value}
             </p>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-content-muted">{stat.label}</p>
@@ -772,8 +778,8 @@ function DivisionsBento({ divisions }: { divisions: Division[] }) {
     <section id="divisions" className="border-t border-white/5 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">The Journey — Chapter by Chapter</p>
-          <h2 className="mt-4 font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <Eyebrow>The Journey — Chapter by Chapter</Eyebrow>
+          <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight text-content md:text-4xl">
             Every stage of your story, one system that already knows the plot.
           </h2>
           <p className="mt-6 text-base leading-7 text-content-muted">
@@ -800,7 +806,7 @@ function DivisionsBento({ divisions }: { divisions: Division[] }) {
                     className={cx('mb-6 size-7', division.accent === 'feature' ? 'text-gold' : 'text-content-muted')}
                     strokeWidth={1.5}
                   />
-                  <h3 className="font-(family-name:--font-syne) text-lg font-bold text-content">
+                  <h3 className="text-lg font-bold text-content">
                     {division.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-content-muted">{division.description}</p>
@@ -825,8 +831,8 @@ function CommandCenterSplit({
     <section id="command-center" className="border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-2 lg:items-center">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Command Center</p>
-          <h2 className="mt-4 font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <Eyebrow>Command Center</Eyebrow>
+          <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight text-content md:text-4xl">
             See the whole business at once.
           </h2>
           <p className="mt-6 max-w-md text-base leading-7 text-content-muted">
@@ -938,7 +944,7 @@ function BuilderSplit({ checklist, funnel }: { checklist: string[]; funnel: Funn
         </Reveal>
 
         <Reveal delay={0.1} className="order-1 lg:order-2">
-          <h2 className="font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <h2 className="font-brand font-semibold text-3xl leading-tight text-content md:text-4xl">
             Websites that convert, not just render.
           </h2>
           <p className="mt-6 max-w-md text-base leading-7 text-content-muted">
@@ -956,7 +962,7 @@ function MarketplaceCluster({ cards }: { cards: MarketplaceCard[] }) {
     <section id="marketplace" className="border-t border-white/5 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-2xl">
-          <h2 className="font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <h2 className="font-brand font-semibold text-3xl leading-tight text-content md:text-4xl">
             Where founders find what is next.
           </h2>
         </Reveal>
@@ -973,7 +979,7 @@ function MarketplaceCluster({ cards }: { cards: MarketplaceCard[] }) {
               >
                 <BentoCard accent={card.size === 'lg' ? 'feature' : 'default'} className="h-full">
                   <Icon className="mb-6 size-7 text-gold" strokeWidth={1.5} />
-                  <h3 className="font-(family-name:--font-syne) text-xl font-bold text-content">{card.title}</h3>
+                  <h3 className="text-xl font-bold text-content">{card.title}</h3>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-content-muted">{card.description}</p>
                 </BentoCard>
               </Reveal>
@@ -1036,8 +1042,8 @@ function ServicesShowcase() {
     <section id="services" className="border-t border-white/5 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Services</p>
-          <h2 className="mt-4 font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <Eyebrow>Services</Eyebrow>
+          <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight text-content md:text-4xl">
             Everything a founder needs to look, and run, like the real thing.
           </h2>
         </Reveal>
@@ -1056,7 +1062,7 @@ function ServicesShowcase() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-obsidian via-obsidian/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <h3 className="font-(family-name:--font-syne) text-lg font-bold text-content">{service.title}</h3>
+                    <h3 className="text-lg font-bold text-content">{service.title}</h3>
                     <p className="mt-2 text-sm leading-6 text-content-muted">{service.description}</p>
                   </div>
                 </div>
@@ -1083,7 +1089,7 @@ function ServicesShowcase() {
                   transition={{ duration: 0.25, ease: EASE }}
                   className="max-w-lg"
                 >
-                  <h3 className="font-(family-name:--font-syne) text-xl font-bold text-content">{active.title}</h3>
+                  <h3 className="text-xl font-bold text-content">{active.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-content-muted">{active.description}</p>
                 </motion.div>
               </AnimatePresence>
@@ -1144,8 +1150,8 @@ function TestimonialsSection() {
     <section id="testimonials" className="border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Testimonials</p>
-          <h2 className="mt-4 font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <Eyebrow>Testimonials</Eyebrow>
+          <h2 className="font-brand font-semibold mt-4 text-3xl leading-tight text-content md:text-4xl">
             Founders who moved faster with OGMJ.
           </h2>
         </Reveal>
@@ -1184,7 +1190,7 @@ function StatementBand({ facts }: { facts: FactItem[] }) {
     <section className="border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-3xl">
-          <h2 className="font-(family-name:--font-syne) text-3xl font-bold leading-tight text-content md:text-5xl">
+          <h2 className="font-brand font-semibold text-3xl leading-tight text-content md:text-4xl">
             Twelve tools. One workspace.
           </h2>
           <p className="mt-6 text-lg leading-8 text-content-muted">
@@ -1226,11 +1232,11 @@ function InvestorBanner() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-obsidian via-obsidian/80 to-obsidian/50" />
-        <h2 className="relative max-w-xl font-(family-name:--font-syne) text-2xl font-bold leading-tight text-content md:text-4xl">
+        <h2 className="font-brand font-semibold relative max-w-xl text-2xl leading-tight text-content md:text-[2.5rem]">
           Track the business from idea to scale.
         </h2>
         <div className="relative">
-          <PillButton href="/contact">Request Access</PillButton>
+          <PillButton href="/contact" tone="gold">Request Access</PillButton>
         </div>
       </Reveal>
     </section>
@@ -1242,10 +1248,7 @@ function Footer({ columns }: { columns: FooterColumn[] }) {
     <footer className="border-t border-white/5 px-4 py-20 md:px-10 lg:py-24">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/brand/ogmj-mark.png" alt="OGMJ Brands" width={20} height={20} className="size-5 rounded-full object-cover" />
-            <span className="font-(family-name:--font-syne) text-lg font-bold text-content">OGMJ BRANDS</span>
-          </Link>
+          <Wordmark size="md" tagline="Business OS" />
           <p className="mt-4 text-sm leading-7 text-content-muted">
             The operating system African and global founders use to launch, run, and grow a business without
             stitching together a dozen tools.
@@ -1285,7 +1288,7 @@ function PathwaysBand() {
       description: 'Run and grow your business with CRM, website builder, automation and AI in one operating system.',
       href: '#divisions',
       cta: 'Explore the platform',
-      tone: 'emerald' as const,
+      tone: 'crimson' as const,
     },
     {
       eyebrow: 'For businesses seeking professional services',
@@ -1306,20 +1309,20 @@ function PathwaysBand() {
             href={path.href}
             className={cx(
               'group flex flex-col justify-between gap-6 rounded-[2rem] border bg-white/3 p-7 transition-colors duration-500 sm:flex-row sm:items-center',
-              path.tone === 'gold' ? 'border-gold/25 hover:border-gold/60' : 'border-emerald/25 hover:border-emerald/60',
+              path.tone === 'gold' ? 'border-gold/25 hover:border-gold/60' : 'border-crimson/40 hover:border-crimson-400/70',
             )}
           >
             <div>
-              <p className={cx('text-xs font-bold uppercase tracking-[0.2em]', path.tone === 'gold' ? 'text-gold' : 'text-emerald')}>
+              <p className={cx('text-xs font-bold uppercase tracking-[0.2em]', path.tone === 'gold' ? 'text-gold' : 'text-crimson-400')}>
                 {path.eyebrow}
               </p>
-              <p className="mt-2 font-(family-name:--font-syne) text-2xl font-bold text-content">{path.title}</p>
+              <p className="mt-2 text-2xl font-bold text-content">{path.title}</p>
               <p className="mt-2 max-w-md text-sm leading-6 text-content-muted">{path.description}</p>
             </div>
             <span
               className={cx(
-                'inline-flex shrink-0 items-center gap-2 font-(family-name:--font-syne) text-sm font-bold transition-transform duration-500 group-hover:translate-x-1',
-                path.tone === 'gold' ? 'text-gold' : 'text-emerald',
+                'inline-flex shrink-0 items-center gap-2 text-sm font-bold transition-transform duration-500 group-hover:translate-x-1',
+                path.tone === 'gold' ? 'text-gold' : 'text-crimson-400',
               )}
             >
               {path.cta} <ArrowRight className="size-4" />
@@ -1334,7 +1337,7 @@ function PathwaysBand() {
 export default function Home() {
   return (
     <div
-      className={`${syne.variable} ${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}
+      className={`${dmSans.variable} relative min-h-screen bg-obsidian font-(family-name:--font-dm-sans) text-content`}
     >
       <div
         aria-hidden

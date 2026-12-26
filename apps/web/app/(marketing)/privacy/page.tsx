@@ -34,8 +34,8 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-8">
-      <h2 className="text-xl font-semibold text-white">{title}</h2>
-      <div className="mt-3 text-slate-300 leading-7">{children}</div>
+      <h2 className="font-brand font-semibold text-xl text-white">{title}</h2>
+      <div className="mt-3 text-stone-300 leading-7">{children}</div>
     </div>
   )
 }
@@ -44,8 +44,8 @@ function LegalPage({ title, lastUpdated, children }: { title: string; lastUpdate
   return (
     <div className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-black text-white">{title}</h1>
-        <p className="mt-2 text-sm text-slate-400">Last updated: {lastUpdated}</p>
+        <h1 className="font-brand font-semibold text-4xl text-white">{title}</h1>
+        <p className="mt-2 text-sm text-stone-400">Last updated: {lastUpdated}</p>
         <div className="mt-12">{children}</div>
       </div>
     </div>

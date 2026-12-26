@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Wordmark from '@/components/brand/Wordmark'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const LINKS = [
@@ -19,15 +19,14 @@ export default function AgencyNav() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         aria-label="Agency navigation"
-        className="flex h-14 w-full max-w-[1400px] items-center justify-between rounded-full border border-white/10 bg-obsidian/75 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:px-6"
+        className="flex h-14 w-full max-w-[1400px] items-center justify-between rounded-full border border-white/10 bg-ink-950/80 px-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-xl sm:px-6"
       >
-        <Link href="/agency" className="flex items-center gap-2">
-          <Image src="/brand/ogmj-mark.png" alt="OGMJ BRANDS" width={20} height={20} className="size-5 rounded-full object-cover" priority />
-          <span className="font-(family-name:--font-syne) text-base font-bold text-content">OGMJ BRANDS</span>
+        <div className="flex items-center gap-2">
+          <Wordmark href="/agency" size="sm" priority />
           <span className="hidden rounded-full border border-gold/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-gold sm:inline">
             Agency
           </span>
-        </Link>
+        </div>
 
         <ul className="hidden items-center gap-8 lg:flex">
           {LINKS.map((link) => (
@@ -48,7 +47,7 @@ export default function AgencyNav() {
           </Link>
           <a
             href="#enquiry"
-            className="inline-flex h-10 items-center rounded-full bg-gold px-5 font-(family-name:--font-syne) text-sm font-bold text-black transition-colors hover:bg-gold-400"
+            className="inline-flex h-10 items-center rounded-full bg-crimson px-5 text-sm font-semibold text-white transition-colors hover:bg-crimson-500"
           >
             Free Growth Audit
           </a>
@@ -70,7 +69,7 @@ export default function AgencyNav() {
           <ul className="flex flex-col gap-4">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={() => setOpen(false)} className="font-(family-name:--font-syne) text-2xl font-bold text-content">
+                <a href={link.href} onClick={() => setOpen(false)} className="font-brand text-2xl font-semibold text-content">
                   {link.label}
                 </a>
               </li>
@@ -84,7 +83,7 @@ export default function AgencyNav() {
               <a
                 href="#enquiry"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-11 items-center rounded-full bg-gold px-6 font-(family-name:--font-syne) text-sm font-bold text-black"
+                className="inline-flex h-11 items-center rounded-full bg-crimson px-6 text-sm font-semibold text-white"
               >
                 Book Your Free Growth Audit
               </a>

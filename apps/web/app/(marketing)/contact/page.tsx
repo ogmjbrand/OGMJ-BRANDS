@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Mail, MapPin, Phone, MessageCircle, Clock } from 'lucide-react'
 import { SITE } from '@/lib/marketing/content'
+import { brandButtonClasses } from '@/components/brand/BrandButton'
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
@@ -34,11 +35,11 @@ export default function ContactPage() {
     <div className="px-6 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mb-16 max-w-2xl">
-          <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Contact</p>
-          <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">Contact</p>
+          <h1 className="font-brand font-semibold mt-4 text-4xl text-white sm:text-5xl">
             Let&apos;s talk about your next move
           </h1>
-          <p className="mt-6 text-lg text-slate-300">
+          <p className="mt-6 text-lg text-stone-300">
             Whether you need a platform demo, a custom service quote, or enterprise onboarding — our team responds within one business day.
           </p>
         </div>
@@ -58,7 +59,7 @@ export default function ContactPage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm text-slate-400">{item.label}</p>
+                    <p className="text-sm text-stone-400">{item.label}</p>
                     {item.href ? (
                       <a href={item.href} className="mt-1 block font-medium text-white transition hover:text-gold">
                         {item.value}
@@ -76,14 +77,14 @@ export default function ContactPage() {
                 <MessageCircle className="h-5 w-5 text-emerald-400" />
                 <p className="font-semibold text-white">Live chat</p>
               </div>
-              <p className="mt-2 text-sm text-slate-300">
+              <p className="mt-2 text-sm text-stone-300">
                 Available Mon–Fri, 9am–6pm EST. Click the chat widget in the bottom-right corner when online.
               </p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="rounded-4xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-white">Send us a message</h2>
+            <h2 className="font-brand font-semibold text-xl text-white">Send us a message</h2>
 
             {status === 'success' && (
               <p className="mt-4 rounded-xl bg-emerald-500/10 p-4 text-sm text-emerald-400">
@@ -101,7 +102,7 @@ export default function ContactPage() {
                 { id: 'company', label: 'Company', type: 'text', required: false },
               ].map((field) => (
                 <div key={field.id}>
-                  <label htmlFor={field.id} className="block text-sm text-slate-400">
+                  <label htmlFor={field.id} className="block text-sm text-stone-400">
                     {field.label}
                   </label>
                   <input
@@ -110,12 +111,12 @@ export default function ContactPage() {
                     required={field.required}
                     value={form[field.id as keyof typeof form]}
                     onChange={(e) => setForm({ ...form, [field.id]: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#0B1119] px-4 py-3 text-white placeholder-slate-500 outline-hidden focus:border-gold/50"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-ink-900 px-4 py-3 text-white placeholder-stone-500 outline-hidden focus:border-gold/50"
                   />
                 </div>
               ))}
               <div>
-                <label htmlFor="message" className="block text-sm text-slate-400">
+                <label htmlFor="message" className="block text-sm text-stone-400">
                   Message
                 </label>
                 <textarea
@@ -124,7 +125,7 @@ export default function ContactPage() {
                   rows={5}
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#0B1119] px-4 py-3 text-white placeholder-slate-500 outline-hidden focus:border-gold/50"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-ink-900 px-4 py-3 text-white placeholder-stone-500 outline-hidden focus:border-gold/50"
                   placeholder="Tell us about your business and what you're looking for..."
                 />
               </div>
@@ -133,7 +134,7 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="mt-6 w-full rounded-full bg-gold py-3 text-sm font-semibold text-black transition hover:bg-amber-400 disabled:opacity-50"
+              className={brandButtonClasses('primary', 'md', 'mt-6 w-full')}
             >
               {status === 'loading' ? 'Sending...' : 'Send Message'}
             </button>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import Wordmark from '@/components/brand/Wordmark'
 import { Menu, X } from 'lucide-react'
 import { SITE } from '@/lib/marketing/content'
 
@@ -20,26 +20,13 @@ export default function MarketingHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#04060A]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-gold/10 bg-ink-950/90 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/brand/ogmj-mark.png"
-            alt={SITE.name}
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 rounded-2xl object-cover"
-            priority
-          />
-          <span className="space-y-1">
-            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">{SITE.name}</p>
-            <p className="text-lg font-black text-white">{SITE.tagline}</p>
-          </span>
-        </Link>
+        <Wordmark size="md" tagline={SITE.tagline} priority />
 
-        <nav className="hidden items-center gap-7 text-sm text-slate-300 lg:flex">
+        <nav className="hidden items-center gap-7 text-sm text-stone-300 lg:flex" aria-label="Main">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="transition hover:text-white">
+            <Link key={link.href} href={link.href} className="transition hover:text-gold">
               {link.label}
             </Link>
           ))}
@@ -48,13 +35,13 @@ export default function MarketingHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className="hidden text-sm text-slate-300 transition hover:text-white sm:inline"
+            className="hidden text-sm text-stone-300 transition hover:text-white sm:inline"
           >
             Sign in
           </Link>
           <Link
             href="/signup"
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-black shadow-gold-glow transition duration-300 hover:shadow-gold-glow-lg"
+            className="inline-flex items-center gap-2 rounded-full bg-crimson px-5 py-3 text-sm font-semibold text-white shadow-crimson-glow transition duration-300 hover:bg-crimson-500"
           >
             Get Started
           </Link>
@@ -71,7 +58,7 @@ export default function MarketingHeader() {
 
       {mobileOpen && (
         <nav className="border-t border-white/10 px-6 py-4 lg:hidden">
-          <div className="flex flex-col gap-4 text-sm text-slate-300">
+          <div className="flex flex-col gap-4 text-sm text-stone-300">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
