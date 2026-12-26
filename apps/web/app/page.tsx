@@ -440,12 +440,15 @@ function BentoCard({
   accent = 'default',
   image,
   imageAlt,
+  imageTone = 'natural',
 }: {
   children: React.ReactNode
   className?: string
   accent?: 'default' | 'feature' | 'glass'
   image?: string
   imageAlt?: string
+  /** 'red' washes the photo in crimson and darkens the top so text above it stays readable. */
+  imageTone?: 'natural' | 'red'
 }) {
   return (
     <div
@@ -458,10 +461,11 @@ function BentoCard({
       <div
         className={cx(
           'relative flex h-full flex-col overflow-hidden rounded-[1.4rem] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]',
+          image && imageTone === 'red' && 'min-h-60',
           accent === 'feature' ? 'glass-panel bg-linear-to-br from-crimson-900/45 via-white/3 to-gold-950/60' : 'glass-panel',
         )}
       >
-        {image && (
+        {image && imageTone === 'natural' && (
           <>
             <Image
               src={image}
@@ -471,6 +475,21 @@ function BentoCard({
               className="object-cover opacity-45 transition-opacity duration-700 group-hover:opacity-60"
             />
             <div className="absolute inset-0 bg-linear-to-t from-obsidian-soft via-obsidian-soft/55 to-obsidian-soft/10" />
+          </>
+        )}
+        {image && imageTone === 'red' && (
+          <>
+            <Image
+              src={image}
+              alt={imageAlt ?? ''}
+              fill
+              sizes="(min-width: 1024px) 34vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover grayscale opacity-55 transition-[opacity,scale] duration-700 group-hover:scale-105 group-hover:opacity-75 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+            <div className="absolute inset-0 bg-crimson mix-blend-color" />
+            {/* Multiply keeps bright photos deep red instead of pink. */}
+            <div className="absolute inset-0 bg-crimson-800/45 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-linear-to-b from-obsidian-soft/95 via-obsidian-soft/65 to-obsidian-soft/25" />
           </>
         )}
         <div className="relative">{children}</div>
@@ -839,6 +858,27 @@ function StatBand({ stats }: { stats: StatItem[] }) {
   )
 }
 
+/** Photo behind each journey card, by title. The feature card keeps its own natural-colour photo. */
+const DIVISION_PHOTOS: Record<string, string> = {
+  'Business Formation': '/site/business-formation.jpg',
+  'Brand Identity Studio': '/site/branding.jpg',
+  'Website & Funnel Architect': '/site/web-funnel.jpg',
+  'Automation Engine': '/site/capabilities.jpg',
+  'Global CRM': '/site/crm-pipeline.jpg',
+  'AI Ads Manager': '/site/social-marketing.jpg',
+  'Finance Gateway': '/site/finance-payments.jpg',
+  'Legal Architect': '/site/legal-signing.jpg',
+  'Academy Hub': '/site/academy-workshop.jpg',
+  'Startup Launchpad': '/site/startup-pitch.jpg',
+  'Client Portal': '/site/client-portal.jpg',
+}
+
+/** Photo behind each smaller marketplace card, by title. */
+const MARKETPLACE_PHOTOS: Record<string, string> = {
+  'Asset Marketplace': '/site/asset-marketplace.jpg',
+  'Strategic Partnerships': '/site/partnerships.jpg',
+}
+
 function DivisionsBento({ divisions }: { divisions: Division[] }) {
   const prefersReduced = useReducedMotion()
 
@@ -872,7 +912,8 @@ function DivisionsBento({ divisions }: { divisions: Division[] }) {
                 <BentoCard
                   accent={division.accent}
                   className="h-full"
-                  image={division.accent === 'feature' ? '/site/hero-woman.jpg' : undefined}
+                  image={division.accent === 'feature' ? '/site/hero-woman.jpg' : DIVISION_PHOTOS[division.title]}
+                  imageTone={division.accent === 'feature' ? 'natural' : 'red'}
                   imageAlt=""
                 >
                   <Icon
@@ -1072,7 +1113,8 @@ function MarketplaceCluster({ cards }: { cards: MarketplaceCard[] }) {
                 <BentoCard
                   accent={card.size === 'lg' ? 'feature' : 'default'}
                   className="h-full"
-                  image={card.size === 'lg' ? '/site/service-designer.jpg' : undefined}
+                  image={card.size === 'lg' ? '/site/service-designer.jpg' : MARKETPLACE_PHOTOS[card.title]}
+                  imageTone={card.size === 'lg' ? 'natural' : 'red'}
                   imageAlt=""
                 >
                   <Icon className="mb-6 size-7 text-gold" strokeWidth={1.5} />
@@ -1324,7 +1366,17 @@ function TestimonialsSection() {
 
 function StatementBand({ facts }: { facts: FactItem[] }) {
   return (
-    <section className="border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
+    <section className="relative isolate overflow-hidden border-t border-white/5 bg-obsidian-soft/40 px-4 py-24 md:px-10 lg:py-32">
+      {/* Red-washed dashboard photo, faded to the left so the text stays readable. */}
+      <Image
+        src="/site/dashboard.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="-z-10 object-cover object-right grayscale opacity-50"
+      />
+      <div className="absolute inset-0 -z-10 bg-crimson mix-blend-color" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-obsidian via-obsidian/85 to-obsidian/30" />
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="max-w-3xl">
           <h2 className="font-brand font-semibold text-3xl leading-tight text-content md:text-4xl">
@@ -1426,6 +1478,7 @@ function PathwaysBand() {
       href: '#divisions',
       cta: 'Explore the platform',
       tone: 'crimson' as const,
+      image: '/site/dashboard.jpg',
     },
     {
       eyebrow: 'For businesses seeking professional services',
@@ -1434,6 +1487,7 @@ function PathwaysBand() {
       href: '/agency',
       cta: 'Hire OGMJ BRANDS',
       tone: 'gold' as const,
+      image: '/site/process-strategy.jpg',
     },
   ]
 
@@ -1445,10 +1499,20 @@ function PathwaysBand() {
             key={path.title}
             href={path.href}
             className={cx(
-              'group flex flex-col justify-between gap-6 rounded-[2rem] border bg-white/3 p-7 transition-colors duration-500 sm:flex-row sm:items-center',
+              'group relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[2rem] border bg-white/3 p-7 transition-colors duration-500 sm:flex-row sm:items-center',
               path.tone === 'gold' ? 'border-gold/25 hover:border-gold/60' : 'border-crimson/40 hover:border-crimson-400/70',
             )}
           >
+            {/* Red-washed photo, faded behind the text. */}
+            <Image
+              src={path.image}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="-z-10 object-cover object-right grayscale opacity-50 transition-[scale] duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+            <div className="absolute inset-0 -z-10 bg-crimson mix-blend-color" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-r from-obsidian via-obsidian/85 to-obsidian/35" />
             <div>
               <p className={cx('text-xs font-bold uppercase tracking-[0.2em]', path.tone === 'gold' ? 'text-gold' : 'text-crimson-400')}>
                 {path.eyebrow}
