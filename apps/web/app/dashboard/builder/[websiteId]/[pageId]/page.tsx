@@ -30,6 +30,7 @@ import { Inspector } from '@/components/editor/Inspector';
 import { SettingsDrawer } from '@/components/editor/SettingsDrawer';
 import { WebsiteSettingsDrawer } from '@/components/editor/WebsiteSettingsDrawer';
 import { AIAssistPanel } from '@/components/editor/AIAssistPanel';
+import { VersionHistoryDrawer } from '@/components/editor/VersionHistoryDrawer';
 
 type LoadState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; page: EditablePage };
 
@@ -46,6 +47,7 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
   const [websiteSettingsOpen, setWebsiteSettingsOpen] = useState(false);
   const [websiteSettings, setWebsiteSettings] = useState<EditableWebsiteSettings | null>(null);
   const [aiAssistOpen, setAiAssistOpen] = useState(false);
+  const [versionHistoryOpen, setVersionHistoryOpen] = useState(false);
   const [autoGenerate, setAutoGenerate] = useState<GenerationRequest | null>(null);
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -170,6 +172,7 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenWebsiteSettings={() => setWebsiteSettingsOpen(true)}
         onOpenAIAssist={() => setAiAssistOpen(true)}
+        onOpenVersionHistory={() => setVersionHistoryOpen(true)}
       />
 
       {(saveError || editor.lastError) && (
@@ -222,6 +225,19 @@ function EditorBody({ page: initialPage, websiteId, businessId }: { page: Editab
           onClose={() => setAiAssistOpen(false)}
           autoGenerate={autoGenerate}
           pageId={page.id}
+        />
+      )}
+
+      {versionHistoryOpen && (
+        <VersionHistoryDrawer
+          pageId={page.id}
+          onClose={() => setVersionHistoryOpen(false)}
+          onRestored={() => {
+            // Restoring rewrites content/seo/settings/version server-side;
+            // reload so the editor picks up the restored document rather
+            // than reconciling it against the in-memory undo/redo stack.
+            window.location.reload();
+          }}
         />
       )}
     </div>

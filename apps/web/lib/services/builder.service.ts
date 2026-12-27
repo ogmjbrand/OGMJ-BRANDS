@@ -593,6 +593,64 @@ export async function duplicatePage(pageId: string): Promise<APIResponse<Page>> 
   }
 }
 
+export interface PageVersion {
+  id: string;
+  page_id: string;
+  version: number;
+  title: string;
+  slug: string;
+  published_by: string | null;
+  published_at: string;
+}
+
+export async function listPageVersions(pageId: string): Promise<APIResponse<PageVersion[]>> {
+  try {
+    const response = await fetch(`/api/builder/pages/${pageId}/versions`);
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: { message: result.error || 'Failed to list page versions', code: response.status.toString() },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return { success: true, data: result.data, timestamp: new Date().toISOString() };
+  } catch (error) {
+    return {
+      success: false,
+      error: { message: error instanceof Error ? error.message : 'An error occurred', code: 'NETWORK_ERROR' },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
+export async function restorePageVersion(pageId: string, versionId: string): Promise<APIResponse<Page>> {
+  try {
+    const response = await fetch(`/api/builder/pages/${pageId}/versions/${versionId}/restore`, {
+      method: 'POST',
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: { message: result.error || 'Failed to restore page version', code: response.status.toString() },
+        timestamp: new Date().toISOString(),
+      };
+    }
+
+    return { success: true, data: result.data, timestamp: new Date().toISOString() };
+  } catch (error) {
+    return {
+      success: false,
+      error: { message: error instanceof Error ? error.message : 'An error occurred', code: 'NETWORK_ERROR' },
+      timestamp: new Date().toISOString(),
+    };
+  }
+}
+
 export async function publishPage(pageId: string): Promise<APIResponse<Page>> {
   try {
     const response = await fetch(`/api/builder/pages/${pageId}/publish`, {
